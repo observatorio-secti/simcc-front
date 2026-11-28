@@ -14,6 +14,7 @@ import {
   researcherDetailQueryOptions,
   researcherTermsQueryOptions,
 } from '@/entities/researcher/queries';
+import { RecentYearsNotice } from '@/entities/production/ui/recent-years-notice';
 import { patentGrantSeries } from '@/entities/production/ui/production-year-chart-data';
 import {
   MultiKindYearChart,
@@ -166,6 +167,10 @@ export function ResearcherProfilePage({
                   })
                 }
               />
+              <RecentYearsNotice
+                yearStart={search.year_start}
+                yearEnd={search.year_end}
+              />
               <MultiKindYearChart
                 title="Gráfico de livros e capítulos por ano"
                 query={chartQuery}
@@ -206,6 +211,10 @@ export function ResearcherProfilePage({
                     page: 1,
                   })
                 }
+              />
+              <RecentYearsNotice
+                yearStart={search.year_start}
+                yearEnd={search.year_end}
               />
               <MultiKindYearChart
                 title="Gráfico de produção técnica por ano"
@@ -258,6 +267,10 @@ export function ResearcherProfilePage({
                   })
                 }
               />
+              <RecentYearsNotice
+                yearStart={search.year_start}
+                yearEnd={search.year_end}
+              />
               <ProductionMetricYearChart
                 title="Gráfico de relatórios técnicos por ano"
                 query={chartQuery}
@@ -288,6 +301,10 @@ export function ResearcherProfilePage({
                   })
                 }
               />
+              <RecentYearsNotice
+                yearStart={search.year_start}
+                yearEnd={search.year_end}
+              />
               <GuidanceTab
                 researcherId={canonicalId}
                 yearStart={search.year_start}
@@ -311,6 +328,10 @@ export function ResearcherProfilePage({
                     page: 1,
                   })
                 }
+              />
+              <RecentYearsNotice
+                yearStart={search.year_start}
+                yearEnd={search.year_end}
               />
               <ProductionMetricYearChart
                 title="Gráfico de participação em eventos por ano"
@@ -342,6 +363,10 @@ export function ResearcherProfilePage({
                     page: 1,
                   })
                 }
+              />
+              <RecentYearsNotice
+                yearStart={search.year_start}
+                yearEnd={search.year_end}
               />
               <ProductionMetricYearChart
                 title="Gráfico de projetos por ano de início"

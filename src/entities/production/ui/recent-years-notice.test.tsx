@@ -10,7 +10,7 @@ describe('RecentYearsNotice', () => {
 
     const note = screen.getByRole('note');
     expect(note).toHaveTextContent(
-      `Você está vendo os artigos mais recentes (a partir de ${defaultStart})`,
+      `Você está vendo as produções mais recentes (a partir de ${defaultStart})`,
     );
     expect(note).toHaveTextContent(/publicações de anos anteriores/i);
   });

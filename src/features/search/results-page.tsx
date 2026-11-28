@@ -411,12 +411,10 @@ export function SearchResultsPage({
               metric={metricQuery.data?.data}
               metricLoading={metricQuery.isPending}
             />
-            {tab.kind === 'article' && (
-              <RecentYearsNotice
-                yearStart={effectiveYearStart}
-                yearEnd={search.year_end}
-              />
-            )}
+            <RecentYearsNotice
+              yearStart={effectiveYearStart}
+              yearEnd={search.year_end}
+            />
             {tab.kind === 'patent' ? (
               <MultiKindYearChart
                 title={productionChartTitle(tab.kind)}

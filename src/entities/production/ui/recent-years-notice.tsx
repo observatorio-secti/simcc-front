@@ -8,7 +8,7 @@ export interface RecentYearsNoticeProps {
 }
 
 /**
- * Cartão amigável exibido acima da listagem de artigos quando o recorte padrão
+ * Cartão amigável exibido acima da listagem de produções quando o recorte padrão
  * (`anoCorrente - 10`) está ativo, convidando a explorar anos anteriores.
  */
 export function RecentYearsNotice({
@@ -31,7 +31,7 @@ export function RecentYearsNotice({
         </div>
         <div className="space-y-0.5 text-sm">
           <p className="font-medium text-foreground">
-            Você está vendo os artigos mais recentes (a partir de {yearStart})
+            Você está vendo as produções mais recentes (a partir de {yearStart})
           </p>
           <p className="text-muted-foreground">
             Quer conhecer mais dessa trajetória? Experimente voltar o ano
