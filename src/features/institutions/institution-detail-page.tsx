@@ -602,7 +602,7 @@ export function InstitutionDetailPage({
           />
         </TabsContent>
 
-        {PRODUCTION_TAB_ITEMS.map(({ key, kinds }) => (
+        {PRODUCTION_TAB_ITEMS.map(({ key, label, kinds }) => (
           <TabsContent key={key} value={key} className="mt-0">
             <ProductionsTab
               scopeFilter={{ institution_id: [institution.id] }}
@@ -615,6 +615,7 @@ export function InstitutionDetailPage({
               onUpdateSearch={updateSearch}
               onOpenProduction={onOpenProduction}
               onClearQuery={handleClearQuery}
+              chartTitle={`${label} por ano`}
             />
           </TabsContent>
         ))}

@@ -6,9 +6,17 @@ import type {
   ProductionKind,
   ProductionQuery,
 } from '@/entities/production/model';
+import { defaultMetricGroupBy } from '@/entities/production/metric-queries';
 import { productionListQueryOptions } from '@/entities/production/queries';
 import { getProductionDefinition } from '@/entities/production/registry';
 import { ProductionCard } from '@/entities/production/ui/production-card';
+import { patentGrantSeries } from '@/entities/production/ui/production-year-chart-data';
+import {
+  MultiKindYearChart,
+  ProductionMetricYearChart,
+  type MultiKindSeriesConfig,
+  type ProductionYearChartQuery,
+} from '@/entities/production/ui/production-year-charts';
 import { RecentYearsNotice } from '@/entities/production/ui/recent-years-notice';
 import { getDefaultYearStart } from '@/shared/lib/search-params';
 import { Button } from '@/shared/ui/button';
@@ -138,13 +146,6 @@ function ProductionSection({
 
       {(!collapsible || open) && (
         <div id={contentId} className="flex flex-col gap-4">
-          {kind === 'article' && !isPending && !isError && (
-            <RecentYearsNotice
-              yearStart={search.year_start}
-              yearEnd={search.year_end}
-            />
-          )}
-
           {isPending ? (
             <LoadingBlock />
           ) : isError ? (
@@ -240,6 +241,51 @@ export interface ProductionsTabProps {
   ) => void;
   onOpenProduction?: (kind: ProductionKind, id: string) => void;
   onClearQuery: () => void;
+  /** Título do gráfico por ano da aba (padrão: "Produções por ano"). */
+  chartTitle?: string;
+}
+
+/** Séries do gráfico de uma aba com vários tipos (patentes: concedidas e depositadas). */
+function multiKindSeries(
+  kinds: readonly ProductionKind[],
+): MultiKindSeriesConfig[] {
+  return kinds.flatMap((kind) =>
+    kind === 'patent'
+      ? patentGrantSeries('Patentes')
+      : [{ kind, label: getProductionDefinition(kind).title }],
+  );
+}
+
+interface ProductionsYearChartProps {
+  title: string;
+  kinds: readonly ProductionKind[];
+  query: ProductionYearChartQuery;
+}
+
+/** Gráfico por ano da aba: um tipo usa o agrupamento padrão; vários, uma série por tipo. */
+function ProductionsYearChart({
+  title,
+  kinds,
+  query,
+}: ProductionsYearChartProps) {
+  const [singleKind] = kinds;
+  if (kinds.length === 1 && singleKind && singleKind !== 'patent') {
+    return (
+      <ProductionMetricYearChart
+        title={title}
+        kind={singleKind}
+        groupBy={defaultMetricGroupBy(singleKind)}
+        query={query}
+      />
+    );
+  }
+  return (
+    <MultiKindYearChart
+      title={title}
+      query={query}
+      kinds={multiKindSeries(kinds)}
+    />
+  );
 }
 
 /**
@@ -253,6 +299,7 @@ export function ProductionsTab({
   onUpdateSearch,
   onOpenProduction,
   onClearQuery,
+  chartTitle = 'Produções por ano',
 }: ProductionsTabProps) {
   const view: ProductionTabViewMode = search.view ?? 'grid';
   const hasArticle = kinds.includes('article');
@@ -262,6 +309,16 @@ export function ProductionsTab({
   const collapsible = kinds.length > 1;
 
   const defaultYearStart = getDefaultYearStart();
+
+  // Recorte do gráfico: o mesmo escopo, busca e período da listagem.
+  const chartQuery: ProductionYearChartQuery = {
+    ...scopeFilter,
+    ...(search.q ? { q: search.q } : {}),
+    ...(search.year_start !== undefined
+      ? { year_start: search.year_start }
+      : {}),
+    ...(search.year_end !== undefined ? { year_end: search.year_end } : {}),
+  };
 
   function handleClearFilters() {
     onClearQuery();
@@ -328,6 +385,17 @@ export function ProductionsTab({
           </ToggleGroup>
         </div>
       </div>
+
+      <RecentYearsNotice
+        yearStart={search.year_start}
+        yearEnd={search.year_end}
+      />
+
+      <ProductionsYearChart
+        title={chartTitle}
+        kinds={kinds}
+        query={chartQuery}
+      />
 
       <div className="flex flex-col gap-6">
         {kinds.map((kind) => (

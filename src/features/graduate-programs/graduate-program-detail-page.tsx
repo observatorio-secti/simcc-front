@@ -636,7 +636,7 @@ export function GraduateProgramDetailPage({
             />
           </TabsContent>
 
-          {PRODUCTION_TAB_ITEMS.map(({ key, kinds }) => (
+          {PRODUCTION_TAB_ITEMS.map(({ key, label, kinds }) => (
             <TabsContent key={key} value={key} className="mt-0">
               <ProductionsTab
                 scopeFilter={{ graduate_program_id: [programId] }}
@@ -649,6 +649,7 @@ export function GraduateProgramDetailPage({
                 onUpdateSearch={updateSearch}
                 onOpenProduction={onOpenProduction}
                 onClearQuery={handleClearQuery}
+                chartTitle={`${label} por ano`}
               />
             </TabsContent>
           ))}
