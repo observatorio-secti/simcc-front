@@ -49,6 +49,7 @@ graph LR
   F13 --> D12[D1.2 Painéis externos]
   F13 --> D13[D1.3 Índice do pesquisador]
   F15 --> D14[D1.4 Listagens]
+  F13 --> D15[D1.5 Vídeos]
   E1 --> D14
   E2 --> D14
   E6 --> D14
@@ -95,6 +96,7 @@ graph LR
 | D1.2  | Painéis de dados externos                         | F1.3             | —                 | feito   | d1-2-paineis   |
 | D1.3  | Índice do pesquisador                             | F1.3, F1.2       | —                 | feito   | d1-3-indice    |
 | D1.4  | Listagens                                         | F1.5, E1, E2, E6 | —                 | feito   | d1-4-listagens |
+| D1.5  | Vídeos tutoriais                                  | F1.3             | —                 | feito   |                |
 | V4.1  | Contrato final da v2                              | fase 3           | —                 | feito   |                |
 | V1    | Paridade (ver fase 4)                             | fase 3           | —                 | feito   | v1-paridade    |
 | V2    | Redirects das URLs do legado                      | fase 3           | —                 | feito   | v2-redirects   |
@@ -228,6 +230,7 @@ Telas do legado que entram no escopo. São independentes entre si.
 | D1.2 | Painéis de dados externos | F        | Cards com links para fontes externas (CNPq, CAPES, OpenAlex, Lattes, INPI, Scopus…). Conteúdo em `legado-v1:src/components/homepage/paines-dados-externos.tsx`; revisar links quebrados ou que exigem login institucional                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | D1.3 | Índice do pesquisador     | F        | Explica os níveis do índice (tempo de doutorado, produção, orientação). Conteúdo em `legado-v1:src/components/indice-pesquisador/`. A cor de cada nível vai para `design-tokens.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | D1.4 | Listagens                 | C        | Uma aba por catálogo da v2: pesquisadores, bolsistas (`/v2/scholarship`), produções por tipo e revistas (`/v2/magazine`), com o motor da F1.5 e os componentes das entidades. Decisão de 2026-11-21: é a busca sem termo (`/busca` sem `q`, da T2; [ADR 0011](decisoes/0011-listagens-como-busca-sem-termo.md)); `/listagens` redireciona preservando a aba. Bolsas na entidade `src/entities/scholarship/`. Desde a V4.1, "texto em revista" (`/v2/production/magazine-text`) e "trabalho em evento" (`/v2/production/event-work`) são abas do catálogo, bolsistas têm facetas de instituição e programa, e revistas têm o filtro "Sem estrato" (`qualis=not_rated`). Técnicos (UFMG) estão descontinuados |
+| D1.5 | Vídeos tutoriais          | F        | Volta da página `/videos` do legado (decisão de 2026-11-28, revê a de 2026-11-20). Só vídeos do YouTube (`src/features/videos/videos-data.ts`), sem MP4 no repositório; por ora, o tutorial de Power BI do legado. Item "Vídeos" na seção Páginas da sidebar                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 **Pronto quando**, para cada tela: segue o template e as regras do kit; funciona em 1440px e 375px, nos temas claro e escuro; todo estado navegável está na URL; há teste com a API simulada; o inventário está atualizado.
 

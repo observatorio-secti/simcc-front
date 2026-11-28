@@ -14,6 +14,7 @@ import {
   PanelsTopLeft,
   RefreshCw,
   SearchCheck,
+  SquarePlay,
   ShieldCheck,
   Sparkles,
   Users,
@@ -70,6 +71,7 @@ export const PLATFORM_NAV_SECTIONS: readonly NavSection[] = [
       { title: 'Instituições', url: '/instituicoes', icon: Building2 },
       { title: 'Institutos de CT&I', url: '/incites', icon: Landmark },
       { title: 'Pós-graduação', url: '/pos-graduacao', icon: GraduationCap },
+      { title: 'Vídeos', url: '/videos', icon: SquarePlay },
     ],
   },
   {

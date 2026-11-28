@@ -24,6 +24,7 @@ import { Route as PublicResearcherRouteImport } from './routes/_public/researche
 import { Route as PublicResultadosRouteImport } from './routes/_public/resultados'
 import { Route as PublicResultadosIaRouteImport } from './routes/_public/resultados-ia'
 import { Route as PublicResultadosPerfilRouteImport } from './routes/_public/resultados-perfil'
+import { Route as PublicVideosRouteImport } from './routes/_public/videos'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AuthSemAcessoRouteImport } from './routes/auth.sem-acesso'
 import { Route as ConsoleIndexRouteImport } from './routes/console/index'
@@ -123,6 +124,11 @@ const PublicResultadosIaRoute = PublicResultadosIaRouteImport.update({
 const PublicResultadosPerfilRoute = PublicResultadosPerfilRouteImport.update({
   id: '/resultados-perfil',
   path: '/resultados-perfil',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicVideosRoute = PublicVideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
   getParentRoute: () => PublicRoute,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -268,6 +274,7 @@ export interface FileRoutesByFullPath {
   '/resultados': typeof PublicResultadosRoute
   '/resultados-ia': typeof PublicResultadosIaRoute
   '/resultados-perfil': typeof PublicResultadosPerfilRoute
+  '/videos': typeof PublicVideosRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/sem-acesso': typeof AuthSemAcessoRoute
   '/console/admins': typeof ConsoleAdminsRoute
@@ -305,6 +312,7 @@ export interface FileRoutesByTo {
   '/resultados': typeof PublicResultadosRoute
   '/resultados-ia': typeof PublicResultadosIaRoute
   '/resultados-perfil': typeof PublicResultadosPerfilRoute
+  '/videos': typeof PublicVideosRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/sem-acesso': typeof AuthSemAcessoRoute
   '/console/admins': typeof ConsoleAdminsRoute
@@ -347,6 +355,7 @@ export interface FileRoutesById {
   '/_public/resultados': typeof PublicResultadosRoute
   '/_public/resultados-ia': typeof PublicResultadosIaRoute
   '/_public/resultados-perfil': typeof PublicResultadosPerfilRoute
+  '/_public/videos': typeof PublicVideosRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/sem-acesso': typeof AuthSemAcessoRoute
   '/console/admins': typeof ConsoleAdminsRoute
@@ -390,6 +399,7 @@ export interface FileRouteTypes {
     | '/resultados'
     | '/resultados-ia'
     | '/resultados-perfil'
+    | '/videos'
     | '/auth/callback'
     | '/auth/sem-acesso'
     | '/console/admins'
@@ -427,6 +437,7 @@ export interface FileRouteTypes {
     | '/resultados'
     | '/resultados-ia'
     | '/resultados-perfil'
+    | '/videos'
     | '/auth/callback'
     | '/auth/sem-acesso'
     | '/console/admins'
@@ -468,6 +479,7 @@ export interface FileRouteTypes {
     | '/_public/resultados'
     | '/_public/resultados-ia'
     | '/_public/resultados-perfil'
+    | '/_public/videos'
     | '/auth/callback'
     | '/auth/sem-acesso'
     | '/console/admins'
@@ -608,6 +620,13 @@ declare module '@tanstack/react-router' {
       path: '/resultados-perfil'
       fullPath: '/resultados-perfil'
       preLoaderRoute: typeof PublicResultadosPerfilRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/videos': {
+      id: '/_public/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof PublicVideosRouteImport
       parentRoute: typeof PublicRoute
     }
     '/auth/callback': {
@@ -807,6 +826,7 @@ interface PublicRouteChildren {
   PublicResultadosRoute: typeof PublicResultadosRoute
   PublicResultadosIaRoute: typeof PublicResultadosIaRoute
   PublicResultadosPerfilRoute: typeof PublicResultadosPerfilRoute
+  PublicVideosRoute: typeof PublicVideosRoute
   PublicIndexRoute: typeof PublicIndexRoute
   PublicGruposPesquisaIdRoute: typeof PublicGruposPesquisaIdRoute
   PublicInstituicaoAcronymRoute: typeof PublicInstituicaoAcronymRoute
@@ -833,6 +853,7 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicResultadosRoute: PublicResultadosRoute,
   PublicResultadosIaRoute: PublicResultadosIaRoute,
   PublicResultadosPerfilRoute: PublicResultadosPerfilRoute,
+  PublicVideosRoute: PublicVideosRoute,
   PublicIndexRoute: PublicIndexRoute,
   PublicGruposPesquisaIdRoute: PublicGruposPesquisaIdRoute,
   PublicInstituicaoAcronymRoute: PublicInstituicaoAcronymRoute,

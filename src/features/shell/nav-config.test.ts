@@ -36,7 +36,6 @@ describe('nav-config', () => {
     ];
 
     const discontinued = [
-      '/videos',
       '/termos-uso',
       '/politica-privacidade',
       '/api-docs',
