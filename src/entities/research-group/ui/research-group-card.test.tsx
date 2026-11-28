@@ -71,8 +71,6 @@ describe('ResearchGroupCard', () => {
       screen.getByText('UESC - Universidade Estadual de Santa Cruz'),
     ).toBeInTheDocument();
     expect(screen.getByText('Ana Souza, Bruno Lima')).toBeInTheDocument();
-    expect(screen.getByText('14 membros')).toBeInTheDocument();
-    expect(screen.getByText('4 linhas de pesquisa')).toBeInTheDocument();
     expect(screen.getByText('Ilhéus - BA')).toBeInTheDocument();
 
     const badge = container.querySelector('[data-slot="badge"]');
@@ -127,8 +125,5 @@ describe('ResearchGroupCard', () => {
     expect(badge).toHaveAttribute('data-variant', 'outline');
     const dot = container.querySelector('[data-slot="dot"]');
     expect(dot?.className).toContain('bg-neutral-400');
-
-    expect(screen.getByText('1 membro')).toBeInTheDocument();
-    expect(screen.getByText('0 linhas de pesquisa')).toBeInTheDocument();
   });
 });

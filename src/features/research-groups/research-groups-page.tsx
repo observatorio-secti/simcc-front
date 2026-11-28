@@ -9,7 +9,6 @@ import {
 } from '@tanstack/react-router';
 import {
   AlertTriangle,
-  BookOpen,
   Building2,
   ChevronLeft,
   FlaskConical,
@@ -19,15 +18,12 @@ import {
   Search,
   Trash2,
   User,
-  Users,
 } from 'lucide-react';
 import { isApiError } from '@/api/errors';
 import {
   formatGroupLeaders,
   formatGroupLocation,
   formatGroupStatus,
-  formatLinesLabel,
-  formatMembersLabel,
   resolveGroupArea,
   type ResearchGroup,
 } from '@/entities/research-group/model';
@@ -145,17 +141,6 @@ function ResearchGroupListRow({ group }: { group: ResearchGroup }) {
               )}
             </div>
           </div>
-        </div>
-
-        <div className="flex shrink-0 flex-wrap items-center gap-3 text-xs text-muted-foreground tabular-nums sm:flex-col sm:items-end sm:gap-1">
-          <span className="inline-flex items-center gap-1">
-            <Users className="size-3 shrink-0" aria-hidden />
-            {formatMembersLabel(group.memberCount)}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <BookOpen className="size-3 shrink-0" aria-hidden />
-            {formatLinesLabel(group.researchLineCount)}
-          </span>
         </div>
       </CardContent>
     </Card>

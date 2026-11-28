@@ -5,8 +5,6 @@ import {
   formatGroupLeaders,
   formatGroupLocation,
   formatGroupStatus,
-  formatLinesLabel,
-  formatMembersLabel,
   researchGroupDgpUrl,
   researchGroupHref,
   resolveGroupArea,
@@ -129,9 +127,5 @@ describe('formatadores de grupo de pesquisa', () => {
     expect(formatGroupLocation({ city: null, state: null })).toBeNull();
 
     expect(formatGroupCount(1250)).toBe('1.250');
-    expect(formatMembersLabel(1)).toBe('1 membro');
-    expect(formatMembersLabel(12)).toBe('12 membros');
-    expect(formatLinesLabel(1)).toBe('1 linha de pesquisa');
-    expect(formatLinesLabel(4)).toBe('4 linhas de pesquisa');
   });
 });

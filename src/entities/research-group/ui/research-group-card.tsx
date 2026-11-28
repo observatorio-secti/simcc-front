@@ -1,19 +1,10 @@
-import {
-  BookOpen,
-  Building2,
-  FlaskConical,
-  MapPin,
-  User,
-  Users,
-} from 'lucide-react';
+import { Building2, FlaskConical, MapPin, User } from 'lucide-react';
 import { cn } from '@/shared/lib/cn';
 import { Badge, Dot } from '@/shared/ui/badge';
 import { Card, CardContent } from '@/shared/ui/card';
 import {
   formatGroupLeaders,
   formatGroupLocation,
-  formatLinesLabel,
-  formatMembersLabel,
   researchGroupHref,
   resolveGroupArea,
   type ResearchGroup,
@@ -28,7 +19,7 @@ export interface ResearchGroupCardProps {
 /**
  * Card de grupo de pesquisa no padrão `sc-entity` (`design-kit/reference/components.md`):
  * card plano com borda, ícone `FlaskConical` em quadrado 56px, área via
- * `areaColor`, instituição, líderes e contagens de membros e linhas.
+ * `areaColor`, instituição, líderes e localização.
  */
 export function ResearchGroupCard({
   group,
@@ -110,22 +101,12 @@ export function ResearchGroupCard({
           </p>
         )}
 
-        <div className="mt-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-1 text-xs text-muted-foreground tabular-nums">
-          <span className="inline-flex items-center gap-1">
-            <Users className="size-3 shrink-0" aria-hidden />
-            {formatMembersLabel(group.memberCount)}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <BookOpen className="size-3 shrink-0" aria-hidden />
-            {formatLinesLabel(group.researchLineCount)}
-          </span>
-          {locationText && (
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="size-3 shrink-0" aria-hidden />
-              {locationText}
-            </span>
-          )}
-        </div>
+        {locationText && (
+          <p className="flex items-center justify-center gap-1 text-xs text-muted-foreground">
+            <MapPin className="size-3 shrink-0" aria-hidden />
+            {locationText}
+          </p>
+        )}
       </CardContent>
     </Card>
   );

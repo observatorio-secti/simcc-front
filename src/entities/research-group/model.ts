@@ -155,11 +155,3 @@ export function formatGroupLocation(
 export function formatGroupCount(count: number): string {
   return count.toLocaleString('pt-BR');
 }
-
-export function formatMembersLabel(count: number): string {
-  return `${formatGroupCount(count)} ${count === 1 ? 'membro' : 'membros'}`;
-}
-
-export function formatLinesLabel(count: number): string {
-  return `${formatGroupCount(count)} ${count === 1 ? 'linha de pesquisa' : 'linhas de pesquisa'}`;
-}
