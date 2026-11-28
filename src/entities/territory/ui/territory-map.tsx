@@ -639,119 +639,122 @@ export default function TerritoryMap({
   const showResetZoom = selection !== null || zoom >= MUNICIPAL_ZOOM;
 
   return (
+    // As colunas dependem da largura disponível (container query), não da
+    // viewport: com a barra de facetas aberta, `lg:` sobra pouco espaço.
     <div
       data-slot="territory-map"
       aria-busy={loading || undefined}
-      className={cn(
-        'grid w-full grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_320px] lg:grid-cols-[minmax(0,1fr)_340px]',
-        className,
-      )}
+      className={cn('@container w-full', className)}
     >
-      <div className="relative">
-        <div
-          ref={containerRef}
-          aria-label="Mapa dos Territórios de Identidade da Bahia"
-          className={cn(
-            'z-0 h-[360px] w-full overflow-hidden rounded-lg border bg-neutral-100 transition-opacity md:h-[480px] dark:bg-neutral-900',
-            loading && 'opacity-60',
-          )}
-        />
-        {showResetZoom && (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={handleResetView}
-            className="absolute top-3 right-3 z-[500] bg-card/95 shadow-sm backdrop-blur-xs"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden />
-            Ver toda a Bahia
-          </Button>
-        )}
-      </div>
-
-      {showDetailPanel ? (
-        renderSelectionPanel({
-          selection,
-          onBackToTerritories: handleBackToTerritories,
-          onBackToTerritory: handleBackToTerritory,
-          onSelectCity: handleSelectCityFromPanel,
-        })
-      ) : (
-        <div className="flex h-[420px] flex-col gap-2 rounded-lg border bg-card p-3 md:h-[480px]">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-foreground">
-              {listTitle}
-            </span>
-            {hasSelection && onClear && (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="h-6 px-2 text-xs"
-                onClick={onClear}
-              >
-                Limpar
-              </Button>
+      <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-[minmax(0,1fr)_300px] @4xl:grid-cols-[minmax(0,1fr)_340px]">
+        {/* `isolate` confina os z-index do Leaflet e do botão a este bloco, para
+          que não passem por cima da barra fixa da busca nem de overlays. */}
+        <div className="relative isolate">
+          <div
+            ref={containerRef}
+            aria-label="Mapa dos Territórios de Identidade da Bahia"
+            className={cn(
+              'z-0 h-[360px] w-full overflow-hidden rounded-lg border bg-neutral-100 transition-opacity md:h-[480px] dark:bg-neutral-900',
+              loading && 'opacity-60',
             )}
-          </div>
-          <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pr-1">
-            {loading && sortedTerritories.length === 0 ? (
-              Array.from({ length: 6 }, (_, i) => (
-                <Skeleton key={i} className="h-7 w-full rounded-md" />
-              ))
-            ) : sortedTerritories.length === 0 ? (
-              <p className="py-4 text-center text-xs text-muted-foreground">
-                Nenhum resultado nos territórios.
-              </p>
-            ) : (
-              sortedTerritories.map((territory) => {
-                const code = territory.value ?? '';
-                const isSelected = territorySet.has(code);
-                return (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => selectTerritory(code, territory.label)}
-                    aria-pressed={isSelected}
-                    className={cn(
-                      'flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors',
-                      isSelected
-                        ? 'bg-eng-blue text-white'
-                        : 'text-foreground hover:bg-neutral-100 dark:hover:bg-neutral-800',
-                    )}
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span
-                        aria-hidden
-                        className="size-3 shrink-0 rounded-xs border border-black/10"
-                        style={{ backgroundColor: territoryFill(code) }}
-                      />
-                      <span className="truncate">
-                        {formatTerritoryName(territory.label)}
-                      </span>
-                    </span>
-                    <span
-                      className={cn(
-                        'shrink-0 font-semibold tabular-nums',
-                        isSelected ? 'text-white' : 'text-muted-foreground',
-                      )}
-                    >
-                      {territory.count.toLocaleString('pt-BR')}
-                    </span>
-                  </button>
-                );
-              })
-            )}
-          </div>
-          {counts.unassigned && counts.unassigned.count > 0 && (
-            <p className="border-t pt-2 text-xs text-muted-foreground">
-              {countLabel(counts.unassigned.count, noun)} fora dos territórios
-              da Bahia
-            </p>
+          />
+          {showResetZoom && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleResetView}
+              className="absolute top-3 right-3 z-10 bg-card/95 shadow-sm backdrop-blur-xs"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden />
+              Ver toda a Bahia
+            </Button>
           )}
         </div>
-      )}
+
+        {showDetailPanel ? (
+          renderSelectionPanel({
+            selection,
+            onBackToTerritories: handleBackToTerritories,
+            onBackToTerritory: handleBackToTerritory,
+            onSelectCity: handleSelectCityFromPanel,
+          })
+        ) : (
+          <div className="flex h-[420px] flex-col gap-2 rounded-lg border bg-card p-3 md:h-[480px]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-foreground">
+                {listTitle}
+              </span>
+              {hasSelection && onClear && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="h-6 px-2 text-xs"
+                  onClick={onClear}
+                >
+                  Limpar
+                </Button>
+              )}
+            </div>
+            <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pr-1">
+              {loading && sortedTerritories.length === 0 ? (
+                Array.from({ length: 6 }, (_, i) => (
+                  <Skeleton key={i} className="h-7 w-full rounded-md" />
+                ))
+              ) : sortedTerritories.length === 0 ? (
+                <p className="py-4 text-center text-xs text-muted-foreground">
+                  Nenhum resultado nos territórios.
+                </p>
+              ) : (
+                sortedTerritories.map((territory) => {
+                  const code = territory.value ?? '';
+                  const isSelected = territorySet.has(code);
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => selectTerritory(code, territory.label)}
+                      aria-pressed={isSelected}
+                      className={cn(
+                        'flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors',
+                        isSelected
+                          ? 'bg-eng-blue text-white'
+                          : 'text-foreground hover:bg-neutral-100 dark:hover:bg-neutral-800',
+                      )}
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span
+                          aria-hidden
+                          className="size-3 shrink-0 rounded-xs border border-black/10"
+                          style={{ backgroundColor: territoryFill(code) }}
+                        />
+                        <span className="truncate">
+                          {formatTerritoryName(territory.label)}
+                        </span>
+                      </span>
+                      <span
+                        className={cn(
+                          'shrink-0 font-semibold tabular-nums',
+                          isSelected ? 'text-white' : 'text-muted-foreground',
+                        )}
+                      >
+                        {territory.count.toLocaleString('pt-BR')}
+                      </span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+            {counts.unassigned && counts.unassigned.count > 0 && (
+              <p className="border-t pt-2 text-xs text-muted-foreground">
+                {countLabel(counts.unassigned.count, noun)} fora dos territórios
+                da Bahia
+              </p>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
