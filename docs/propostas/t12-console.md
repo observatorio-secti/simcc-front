@@ -4,7 +4,7 @@
 - **Decisões do responsável:**
   - visual do kit público (`--sc-*` e `src/shared/ui/`), sem tokens `sm-*`;
   - tokens de status de execução (sucesso, falha, em execução, na fila) no tema: grupo `color.run-status` em `tokens.json`, classes `bg-run-*`, cor escolhida por `runStatusColor` em `src/shared/lib/design-tokens.ts`;
-  - métricas do GA4 fora da primeira versão: a visão geral mostra o último run do ETL e as contagens (instituições, pesquisadores, coleções, admins);
+  - métricas do GA4 fora da primeira versão (decisão inicial de T12.1) e **reintroduzidas em T12.4** na visão geral (`/console`), acima de Última sincronização, consumindo `/v2/analytics` e `/v2/analytics/pages`;
   - o operador cadastra um admin digitando o `sub`; a tela "sem acesso" mostra o `sub` do usuário logado com botão de copiar, além de "Voltar ao observatório", "Trocar de conta" (`prompt=login`) e "Sair";
   - tipos da API de admin gerados do OpenAPI (`src/api/generated/simcc-admin.d.ts`, `npm run api:types`).
 - **Data:** 2026-11-20

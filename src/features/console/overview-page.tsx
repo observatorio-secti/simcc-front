@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
-import { Link } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import {
   ArrowRight,
   Building2,
@@ -10,6 +10,7 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react';
+import type { ConsoleOverviewSearch } from '@/entities/analytics/model';
 import { academicCountQueryOptions } from '@/entities/academic/queries';
 import { adminCountQueryOptions } from '@/entities/admin/queries';
 import {
@@ -20,14 +21,15 @@ import {
   type EtlRun,
 } from '@/entities/etl/model';
 import { latestEtlRunQueryOptions } from '@/entities/etl/queries';
+import { RunStatusBadge } from '@/entities/etl/ui/run-status-badge';
+import { formatDateTime } from '@/shared/lib/format';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { EmptyState } from '@/shared/ui/empty-state';
+import { SectionError } from '@/shared/ui/section-error';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { StatCard } from '@/shared/ui/stat-card';
-import { RunStatusBadge } from '@/entities/etl/ui/run-status-badge';
-import { formatDateTime } from '@/shared/lib/format';
-import { SectionError } from '@/shared/ui/section-error';
+import { AccessMetricsSection } from './access-metrics-section';
 
 /** Enquanto o último run está ativo, a visão geral consulta de novo. */
 const ACTIVE_RUN_POLL_MS = 10_000;
@@ -155,21 +157,45 @@ function CountCard({
   );
 }
 
-/** Visão geral do console (`/console`): último run do ETL e totais do cadastro. */
-export function ConsoleOverviewPage() {
+const DEFAULT_SEARCH: ConsoleOverviewSearch = { system: 'simcc', page: 1 };
+
+/** Visão geral do console (`/console`): métricas de acesso, último run do ETL e totais do cadastro. */
+export function ConsoleOverviewPage({
+  search = DEFAULT_SEARCH,
+}: {
+  search?: ConsoleOverviewSearch;
+}) {
+  const navigate = useNavigate({ from: '/console/' });
   const institutions = useQuery(academicCountQueryOptions.institutions());
   const researchers = useQuery(academicCountQueryOptions.researchers());
   const collections = useQuery(academicCountQueryOptions.collections());
   const admins = useQuery(adminCountQueryOptions());
+
+  function updateSearch(
+    patch: Partial<ConsoleOverviewSearch>,
+    options: { resetPage?: boolean } = {},
+  ) {
+    const resetPage = options.resetPage ?? true;
+    void navigate({
+      search: (prev) => ({
+        ...prev,
+        ...patch,
+        page: resetPage ? 1 : (patch.page ?? prev.page),
+      }),
+    });
+  }
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
         <h1 className="text-xl font-semibold tracking-tight">Visão geral</h1>
         <p className="text-sm text-muted-foreground">
-          Situação do cadastro acadêmico e da última sincronização com o Lattes.
+          Métricas de acesso, última sincronização com o Lattes e totais do
+          cadastro acadêmico.
         </p>
       </div>
+
+      <AccessMetricsSection search={search} onSearchChange={updateSearch} />
 
       <LatestRunCard />
 

@@ -1,16 +1,40 @@
 import { isRedirect } from '@tanstack/react-router';
 import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse, type RequestHandler } from 'msw';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 vi.stubEnv('VITE_ADMIN_API_URL', 'https://api.test/simcc/admin/');
 vi.stubEnv('VITE_IDP_URL', 'https://api.test/idp/');
+
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+}
+
+beforeAll(() => {
+  if (!Element.prototype.hasPointerCapture) {
+    Element.prototype.hasPointerCapture = () => false;
+  }
+  if (!Element.prototype.setPointerCapture) {
+    Element.prototype.setPointerCapture = () => undefined;
+  }
+  if (!Element.prototype.releasePointerCapture) {
+    Element.prototype.releasePointerCapture = () => undefined;
+  }
+  if (!Element.prototype.scrollIntoView) {
+    Element.prototype.scrollIntoView = () => undefined;
+  }
+});
 
 const { idp, readPkceTransaction } = await import('@/api/idp');
 const { sessionStore } = await import('@/entities/session');
 const { Route: ConsoleRoute } = await import('@/routes/console');
 const { renderRoute, createTestQueryClient } = await import('./render-route');
 const { server } = await import('./msw/server');
+const { simccV2Url } = await import('./msw/handlers');
 const { adminFixtures, adminHandlers, adminUrl, paginationOf } =
   await import('./msw/admin-handlers');
 
@@ -104,9 +128,30 @@ describe('guarda do console', () => {
 });
 
 describe('visão geral (/console)', () => {
-  it('mostra o último run do ETL e os totais do cadastro', async () => {
+  it('mostra métricas de acesso acima do último run do ETL e dos totais do cadastro', async () => {
     await signIn();
     await renderRoute('/console');
+
+    const analyticsHeading = await screen.findByRole('heading', {
+      name: 'Métricas de acesso',
+    });
+    const latestRunTitle = await screen.findByText('Última sincronização');
+    expect(
+      analyticsHeading.compareDocumentPosition(latestRunTitle) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    expect((await screen.findAllByText('3.040')).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('1.000').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('195').length).toBeGreaterThan(0);
+    expect(screen.getByText('4.235')).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Evolução diária de tráfego' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Brasil')).toBeInTheDocument();
+    expect(screen.getByText('Visualizações de página')).toBeInTheDocument();
+    expect(screen.getByText('/busca')).toBeInTheDocument();
+    expect(screen.getByText('/pesquisadores')).toBeInTheDocument();
 
     expect(await screen.findByText('Falha')).toBeInTheDocument();
     expect(
@@ -121,6 +166,83 @@ describe('visão geral (/console)', () => {
     expect(screen.getByText('14')).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
     expect(screen.getByText('2')).toBeInTheDocument();
+  });
+
+  it('filtra sistema e pagina páginas mais acessadas pela URL', async () => {
+    const requests: URLSearchParams[] = [];
+    await signIn([
+      http.get(simccV2Url('/analytics/pages'), ({ request }) => {
+        const params = new URL(request.url).searchParams;
+        requests.push(params);
+        const system = params.get('system') ?? 'simcc';
+        const offset = Number(params.get('offset') ?? '0');
+        return HttpResponse.json({
+          data: [
+            {
+              page_path: `/${system}/pagina-${offset + 1}`,
+              page_views: 500 - offset,
+            },
+          ],
+          total: 20,
+        });
+      }),
+    ]);
+
+    const { router, user } = await renderRoute('/console');
+
+    expect(await screen.findByText('/simcc/pagina-1')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('combobox', { name: 'Sistema' }));
+    await user.click(screen.getByRole('option', { name: 'ICTite' }));
+
+    await waitFor(() => {
+      expect(router.state.location.search).toMatchObject({ system: 'ictite' });
+    });
+    expect(await screen.findByText('/ictite/pagina-1')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Próxima página' }));
+
+    await waitFor(() => {
+      expect(router.state.location.search).toMatchObject({
+        system: 'ictite',
+        page: 2,
+      });
+    });
+    expect(await screen.findByText('/ictite/pagina-16')).toBeInTheDocument();
+    expect(requests.at(-1)?.get('system')).toBe('ictite');
+    expect(requests.at(-1)?.get('limit')).toBe('15');
+    expect(requests.at(-1)?.get('offset')).toBe('15');
+  });
+
+  it('em erro de /v2/analytics mostra alerta recuperável sem afetar ETL nem cadastro', async () => {
+    let analyticsCalls = 0;
+    await signIn([
+      http.get(simccV2Url('/analytics'), () => {
+        analyticsCalls += 1;
+        return HttpResponse.json(
+          { error: { code: 'ga4_error', message: 'GA4 indisponível' } },
+          { status: 502 },
+        );
+      }),
+    ]);
+
+    const { user } = await renderRoute('/console', {
+      queryClient: createTestQueryClient(),
+    });
+
+    expect(
+      await screen.findByText(
+        'Não foi possível carregar as métricas de acesso',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText('GA4 indisponível')).toBeInTheDocument();
+    expect(await screen.findByText('Base completa')).toBeInTheDocument();
+    expect(await screen.findByText('1.234')).toBeInTheDocument();
+    expect(sessionStore.hasTokensInMemory()).toBe(true);
+
+    const prevCalls = analyticsCalls;
+    await user.click(screen.getByRole('button', { name: /Tentar novamente/ }));
+    await waitFor(() => expect(analyticsCalls).toBe(prevCalls + 1));
   });
 
   it('em 502 do ETL mostra erro recuperável sem derrubar a sessão', async () => {
