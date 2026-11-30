@@ -26,24 +26,11 @@ export interface AnalyticsScope {
   institution_id?: string[];
 }
 
-/** Bolsas já agregadas (ex.: `scholarships` do detalhe da instituição). */
-export interface ScholarshipBreakdownEntry {
-  modality?: string | null;
-  researchers: number;
-}
-
 export interface ScopeAnalyticsGridProps {
   scope: AnalyticsScope;
-  /**
-   * Bolsas por modalidade já carregadas pela tela. Sem isso, a grade busca a
-   * faceta `modality` de `/v2/scholarship` no escopo.
-   */
-  scholarshipBreakdown?: readonly ScholarshipBreakdownEntry[];
-  /** Docentes distintos com bolsa (ex.: `counts.scholarship_holders`). */
-  scholarshipHolders?: number;
+  /** Mostra o gráfico de bolsas de produtividade (padrão: `true`). */
+  showScholarships?: boolean;
 }
-
-export const SCOPE_ANALYTICS_CHART_COUNT = 5;
 
 const TERMS_LIMIT = 50;
 const FACET_LIMIT = 10;
@@ -56,8 +43,7 @@ const FACET_LIMIT = 10;
  */
 export function ScopeAnalyticsGrid({
   scope,
-  scholarshipBreakdown,
-  scholarshipHolders,
+  showScholarships = true,
 }: ScopeAnalyticsGridProps) {
   const termsQuery = useQuery(
     productionTermsQueryOptions({
@@ -89,7 +75,7 @@ export function ScopeAnalyticsGrid({
       facets: ['modality'],
       facet_limit: FACET_LIMIT,
     }),
-    enabled: scholarshipBreakdown === undefined,
+    enabled: showScholarships,
   });
 
   const terms = termsQuery.data?.data ?? [];
@@ -98,19 +84,18 @@ export function ScopeAnalyticsGrid({
   );
   const areaFacet = areasQuery.data?.facets?.area;
   const areaItems = (areaFacet?.items ?? []).map(areaBarItem);
-  const scholarshipItems = scholarshipBreakdown
-    ? breakdownBarItems(scholarshipBreakdown)
-    : (scholarshipsQuery.data?.facets?.modality?.items ?? []).map((item) =>
-        scholarshipBarItem(
-          item.value ?? 'sem-modalidade',
-          item.label ?? item.value,
-          item.count,
-        ),
-      );
+  const scholarshipItems = (
+    scholarshipsQuery.data?.facets?.modality?.items ?? []
+  ).map((item) =>
+    scholarshipBarItem(
+      item.value ?? 'sem-modalidade',
+      item.label ?? item.value,
+      item.count,
+    ),
+  );
 
   const modalityFacet = scholarshipsQuery.data?.facets?.modality;
   const holders =
-    scholarshipHolders ??
     modalityFacet?.covered ??
     scholarshipItems.reduce((total, item) => total + item.value, 0);
   const researchersInScope = areasQuery.data?.pagination?.total_items;
@@ -160,9 +145,9 @@ export function ScopeAnalyticsGrid({
         title: 'Bolsas de produtividade',
         description: 'Docentes por modalidade e nível',
         span: 6,
-        ...(scholarshipBreakdown
-          ? { status: scholarshipItems.length > 0 ? 'ready' : 'empty' }
-          : slotState(scholarshipsQuery, scholarshipItems.length)),
+        ...(showScholarships
+          ? slotState(scholarshipsQuery, scholarshipItems.length)
+          : { status: 'empty' as const }),
         content: (
           <div className="flex flex-col gap-4">
             <p className="flex flex-wrap items-baseline gap-x-2">
@@ -255,20 +240,4 @@ function scholarshipBarItem(
     value,
     barClassName: scholarshipModalityColor(modality).bg,
   };
-}
-
-function breakdownBarItems(
-  breakdown: readonly ScholarshipBreakdownEntry[],
-): BarListItem[] {
-  return [...breakdown]
-    .filter((item) => item.researchers > 0)
-    .sort((a, b) => b.researchers - a.researchers)
-    .slice(0, FACET_LIMIT)
-    .map((item, index) =>
-      scholarshipBarItem(
-        `${item.modality ?? 'sem-modalidade'}-${index}`,
-        item.modality,
-        item.researchers,
-      ),
-    );
 }

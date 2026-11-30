@@ -22,6 +22,9 @@ describe('PeekSection', () => {
       name: 'Ver análises (5 gráficos)',
     });
     expect(expand).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      screen.queryByText('Ver análises (5 gráficos)'),
+    ).not.toBeInTheDocument();
 
     await userEvent.click(expand);
     expect(onOpenChange).toHaveBeenCalledWith(true);

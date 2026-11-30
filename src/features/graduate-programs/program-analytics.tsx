@@ -1,8 +1,5 @@
 import { ChartColumnBig } from 'lucide-react';
-import {
-  SCOPE_ANALYTICS_CHART_COUNT,
-  ScopeAnalyticsGrid,
-} from '@/entities/production/ui/scope-analytics-grid';
+import { ScopeAnalyticsGrid } from '@/entities/production/ui/scope-analytics-grid';
 import { PeekSection } from '@/shared/ui/peek-section';
 
 export interface ProgramAnalyticsProps {
@@ -24,7 +21,7 @@ export function ProgramAnalytics({
       icon={ChartColumnBig}
       open={open}
       onOpenChange={onOpenChange}
-      expandLabel={`Ver análises (${SCOPE_ANALYTICS_CHART_COUNT} gráficos)`}
+      expandLabel="Ver análises do programa"
     >
       <ScopeAnalyticsGrid scope={{ graduate_program_id: [programId] }} />
     </PeekSection>

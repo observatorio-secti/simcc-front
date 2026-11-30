@@ -10,7 +10,7 @@ export interface PeekSectionProps {
   icon?: LucideIcon;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Rótulo do convite para abrir (ex.: "Ver análises (5 gráficos)"). */
+  /** Nome acessível do botão de abrir (não aparece na tela). */
   expandLabel: string;
   /** Prévia decorativa exibida borrada enquanto a seção está recolhida. */
   preview?: ReactNode;
@@ -94,10 +94,11 @@ export function PeekSection({
           />
           <button
             type="button"
+            aria-label={expandLabel}
             aria-expanded={false}
             aria-controls={contentId}
             onClick={() => onOpenChange(true)}
-            className="group absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="group absolute inset-0 flex cursor-pointer items-center justify-center rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             <span className="relative grid size-12 place-items-center">
               <span
@@ -110,9 +111,6 @@ export function PeekSection({
                   className="size-6 animate-peek-nudge motion-reduce:animate-none"
                 />
               </span>
-            </span>
-            <span className="rounded-md bg-card/80 px-2 text-sm font-medium text-foreground">
-              {expandLabel}
             </span>
           </button>
         </div>

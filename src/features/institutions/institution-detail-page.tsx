@@ -506,8 +506,6 @@ export function InstitutionDetailPage({
 
       <InstitutionAnalytics
         institutionId={institutionId}
-        scholarshipBreakdown={scholarshipsBreakdown}
-        scholarshipHolders={scholarshipHoldersCount}
         open={search.analises === true}
         onOpenChange={(open) =>
           updateSearch(

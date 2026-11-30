@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { v2Fixtures } from '@/test/msw/fixtures';
@@ -86,8 +86,10 @@ describe('Análises no detalhe de programa e instituição (T14)', () => {
     });
 
     const expand = await screen.findByRole('button', {
-      name: /ver análises \(5 gráficos\)/i,
+      name: 'Ver análises do programa',
     });
+    // O botão não tem texto visível sob a seta: só o nome acessível.
+    expect(expand).toHaveTextContent('');
     expect(expand).toHaveAttribute('aria-expanded', 'false');
     expect(calls.terms).toHaveLength(0);
     expect(calls.qualisCounts).toHaveLength(0);
@@ -138,7 +140,7 @@ describe('Análises no detalhe de programa e instituição (T14)', () => {
     await waitFor(() => expect(calls.terms.length).toBeGreaterThan(0));
   });
 
-  it('instituição: usa as bolsas do detalhe e não chama /scholarship', async () => {
+  it('instituição: sem o gráfico de bolsas e sem chamar /scholarship', async () => {
     const { calls, handlers } = analyticsSpy();
     const { user } = await renderRoute(`/instituicoes/${INSTITUTION_ID}`, {
       handlers,
@@ -146,17 +148,19 @@ describe('Análises no detalhe de programa e instituição (T14)', () => {
 
     expect(calls.terms).toHaveLength(0);
     await user.click(
-      screen.getByRole('button', { name: /ver análises \(5 gráficos\)/i }),
+      screen.getByRole('button', { name: 'Ver análises da instituição' }),
     );
 
     await waitFor(() => expect(calls.terms.length).toBeGreaterThan(0));
     expect(calls.terms[0]!.getAll('institution_id')).toEqual([INSTITUTION_ID]);
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Artigos por docente e estrato Qualis',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: 'Bolsas de produtividade' }),
+    ).not.toBeInTheDocument();
     expect(calls.scholarships).toHaveLength(0);
-
-    // A fixture da instituição traz `scholarships`: o gráfico sai dele.
-    const list = await screen.findByRole('list', {
-      name: /bolsas de produtividade/i,
-    });
-    expect(within(list).getAllByRole('listitem').length).toBeGreaterThan(0);
   });
 });
