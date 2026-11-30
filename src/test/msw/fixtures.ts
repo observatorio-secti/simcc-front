@@ -676,8 +676,16 @@ export const v2Fixtures: V2Fixtures = {
   '/scholarship': makeListResponse([scholarshipItem], {}, null),
   '/researcher/{researcher_id}/terms': {
     data: [
-      { term: 'solos', frequency: 14 },
-      { term: 'redes', frequency: 9 },
+      { term: 'solos', label: 'solos', frequency: 14 },
+      { term: 'redes', label: 'redes', frequency: 9 },
+    ],
+    meta: openApiMeta,
+  },
+  '/metrics/terms': {
+    data: [
+      { term: 'educacao', label: 'educação', frequency: 31 },
+      { term: 'saude', label: 'saúde', frequency: 16 },
+      { term: 'danca', label: 'dança', frequency: 12 },
     ],
     meta: openApiMeta,
   },

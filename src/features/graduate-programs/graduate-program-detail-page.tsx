@@ -64,6 +64,7 @@ import {
   type GraduateProgramDetailSearch,
   type GraduateProgramDetailTab,
 } from './search';
+import { ProgramAnalytics } from './program-analytics';
 
 const DEFAULT_DETAIL_SEARCH: GraduateProgramDetailSearch =
   graduateProgramDetailSearch.schema.parse({});
@@ -553,6 +554,17 @@ export function GraduateProgramDetailPage({
         </div>
 
         <ResearchLines lines={researchLines} />
+
+        <ProgramAnalytics
+          programId={programId}
+          open={search.analises === true}
+          onOpenChange={(open) =>
+            updateSearch(
+              { analises: open ? true : undefined },
+              { resetPage: false },
+            )
+          }
+        />
 
         <Tabs
           value={activeTab}

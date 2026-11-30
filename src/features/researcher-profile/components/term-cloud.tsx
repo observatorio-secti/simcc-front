@@ -1,16 +1,13 @@
 import { useMemo } from 'react';
 import { Cloud } from 'lucide-react';
 import type { ResearcherTerm } from '@/entities/researcher/model';
-import { formatCount } from '@/entities/researcher/model';
-import { cn } from '@/shared/lib/cn';
 import { Card } from '@/shared/ui/card';
 import { Skeleton } from '@/shared/ui/skeleton';
+import { TermCloudSvg } from '@/shared/ui/term-cloud';
 import {
   computeTermCloudLayout,
   DEFAULT_MAX_TERMS,
-  TERM_CLOUD_HEIGHT,
-  TERM_CLOUD_WIDTH,
-} from './term-cloud-layout';
+} from '@/shared/ui/term-cloud-layout';
 
 export interface TermCloudProps {
   terms: readonly ResearcherTerm[];
@@ -62,33 +59,11 @@ export function TermCloud({
         Nuvem de termos
       </h2>
       <Card className="p-3">
-        <svg
-          viewBox={`0 0 ${TERM_CLOUD_WIDTH} ${TERM_CLOUD_HEIGHT}`}
-          role="img"
-          aria-label="Nuvem de termos mais frequentes nas produções"
-          className="h-auto w-full select-none"
-        >
-          {placedTerms.map((item) => (
-            <g
-              key={item.term}
-              transform={`translate(${item.x}, ${item.y}) rotate(${item.rotate})`}
-            >
-              <title>{`${item.term} (${formatCount(item.frequency)} ocorrências)`}</title>
-              <text
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontSize={item.fontSize}
-                fontWeight={item.fontWeight}
-                className={cn(
-                  'fill-current capitalize transition-opacity hover:opacity-75',
-                  item.colorClass,
-                )}
-              >
-                {item.term}
-              </text>
-            </g>
-          ))}
-        </svg>
+        <TermCloudSvg
+          terms={terms}
+          maxTerms={maxTerms}
+          ariaLabel="Nuvem de termos mais frequentes nas produções"
+        />
       </Card>
     </section>
   );

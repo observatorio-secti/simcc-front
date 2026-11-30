@@ -133,3 +133,33 @@
     opacity: 0;
   }
 }
+
+/* Seção recolhida com prévia (PeekSection): a seta desce de leve e o halo
+   pulsa para sugerir o clique. Com prefers-reduced-motion, as classes
+   motion-reduce:animate-none desligam as duas. */
+@theme {
+  --animate-peek-nudge: peek-nudge 1.6s ease-in-out infinite;
+  --animate-peek-halo: peek-halo 1.6s ease-out infinite;
+
+  @keyframes peek-nudge {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  @keyframes peek-halo {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    80%,
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+}

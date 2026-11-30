@@ -151,6 +151,8 @@ export const graduateProgramDetailSearch = createListSearch({
       .optional()
       .catch(undefined),
     production: productionRefParam,
+    /** Seção "Análises" aberta (só então os gráficos buscam dados). */
+    analises: z.literal(true).optional().catch(undefined),
   },
 });
 

@@ -51,6 +51,8 @@ export const institutionDetailSearch = createListSearch({
     tab: z.enum(INSTITUTION_DETAIL_TABS).optional().catch(undefined),
     view: z.enum(INSTITUTION_VIEW_MODES).optional().catch(undefined),
     production: productionRefParam,
+    /** Seção "Análises" aberta (só então os gráficos buscam dados). */
+    analises: z.literal(true).optional().catch(undefined),
   },
 });
 
