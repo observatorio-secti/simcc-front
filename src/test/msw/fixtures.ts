@@ -570,6 +570,22 @@ export const v2Fixtures: V2Fixtures = {
   '/analytics': {
     data: [
       {
+        date: '2026-11-18',
+        event_name: 'page_view',
+        country: 'Brazil',
+        host_name: 'observatoriocti.secti.ba.gov.br',
+        event_count: 1200,
+        active_users: 310,
+      },
+      {
+        date: '2026-11-18',
+        event_name: 'session_start',
+        country: 'Brazil',
+        host_name: 'observatoriocti.secti.ba.gov.br',
+        event_count: 420,
+        active_users: 310,
+      },
+      {
         date: '2026-11-19',
         event_name: 'page_view',
         country: 'Brazil',
@@ -577,10 +593,26 @@ export const v2Fixtures: V2Fixtures = {
         event_count: 1840,
         active_users: 412,
       },
+      {
+        date: '2026-11-19',
+        event_name: 'session_start',
+        country: 'Brazil',
+        host_name: 'observatoriocti.secti.ba.gov.br',
+        event_count: 580,
+        active_users: 412,
+      },
+      {
+        date: '2026-11-19',
+        event_name: 'first_visit',
+        country: 'United States',
+        host_name: 'observatoriocti.secti.ba.gov.br',
+        event_count: 195,
+        active_users: 195,
+      },
     ],
     summary: {
-      total_events: 1840,
-      total_active_users: 412,
+      total_events: 4235,
+      total_active_users: 722,
       start_date: '2026-11-01',
       end_date: '2026-11-19',
     },
