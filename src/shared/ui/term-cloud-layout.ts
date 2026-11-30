@@ -1,4 +1,9 @@
-import type { ResearcherTerm } from '@/entities/researcher/model';
+/** Termo da nuvem: `term` é a chave; `label`, quando houver, é o texto exibido. */
+export interface TermCloudInput {
+  term: string;
+  label?: string;
+  frequency: number;
+}
 
 export const TERM_CLOUD_WIDTH = 320;
 export const TERM_CLOUD_HEIGHT = 240;
@@ -14,6 +19,7 @@ const MAX_SPIRAL_STEPS = 450;
 
 export interface PlacedTerm {
   term: string;
+  label: string;
   frequency: number;
   x: number;
   y: number;
@@ -131,7 +137,7 @@ function tryPlaceTerm(
  * de termos em SVG, sem depender de medição de DOM (`getBBox`/`canvas`).
  */
 export function computeTermCloudLayout(
-  terms: readonly ResearcherTerm[],
+  terms: readonly TermCloudInput[],
   options: {
     maxTerms?: number;
     width?: number;
@@ -147,6 +153,7 @@ export function computeTermCloudLayout(
   const normalized = terms
     .map((item) => ({
       term: item.term.trim(),
+      label: (item.label ?? item.term).trim() || item.term.trim(),
       frequency: item.frequency,
     }))
     .filter((item) => item.term.length > 0)
@@ -173,7 +180,7 @@ export function computeTermCloudLayout(
 
     const rawFontSize = MIN_FONT_SIZE + ratio * (MAX_FONT_SIZE - MIN_FONT_SIZE);
     const maxSafeFontSize =
-      (width - MARGIN * 2 - PADDING_X) / Math.max(1, item.term.length * 0.6);
+      (width - MARGIN * 2 - PADDING_X) / Math.max(1, item.label.length * 0.6);
     const initialFontSize = Math.max(
       MIN_FIT_FONT_SIZE,
       Math.round(Math.min(rawFontSize, maxSafeFontSize) * 10) / 10,
@@ -181,11 +188,12 @@ export function computeTermCloudLayout(
 
     const fontWeight = getFontWeight(ratio);
     const colorClass = getColorClass(ratio);
-    const shouldRotate = index > 2 && index % 4 === 3 && item.term.length <= 12;
+    const shouldRotate =
+      index > 2 && index % 4 === 3 && item.label.length <= 12;
     const preferredRotate: 0 | -90 = shouldRotate ? -90 : 0;
 
     let candidate = tryPlaceTerm(
-      item.term,
+      item.label,
       initialFontSize,
       fontWeight,
       preferredRotate,
@@ -201,7 +209,7 @@ export function computeTermCloudLayout(
     if (!candidate && preferredRotate === -90) {
       finalRotate = 0;
       candidate = tryPlaceTerm(
-        item.term,
+        item.label,
         initialFontSize,
         fontWeight,
         0,
@@ -218,7 +226,7 @@ export function computeTermCloudLayout(
         Math.round(initialFontSize * 0.8 * 10) / 10,
       );
       candidate = tryPlaceTerm(
-        item.term,
+        item.label,
         finalFontSize,
         fontWeight,
         finalRotate,
@@ -234,6 +242,7 @@ export function computeTermCloudLayout(
     placedBoxes.push(candidate.box);
     placed.push({
       term: item.term,
+      label: item.label,
       frequency: item.frequency,
       x: candidate.x,
       y: candidate.y,

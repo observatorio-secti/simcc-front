@@ -183,6 +183,11 @@ describe('MSW da API v2', () => {
         }),
       ),
       unwrap(simcc.GET('/metrics/general')),
+      unwrap(
+        simcc.GET('/metrics/terms', {
+          params: { query: { graduate_program_id: [id] } },
+        }),
+      ),
     ];
 
     expect(calls).toHaveLength(Object.keys(v2Fixtures).length);
