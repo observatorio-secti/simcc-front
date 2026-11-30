@@ -52,6 +52,7 @@ import {
   type InstitutionDetailSearch,
   type InstitutionDetailTab,
 } from './search-schema';
+import { InstitutionAnalytics } from './institution-analytics';
 
 function isInstitutionDetailTab(value: string): value is InstitutionDetailTab {
   return (
@@ -502,6 +503,19 @@ export function InstitutionDetailPage({
           </a>
         )}
       </div>
+
+      <InstitutionAnalytics
+        institutionId={institutionId}
+        scholarshipBreakdown={scholarshipsBreakdown}
+        scholarshipHolders={scholarshipHoldersCount}
+        open={search.analises === true}
+        onOpenChange={(open) =>
+          updateSearch(
+            { analises: open ? true : undefined },
+            { resetPage: false },
+          )
+        }
+      />
 
       <Tabs
         value={activeTab}

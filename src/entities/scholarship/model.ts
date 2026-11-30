@@ -113,3 +113,18 @@ export function formatScholarshipQuantities(
   }
   return parts.length > 0 ? parts.join(' · ') : null;
 }
+
+/**
+ * Rótulo curto da modalidade com nível ("PQ 1A", "DT 2"), para gráficos.
+ * Modalidade fora de PQ/DT volta como veio.
+ */
+export function formatScholarshipModalityShort(
+  modality: string | null | undefined,
+): string {
+  const cleaned = cleanText(modality);
+  if (!cleaned) return 'Sem modalidade';
+  const key = scholarshipModalityKey(cleaned);
+  if (!key) return cleaned;
+  const level = /[-–]\s*([^-–]+)$/.exec(cleaned)?.[1]?.trim();
+  return level ? `${key} ${level}` : key;
+}
