@@ -2502,6 +2502,11 @@ export interface components {
              */
             covered?: number | null;
             /**
+             * Overlap
+             * @description Itens distintos do resultado com mais de um valor na faceta. Só na faceta collection
+             */
+            overlap?: number | null;
+            /**
              * Items
              * @description Valores mais frequentes e os valores selecionados
              */
@@ -2633,6 +2638,7 @@ export interface components {
              * @description Instituição do programa
              */
             institution_id?: string | null;
+            institution?: components["schemas"]["InstitutionRef"] | null;
             /**
              * Area
              * @description Área de avaliação
@@ -2663,7 +2669,6 @@ export interface components {
              * @description Cidade
              */
             city?: string | null;
-            institution?: components["schemas"]["InstitutionRef"] | null;
             /**
              * Code
              * @description Código CAPES
@@ -2819,6 +2824,7 @@ export interface components {
              * @description Instituição do programa
              */
             institution_id?: string | null;
+            institution?: components["schemas"]["InstitutionRef"] | null;
             /**
              * Area
              * @description Área de avaliação
@@ -5240,7 +5246,7 @@ export interface operations {
                 sort_by?: "name" | "id" | "relevance" | "matches" | "articles" | "citations" | "qualis_a1" | "qualis_a2" | "qualis_a3" | "qualis_a4" | "qualis_b1" | "qualis_b2" | "qualis_b3" | "qualis_b4" | "qualis_b5" | "qualis_c" | "qualis_not_rated" | "qualis_not_applicable";
                 /** @description Direção da ordenação (asc/desc) */
                 sort_order?: ("asc" | "desc") | null;
-                /** @description Lista de facets opt-in (area, city, classification, graduate_program, graduation, identity_territory, institution, modality, source_type, territory_city, year) */
+                /** @description Lista de facets opt-in (area, city, classification, collection, graduate_program, graduation, identity_territory, institution, modality, source_type, territory_city, year) */
                 facets?: string[];
                 /** @description Recursos adicionais opt-in (ex.: matches, qualis_counts) */
                 include?: string[];

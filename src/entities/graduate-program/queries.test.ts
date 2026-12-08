@@ -66,6 +66,11 @@ describe('graduateProgramListQueryOptions', () => {
             id: 'prog-1',
             name: 'Programa de Pós-Graduação em Ciência da Computação',
             acronym: 'PGCOMP',
+            institution: {
+              id: 'inst-ufba',
+              name: 'Universidade Federal da Bahia',
+              acronym: 'UFBA',
+            },
           },
         ],
         pagination: { page: 1, per_page: 20, total_items: 1, total_pages: 1 },
@@ -98,6 +103,7 @@ describe('graduateProgramListQueryOptions', () => {
     controller.abort();
     expect(request.signal.aborted).toBe(true);
     expect(result?.data[0]?.id).toBe('prog-1');
+    expect(result?.data[0]?.institution?.acronym).toBe('UFBA');
   });
 });
 

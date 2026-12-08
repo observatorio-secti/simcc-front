@@ -1,8 +1,25 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import type { GraduateProgramSummary } from '../model';
 import { ProgramCard } from './program-card';
 
 describe('ProgramCard', () => {
+  it('renderiza a instituição presente no resumo da listagem', () => {
+    const program = {
+      id: 'prog-comp',
+      name: 'Programa de Pós-Graduação em Ciência da Computação',
+      institution: {
+        id: 'inst-ufba',
+        name: 'Universidade Federal da Bahia',
+        acronym: 'UFBA',
+      },
+    } satisfies GraduateProgramSummary;
+
+    render(<ProgramCard program={program} />);
+
+    expect(screen.getByText('UFBA')).toBeInTheDocument();
+  });
+
   it('renderiza card plano sc-entity com instituição, cidade, conceito e contagens', () => {
     render(
       <ProgramCard
