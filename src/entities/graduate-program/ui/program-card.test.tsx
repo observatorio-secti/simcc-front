@@ -8,6 +8,7 @@ describe('ProgramCard', () => {
     const program = {
       id: 'prog-comp',
       name: 'Programa de Pós-Graduação em Ciência da Computação',
+      is_associative: false,
       institution: {
         id: 'inst-ufba',
         name: 'Universidade Federal da Bahia',
