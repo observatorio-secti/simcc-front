@@ -273,13 +273,17 @@ function InstitutionProgramsTab({
   return (
     <div aria-busy={isFetching || undefined} className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        {programs.map((program) => (
-          <ProgramCard
-            key={program.id}
-            program={program}
-            institutionLabel={institutionLabel}
-          />
-        ))}
+        {programs.map((program) => {
+          const hasProgramInst =
+            Boolean(program.headquarters) || Boolean(program.institution);
+          return (
+            <ProgramCard
+              key={program.id}
+              program={program}
+              institutionLabel={hasProgramInst ? undefined : institutionLabel}
+            />
+          );
+        })}
       </div>
 
       {data?.pagination && (

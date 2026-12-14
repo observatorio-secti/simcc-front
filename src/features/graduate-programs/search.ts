@@ -154,6 +154,8 @@ export const graduateProgramDetailSearch = createListSearch({
     production: productionRefParam,
     /** Seção "Análises" aberta (só então os gráficos buscam dados). */
     analises: z.literal(true).optional().catch(undefined),
+    /** Filtra a aba de pesquisadores para exibir apenas perfis indexados no SIMCC. */
+    only_linked: z.literal(true).optional().catch(undefined),
     ...analyticsYearExtraParams(),
   },
 });

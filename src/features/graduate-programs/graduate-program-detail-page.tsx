@@ -15,6 +15,7 @@ import {
   ExternalLink,
   GraduationCap,
   Hash,
+  Info,
   Mail,
   MapPin,
   Phone,
@@ -28,13 +29,20 @@ import {
 import {
   cleanProgramText,
   formatCapesRating,
+  formatCount,
+  formatFacultyCategory,
   formatProgramArea,
   formatProgramLocation,
   formatProgramModality,
   formatProgramType,
   resolveProgramAreaColor,
+  type GraduateProgramResearcherItem,
+  type ProgramInstitution,
 } from '@/entities/graduate-program/model';
-import { graduateProgramDetailQueryOptions } from '@/entities/graduate-program/queries';
+import {
+  graduateProgramDetailQueryOptions,
+  graduateProgramResearchersQueryOptions,
+} from '@/entities/graduate-program/queries';
 import { ResearchLines } from '@/entities/graduate-program/ui/research-lines';
 import { InstitutionRef } from '@/entities/institution/ui/institution-ref';
 import type { ProductionKind } from '@/entities/production/model';
@@ -44,7 +52,6 @@ import {
   PRODUCTION_TAB_KINDS,
 } from '@/entities/production/ui/productions-tab-config';
 import type { ResearcherSummary } from '@/entities/researcher/model';
-import { researcherListQueryOptions } from '@/entities/researcher/queries';
 import { PersonCard } from '@/entities/researcher/ui/person-card';
 import { cn } from '@/shared/lib/cn';
 import { FALLBACK_COLOR } from '@/shared/lib/design-tokens';
@@ -56,11 +63,13 @@ import { Badge, Dot, Tag } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { EmptyState } from '@/shared/ui/empty-state';
+import { focusRing } from '@/shared/ui/focus-ring';
 import { Input } from '@/shared/ui/input';
 import { LoadingBlock } from '@/shared/ui/loading-block';
 import { Pagination } from '@/shared/ui/pagination';
 import { PowerBiEmbed } from '@/shared/ui/power-bi-embed';
 import { StatCard } from '@/shared/ui/stat-card';
+import { Switch } from '@/shared/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { DISCENTES_PANEL } from './program-panels';
 import {
@@ -89,6 +98,152 @@ export interface GraduateProgramDetailPageProps {
   onOpenProduction?: (kind: ProductionKind, id: string) => void;
 }
 
+function CoverageNotice({ children }: { children: ReactNode }) {
+  return (
+    <div
+      role="note"
+      className="flex items-start gap-2.5 rounded-lg border bg-muted/40 px-3.5 py-2.5 text-xs text-muted-foreground"
+    >
+      <Info className="mt-0.5 size-4 shrink-0 text-eng-blue" aria-hidden />
+      <p className="leading-relaxed">{children}</p>
+    </div>
+  );
+}
+
+function UnlinkedFacultyCard({
+  item,
+}: {
+  item: Pick<
+    GraduateProgramResearcherItem,
+    'name' | 'category' | 'ies_acronym' | 'lattes_id'
+  >;
+}) {
+  const categoryLabel = formatFacultyCategory(item.category);
+  const iesLabel = cleanProgramText(item.ies_acronym);
+  const lattesId = cleanProgramText(item.lattes_id);
+
+  return (
+    <Card className="h-full">
+      <CardContent className="flex items-start gap-3 p-4">
+        <span
+          aria-hidden
+          className="grid size-11 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground"
+        >
+          <User className="size-5" />
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <Link
+            to="/busca"
+            search={{ q: item.name, type: 'name' }}
+            className={cn(
+              'line-clamp-2 rounded-sm text-sm leading-snug font-semibold text-foreground underline-offset-4 transition-colors hover:text-eng-blue hover:underline',
+              focusRing,
+            )}
+          >
+            {item.name}
+          </Link>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {categoryLabel && <Tag variant="neutral">{categoryLabel}</Tag>}
+            {iesLabel && <Badge variant="outline">{iesLabel}</Badge>}
+            <Badge variant="outline" className="text-muted-foreground">
+              Não indexado no SIMCC
+            </Badge>
+          </div>
+
+          {lattesId && (
+            <a
+              href={`https://lattes.cnpq.br/${encodeURIComponent(lattesId)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-1 text-xs text-muted-foreground hover:text-eng-blue hover:underline"
+            >
+              <span>Lattes</span>
+              <ExternalLink className="size-3" aria-hidden />
+            </a>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ProgramInstitutionRow({
+  institution,
+  isHeadquarters,
+}: {
+  institution: ProgramInstitution;
+  isHeadquarters: boolean;
+}) {
+  const siteUrl = normalizeSiteUrl(institution.site);
+  const email = cleanProgramText(institution.email);
+  const phone = cleanProgramText(institution.phone);
+
+  return (
+    <div className="flex flex-col gap-1.5 rounded-md border bg-card p-3">
+      <div className="flex flex-wrap items-center gap-1.5">
+        {institution.id ? (
+          <Link
+            to="/instituicoes/$id"
+            params={{ id: institution.id }}
+            search={{} as never}
+            className={cn(
+              'text-sm font-medium text-foreground underline-offset-4 hover:text-eng-blue hover:underline',
+              focusRing,
+            )}
+          >
+            {institution.name}
+          </Link>
+        ) : (
+          <span className="text-sm font-medium text-foreground">
+            {institution.name}
+          </span>
+        )}
+        {institution.acronym && (
+          <Tag variant="neutral">{institution.acronym}</Tag>
+        )}
+        {isHeadquarters && <Tag variant="brand">Sede</Tag>}
+        {!institution.is_partner && (
+          <Badge variant="outline" className="text-muted-foreground">
+            Externa
+          </Badge>
+        )}
+      </div>
+
+      {(phone || email || siteUrl) && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+          {phone && (
+            <span className="inline-flex items-center gap-1">
+              <Phone className="size-3 shrink-0" aria-hidden />
+              <span>{phone}</span>
+            </span>
+          )}
+          {email && (
+            <a
+              href={`mailto:${email}`}
+              className="inline-flex items-center gap-1 hover:text-eng-blue hover:underline"
+            >
+              <Mail className="size-3 shrink-0" aria-hidden />
+              <span className="break-all">{email}</span>
+            </a>
+          )}
+          {siteUrl && (
+            <a
+              href={siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-eng-blue hover:underline"
+            >
+              <span>Site</span>
+              <ExternalLink className="size-3 shrink-0" aria-hidden />
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function GraduateProgramResearchersTab({
   programId,
   search,
@@ -103,8 +258,8 @@ function GraduateProgramResearchersTab({
   onClearQuery: () => void;
 }) {
   const { data, isPending, isFetching } = useQuery(
-    researcherListQueryOptions({
-      graduate_program_id: [programId],
+    graduateProgramResearchersQueryOptions(programId, {
+      only_linked: search.only_linked === true ? true : undefined,
       q: search.q,
       page: search.page,
       per_page: search.per_page,
@@ -115,16 +270,21 @@ function GraduateProgramResearchersTab({
     return <LoadingBlock />;
   }
 
-  const researchers = data?.data ?? [];
-  if (researchers.length === 0) {
+  const members = data?.data ?? [];
+  const counts = data?.counts;
+  const onlyLinked = search.only_linked === true;
+
+  if (members.length === 0) {
     return (
       <EmptyState
         icon={Users}
-        title="Nenhum pesquisador encontrado"
+        title="Nenhum docente encontrado"
         description={
           search.q
-            ? `Não encontramos pesquisadores para "${search.q}" neste programa.`
-            : 'Este programa ainda não possui pesquisadores listados.'
+            ? `Não encontramos docentes para "${search.q}" neste programa.`
+            : onlyLinked
+              ? 'Nenhum docente deste programa possui currículo indexado no SIMCC.'
+              : 'Este programa ainda não possui docentes listados.'
         }
         action={
           search.q ? (
@@ -139,13 +299,45 @@ function GraduateProgramResearchersTab({
 
   return (
     <div aria-busy={isFetching || undefined} className="flex flex-col gap-4">
+      {counts && counts.unlinked > 0 && (
+        <CoverageNotice>
+          {onlyLinked ? (
+            <>
+              Exibindo apenas os{' '}
+              <strong>{formatCount(counts.linked)} docentes</strong> com
+              currículo Lattes indexado no SIMCC (de um total de{' '}
+              <strong>{formatCount(counts.total)}</strong> registrados na
+              CAPES). Desligue o switch acima para visualizar também os{' '}
+              {formatCount(counts.unlinked)} docentes sem perfil na plataforma.
+            </>
+          ) : (
+            <>
+              Listando todos os{' '}
+              <strong>{formatCount(counts.total)} docentes</strong> registrados
+              na CAPES: <strong>{formatCount(counts.linked)}</strong> possuem
+              currículo indexado no SIMCC e{' '}
+              <strong>{formatCount(counts.unlinked)}</strong> ainda não estão na
+              plataforma (suas produções não entram nas abas de produção
+              abaixo).
+            </>
+          )}
+        </CoverageNotice>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        {researchers.map((researcher) => (
-          <PersonCard
-            key={researcher.id}
-            researcher={researcher as ResearcherSummary}
-          />
-        ))}
+        {members.map((member, index) =>
+          member.is_linked && member.researcher ? (
+            <PersonCard
+              key={member.researcher.id}
+              researcher={member.researcher as ResearcherSummary}
+            />
+          ) : (
+            <UnlinkedFacultyCard
+              key={`${member.name}-${index}`}
+              item={member}
+            />
+          ),
+        )}
       </div>
 
       {data?.pagination && (
@@ -360,6 +552,17 @@ export function GraduateProgramDetailPage({
   const phone = cleanProgramText(program.phone);
   const start = cleanProgramText(program.start);
   const researchLines = program.research_lines ?? [];
+  const headquarters = program.headquarters ?? null;
+  const partnerInstitutions = program.partner_institutions ?? [];
+  const totalResearchers = program.counts?.researchers ?? 0;
+  const linkedResearchers =
+    program.counts?.researchers_linked ?? totalResearchers;
+  const unlinkedResearchers = Math.max(0, totalResearchers - linkedResearchers);
+  const onlyLinked = search.only_linked === true;
+  const productionCoverageNote =
+    unlinkedResearchers > 0
+      ? `As produções e indicadores deste programa consideram exclusivamente os ${formatCount(linkedResearchers)} docentes com currículo Lattes indexado no SIMCC (de ${formatCount(totalResearchers)} registrados na CAPES).`
+      : null;
   const analyticsYears = resolveAnalyticsYears(search);
 
   return (
@@ -415,12 +618,44 @@ export function GraduateProgramDetailPage({
                   </p>
                 )}
 
-                {program.institution && (
-                  <div className="pt-1">
-                    <InstitutionRef
-                      institution={program.institution}
-                      showIcon
-                    />
+                {(headquarters || program.institution) && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {headquarters ? (
+                      headquarters.id ? (
+                        <InstitutionRef
+                          institution={{
+                            id: headquarters.id,
+                            name: headquarters.name,
+                            acronym: headquarters.acronym,
+                          }}
+                          showIcon
+                        />
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
+                          <Building2
+                            className="size-4 shrink-0 text-muted-foreground"
+                            aria-hidden
+                          />
+                          <span>{headquarters.name}</span>
+                        </span>
+                      )
+                    ) : (
+                      program.institution && (
+                        <InstitutionRef
+                          institution={program.institution}
+                          showIcon
+                        />
+                      )
+                    )}
+                    {partnerInstitutions.length > 0 && (
+                      <Tag variant="brand">Sede</Tag>
+                    )}
+                    {program.is_associative && (
+                      <Badge variant="outline">
+                        Programa em rede ({partnerInstitutions.length + 1}{' '}
+                        instituições)
+                      </Badge>
+                    )}
                   </div>
                 )}
 
@@ -511,16 +746,18 @@ export function GraduateProgramDetailPage({
               </div>
             </div>
 
-            {program.institution && (
+            {(headquarters || program.institution) && (
               <div className="flex items-start gap-2.5">
                 <Building2
                   className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                   aria-hidden
                 />
                 <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">Instituição</p>
+                  <p className="text-xs text-muted-foreground">
+                    Instituição sede
+                  </p>
                   <p className="font-medium text-foreground">
-                    {program.institution.name}
+                    {headquarters?.name ?? program.institution?.name}
                   </p>
                 </div>
               </div>
@@ -542,14 +779,69 @@ export function GraduateProgramDetailPage({
         </aside>
       </div>
 
+      {(headquarters || partnerInstitutions.length > 0) &&
+        partnerInstitutions.length > 0 && (
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base font-semibold">
+                Instituições associadas (
+                {partnerInstitutions.length + (headquarters ? 1 : 0)})
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-3 md:grid-cols-2">
+              {headquarters && (
+                <ProgramInstitutionRow
+                  institution={headquarters}
+                  isHeadquarters
+                />
+              )}
+              {partnerInstitutions.map((inst) => (
+                <ProgramInstitutionRow
+                  key={`${inst.ies_code ?? inst.name}`}
+                  institution={inst}
+                  isHeadquarters={false}
+                />
+              ))}
+            </CardContent>
+          </Card>
+        )}
+
       <div className="flex min-w-0 flex-col gap-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <StatCard
-            title="Docentes vinculados"
-            value={program.counts?.researchers ?? 0}
-            caption="pesquisadores no programa"
+            title={
+              onlyLinked ? 'Docentes indexados no SIMCC' : 'Docentes no programa'
+            }
+            value={onlyLinked ? linkedResearchers : totalResearchers}
+            caption={
+              unlinkedResearchers > 0
+                ? onlyLinked
+                  ? `${formatCount(linkedResearchers)} com perfil no SIMCC de ${formatCount(totalResearchers)} na CAPES (base das produções)`
+                  : `${formatCount(totalResearchers)} na CAPES · ${formatCount(linkedResearchers)} no SIMCC e ${formatCount(unlinkedResearchers)} fora da plataforma`
+                : 'pesquisadores com perfil indexado no programa'
+            }
             icon={Users}
-          />
+          >
+            {unlinkedResearchers > 0 && (
+              <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3">
+                <label
+                  htmlFor="program-only-linked-switch"
+                  className="cursor-pointer text-xs font-medium text-foreground"
+                >
+                  Apenas indexados no SIMCC
+                </label>
+                <Switch
+                  id="program-only-linked-switch"
+                  checked={onlyLinked}
+                  onCheckedChange={(checked) =>
+                    updateSearch({
+                      only_linked: checked ? true : undefined,
+                    })
+                  }
+                />
+              </div>
+            )}
+          </StatCard>
           <StatCard
             title="Linhas de pesquisa"
             value={researchLines.length}
@@ -563,6 +855,7 @@ export function GraduateProgramDetailPage({
         <ProgramAnalytics
           programId={programId}
           open={search.analises === true}
+          coverageNote={productionCoverageNote}
           onOpenChange={(open) =>
             updateSearch(
               open
@@ -665,7 +958,10 @@ export function GraduateProgramDetailPage({
           </TabsContent>
 
           {PRODUCTION_TAB_ITEMS.map(({ key, label, kinds }) => (
-            <TabsContent key={key} value={key} className="mt-0">
+            <TabsContent key={key} value={key} className="mt-0 flex flex-col gap-4">
+              {productionCoverageNote && (
+                <CoverageNotice>{productionCoverageNote}</CoverageNotice>
+              )}
               <ProductionsTab
                 scopeFilter={{ graduate_program_id: [programId] }}
                 emptyContext={{

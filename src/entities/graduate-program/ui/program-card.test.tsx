@@ -8,6 +8,7 @@ describe('ProgramCard', () => {
     const program = {
       id: 'prog-comp',
       name: 'Programa de Pós-Graduação em Ciência da Computação',
+      is_associative: false,
       institution: {
         id: 'inst-ufba',
         name: 'Universidade Federal da Bahia',
@@ -152,5 +153,45 @@ describe('ProgramCard', () => {
     expect(screen.getByText('Mestrado')).toBeInTheDocument();
     expect(screen.getByText('Ilhéus, BA')).toBeInTheDocument();
     expect(screen.queryByText('19 docentes')).not.toBeInTheDocument();
+  });
+
+  it('exibe sede + quantidade de associadas e detalhamento de indexados quando houver divergência', () => {
+    render(
+      <ProgramCard
+        program={{
+          id: 'prog-rede',
+          name: 'Difusão do Conhecimento',
+          is_associative: true,
+          headquarters: {
+            id: 'inst-ufba',
+            name: 'Universidade Federal da Bahia',
+            acronym: 'UFBA',
+            is_partner: true,
+          },
+          partner_institutions: [
+            {
+              id: 'inst-uneb',
+              name: 'UNEB',
+              acronym: 'UNEB',
+              is_partner: true,
+            },
+            {
+              id: null,
+              name: 'LNCC',
+              acronym: 'LNCC',
+              is_partner: false,
+            },
+          ],
+          counts: {
+            researchers: 42,
+            researchers_linked: 29,
+            research_lines: 3,
+          },
+        }}
+      />,
+    );
+
+    expect(screen.getByText('UFBA + 2 associadas')).toBeInTheDocument();
+    expect(screen.getByText('42 docentes (29 no SIMCC)')).toBeInTheDocument();
   });
 });

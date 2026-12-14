@@ -92,6 +92,11 @@ describe('MSW da API v2', () => {
           params: { path: { program_id: id } },
         }),
       ),
+      unwrap(
+        simcc.GET('/graduate-program/{program_id}/researchers', {
+          params: { path: { program_id: id } },
+        }),
+      ),
       unwrap(simcc.GET('/production/article')),
       unwrap(
         simcc.GET('/production/article/{article_id}', {
