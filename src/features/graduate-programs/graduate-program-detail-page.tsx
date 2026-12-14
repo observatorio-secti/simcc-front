@@ -123,47 +123,57 @@ function UnlinkedFacultyCard({
   const lattesId = cleanProgramText(item.lattes_id);
 
   return (
-    <Card className="h-full">
-      <CardContent className="flex items-start gap-3 p-4">
-        <span
-          aria-hidden
-          className="grid size-11 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground"
+    <Card className="relative flex aspect-[3/4] flex-col justify-between overflow-hidden border-dashed bg-muted/25 p-3">
+      <div className="flex flex-wrap items-center gap-1.5">
+        {categoryLabel && <Tag variant="neutral">{categoryLabel}</Tag>}
+        <Badge
+          variant="outline"
+          size="sm"
+          className="max-w-full truncate text-muted-foreground"
         >
-          <User className="size-5" />
-        </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <Link
-            to="/busca"
-            search={{ q: item.name, type: 'name' }}
-            className={cn(
-              'line-clamp-2 rounded-sm text-sm leading-snug font-semibold text-foreground underline-offset-4 transition-colors hover:text-eng-blue hover:underline',
-              focusRing,
-            )}
-          >
-            {item.name}
-          </Link>
+          Não indexado no SIMCC
+        </Badge>
+      </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            {categoryLabel && <Tag variant="neutral">{categoryLabel}</Tag>}
-            {iesLabel && <Badge variant="outline">{iesLabel}</Badge>}
-            <Badge variant="outline" className="text-muted-foreground">
-              Não indexado no SIMCC
-            </Badge>
-          </div>
+      <div
+        aria-hidden
+        className="my-auto grid place-items-center py-2 text-muted-foreground/30"
+      >
+        <User className="size-12" strokeWidth={1.5} />
+      </div>
 
-          {lattesId && (
-            <a
-              href={`https://lattes.cnpq.br/${encodeURIComponent(lattesId)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-1 text-xs text-muted-foreground hover:text-eng-blue hover:underline"
-            >
-              <span>Lattes</span>
-              <ExternalLink className="size-3" aria-hidden />
-            </a>
+      <div className="mt-auto flex min-w-0 flex-col gap-1">
+        <Link
+          to="/busca"
+          search={{ q: item.name, type: 'name' }}
+          title={item.name}
+          className={cn(
+            'line-clamp-3 rounded-sm text-sm leading-snug font-semibold text-foreground underline-offset-4 transition-colors hover:text-eng-blue hover:underline',
+            focusRing,
           )}
-        </div>
-      </CardContent>
+        >
+          {item.name}
+        </Link>
+
+        {iesLabel && (
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Building2 className="size-3 shrink-0" aria-hidden />
+            <span className="truncate">{iesLabel}</span>
+          </p>
+        )}
+
+        {lattesId && (
+          <a
+            href={`https://lattes.cnpq.br/${encodeURIComponent(lattesId)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-fit items-center gap-1 text-xs text-muted-foreground hover:text-eng-blue hover:underline"
+          >
+            <span>Lattes</span>
+            <ExternalLink className="size-3" aria-hidden />
+          </a>
+        )}
+      </div>
     </Card>
   );
 }
