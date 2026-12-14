@@ -52,6 +52,8 @@ export interface FacetFieldConfig {
   kind?: 'checkbox' | 'range';
   /** Exibe campo de busca local para filtrar opções da faceta. */
   searchable?: boolean;
+  /** Nota explicativa exibida dentro da faceta aberta. */
+  hint?: string;
 }
 
 export interface FacetPanelProps {
@@ -708,6 +710,11 @@ export function FacetPanel({
                   )}
                 </AccordionTrigger>
                 <AccordionContent>
+                  {fieldConfig?.hint && (
+                    <p className="mb-2 text-[11px] leading-relaxed text-muted-foreground">
+                      {fieldConfig.hint}
+                    </p>
+                  )}
                   <CheckboxFacetList
                     facetKey={facetKey}
                     paramName={paramName}

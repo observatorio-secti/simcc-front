@@ -19,12 +19,13 @@ const PGCOMP_PROGRAM: GraduateProgramDetail = {
   state: 'BA',
   city: 'SALVADOR',
   type: 'Mestrado e Doutorado',
+  is_associative: false,
   institution: {
     id: 'inst-ufba',
     name: 'Universidade Federal da Bahia',
     acronym: 'UFBA',
   },
-  counts: { researchers: 38 },
+  counts: { researchers: 38, researchers_linked: 38, research_lines: 3 },
   research_lines: [
     {
       name: 'Engenharia de Software e Sistemas Distribuídos',
@@ -57,12 +58,13 @@ const SAUDE_COLETIVA_PROGRAM: GraduateProgramDetail = {
   rating: '5',
   state: 'BA',
   city: 'FEIRA DE SANTANA',
+  is_associative: false,
   institution: {
     id: 'inst-uefs',
     name: 'Universidade Estadual de Feira de Santana',
     acronym: 'UEFS',
   },
-  counts: { researchers: 24 },
+  counts: { researchers: 24, researchers_linked: 24, research_lines: 2 },
   research_lines: [
     {
       name: 'Epidemiologia das Doenças Transmissíveis e Crônicas',
@@ -84,6 +86,7 @@ const BIOTEC_PROGRAM: GraduateProgramSummary = {
   name: 'Mestrado Profissional em Propriedade Intelectual e Transferência de Tecnologia para a Inovação',
   acronym: 'PROFNIT',
   institution_id: 'inst-uesc',
+  is_associative: false,
   area: 'INTERDISCIPLINAR',
   modality: 'PROFISSIONAL',
   type: 'Mestrado Profissional',
@@ -102,12 +105,13 @@ const HUMANAS_PROGRAM: GraduateProgramDetail = {
   rating: '5',
   state: 'BA',
   city: 'SALVADOR',
+  is_associative: false,
   institution: {
     id: 'inst-uneb',
     name: 'Universidade do Estado da Bahia',
     acronym: 'UNEB',
   },
-  counts: { researchers: 42 },
+  counts: { researchers: 42, researchers_linked: 42, research_lines: 0 },
   research_lines: [],
 };
 

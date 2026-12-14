@@ -45,6 +45,7 @@ export const RESULTS_FACET_CONFIG: Record<string, FacetFieldConfig> = {
   graduate_program: {
     label: 'Programas de pós-graduação',
     searchable: true,
+    hint: 'Considera apenas docentes com currículo indexado no SIMCC.',
     formatItemLabel: (item) => titleCaseLabel(item.label),
   },
   identity_territory: {

@@ -41,6 +41,7 @@ const programA: GraduateProgramSummary = {
   id: 'prog-1',
   name: 'Programa de Pós-Graduação em Ciência da Computação',
   acronym: 'PGCOMP',
+  is_associative: false,
   area: 'CIÊNCIAS EXATAS E DA TERRA',
   modality: 'ACADÊMICO',
   type: 'MESTRADO E DOUTORADO',
@@ -53,6 +54,7 @@ const programB: GraduateProgramSummary = {
   id: 'prog-2',
   name: 'Programa de Pós-Graduação em Saúde Coletiva',
   acronym: 'PPGSC',
+  is_associative: false,
   area: 'CIÊNCIAS DA SAÚDE',
   modality: 'PROFISSIONAL',
   type: 'MESTRADO PROFISSIONAL',
@@ -79,6 +81,8 @@ const programDetail: GraduateProgramDetail = {
   },
   counts: {
     researchers: 28,
+    researchers_linked: 28,
+    research_lines: 1,
   },
   research_lines: [
     {
@@ -319,7 +323,7 @@ describe('Rotas de Pós-graduação (T5)', () => {
     ).toBeInTheDocument();
   });
   it('não exibe seção Painel nem Produção geral, e lista pesquisadores, produções e discentes em abas diretas', async () => {
-    const capturedResearcherProgramIds: string[] = [];
+    const capturedProgramResearchersIds: string[] = [];
     const capturedArticleProgramIds: string[] = [];
 
     const { router, user } = await renderRoute('/pos-graduacao/prog-1', {
@@ -330,13 +334,15 @@ describe('Rotas de Pós-graduação (T5)', () => {
             meta: { data_as_of: '2026-11-20T00:00:00Z' },
           }),
         ),
-        http.get(simccV2Url('/researcher'), ({ request }) => {
-          const url = new URL(request.url);
-          capturedResearcherProgramIds.push(
-            ...url.searchParams.getAll('graduate_program_id'),
-          );
-          return HttpResponse.json(v2Fixtures['/researcher']);
-        }),
+        http.get(
+          simccV2Url('/graduate-program/{program_id}/researchers'),
+          ({ params }) => {
+            capturedProgramResearchersIds.push(String(params.program_id));
+            return HttpResponse.json(
+              v2Fixtures['/graduate-program/{program_id}/researchers'],
+            );
+          },
+        ),
         http.get(simccV2Url('/production/article'), ({ request }) => {
           const url = new URL(request.url);
           capturedArticleProgramIds.push(
@@ -361,7 +367,7 @@ describe('Rotas de Pós-graduação (T5)', () => {
     ).not.toBeInTheDocument();
 
     await waitFor(() => {
-      expect(capturedResearcherProgramIds).toContain('prog-1');
+      expect(capturedProgramResearchersIds).toContain('prog-1');
     });
 
     await user.click(screen.getByRole('tab', { name: 'Discentes' }));
@@ -389,5 +395,154 @@ describe('Rotas de Pós-graduação (T5)', () => {
     await waitFor(() => {
       expect(router.state.location.searchStr).toContain('production=article');
     });
+  });
+
+  it('exibe instituições associadas, docentes não cadastrados, Switch de quantidades e avisos de cobertura', async () => {
+    const networkProgram: GraduateProgramDetail = {
+      ...programDetail,
+      id: 'prog-rede',
+      name: 'Difusão do Conhecimento',
+      acronym: 'DMMDC',
+      is_associative: true,
+      headquarters: {
+        id: 'inst-ufba',
+        ies_code: '4354',
+        name: 'UNIVERSIDADE FEDERAL DA BAHIA',
+        acronym: 'UFBA',
+        is_partner: true,
+        email: 'dmmdc@ufba.br',
+        phone: '(71) 32837287',
+        site: 'http://www.difusao.dmmdc.ufba.br/',
+      },
+      partner_institutions: [
+        {
+          id: 'inst-uneb',
+          ies_code: '3870',
+          name: 'UNIVERSIDADE DO ESTADO DA BAHIA',
+          acronym: 'UNEB',
+          is_partner: true,
+          email: 'dmmdc@ufba.br',
+          phone: '(71) 36345370',
+          site: 'http://www.uneb.br/',
+        },
+        {
+          id: null,
+          ies_code: '5227',
+          name: 'LABORATÓRIO NACIONAL DE COMPUTAÇÃO CIENTÍFICA',
+          acronym: 'LNCC',
+          is_partner: false,
+          email: 'dmmdc@ufba.br',
+          phone: '(24) 22336024',
+          site: 'http://www.lncc.br/',
+        },
+      ],
+      counts: {
+        researchers: 42,
+        researchers_linked: 29,
+        research_lines: 3,
+      },
+    };
+
+    const capturedOnlyLinked: string[] = [];
+
+    const { user, router } = await renderRoute('/pos-graduacao/prog-rede', {
+      handlers: [
+        http.get(simccV2Url('/graduate-program/{program_id}'), () =>
+          HttpResponse.json({
+            data: networkProgram,
+            meta: { data_as_of: '2026-11-20T00:00:00Z' },
+          }),
+        ),
+        http.get(
+          simccV2Url('/graduate-program/{program_id}/researchers'),
+          ({ request }) => {
+            const url = new URL(request.url);
+            const onlyLinked = url.searchParams.get('only_linked') === 'true';
+            capturedOnlyLinked.push(String(onlyLinked));
+            const baseLinked =
+              v2Fixtures['/graduate-program/{program_id}/researchers'].data[0]!;
+            const items = onlyLinked
+              ? [baseLinked]
+              : [
+                  baseLinked,
+                  {
+                    name: 'Docente Externo LNCC',
+                    category: 'COLABORADOR',
+                    ies_acronym: 'LNCC',
+                    lattes_id: null,
+                    is_linked: false,
+                    researcher: null,
+                  },
+                ];
+            return HttpResponse.json({
+              data: items,
+              pagination: {
+                page: 1,
+                per_page: 12,
+                total_items: items.length,
+                total_pages: 1,
+                has_next: false,
+                has_prev: false,
+              },
+              filters_applied: { q: null, only_linked: onlyLinked },
+              counts: { total: 42, linked: 29, unlinked: 13 },
+              meta: { data_as_of: '2026-11-20T00:00:00Z' },
+            });
+          },
+        ),
+      ],
+    });
+
+    expect(
+      await screen.findByRole('heading', { name: 'Difusão do Conhecimento' }),
+    ).toBeInTheDocument();
+
+    // Multi-instituição: sede + associadas (parceira e externa) + contatos
+    expect(screen.getByText('Instituições associadas (3)')).toBeInTheDocument();
+    expect(
+      screen.getByText('UNIVERSIDADE DO ESTADO DA BAHIA'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('LABORATÓRIO NACIONAL DE COMPUTAÇÃO CIENTÍFICA'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('(71) 36345370')).toBeInTheDocument();
+    expect(screen.getByText('(24) 22336024')).toBeInTheDocument();
+    expect(screen.getByText('Externa')).toBeInTheDocument();
+
+    // Docente não cadastrado aparece na listagem híbrida com aviso
+    expect(
+      await screen.findByText('Docente Externo LNCC'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Não indexado no SIMCC')).toBeInTheDocument();
+    expect(
+      screen.getByText(/42 na CAPES · 29 no SIMCC e 13 fora da plataforma/),
+    ).toBeInTheDocument();
+
+    // Alternar Switch para exibir apenas indexados no SIMCC
+    const toggle = screen.getByRole('switch', {
+      name: 'Apenas indexados no SIMCC',
+    });
+    await user.click(toggle);
+
+    await waitFor(() => {
+      expect(router.state.location.search).toMatchObject({ only_linked: true });
+    });
+    await waitFor(() => {
+      expect(capturedOnlyLinked).toContain('true');
+      expect(
+        screen.queryByText('Docente Externo LNCC'),
+      ).not.toBeInTheDocument();
+    });
+    expect(
+      screen.getByText(/29 com perfil no SIMCC de 42 na CAPES/),
+    ).toBeInTheDocument();
+
+    // Aba de produções exibe aviso explícito de cobertura
+    await user.click(screen.getByRole('tab', { name: 'Artigos' }));
+    expect(
+      await screen.findByText(
+        /consideram exclusivamente os 29 docentes com currículo Lattes indexado no SIMCC/,
+      ),
+    ).toBeInTheDocument();
   });
 });

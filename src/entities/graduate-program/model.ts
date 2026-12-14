@@ -30,6 +30,13 @@ export type GraduateProgramRef = Schema<'GraduateProgramRef'>;
 export type GraduateProgramLink = Schema<'GraduateProgramLink'>;
 export type GraduateProgramCounts = Schema<'GraduateProgramCounts'>;
 export type GraduateProgramInstitutionRef = Schema<'InstitutionRef'>;
+export type ProgramInstitution = Schema<'ProgramInstitution'>;
+export type GraduateProgramResearcherItem =
+  Schema<'GraduateProgramResearcherItem'>;
+export type GraduateProgramMembersCounts =
+  Schema<'GraduateProgramMembersCounts'>;
+export type GraduateProgramResearchersSearch =
+  QueryOf<'/graduate-program/{program_id}/researchers'>;
 export type ResearchLine = Schema<'ResearchLine'>;
 export type GraduateProgramSortBy = NonNullable<
   GraduateProgramSearch['sort_by']
@@ -42,11 +49,17 @@ export type ProgramCardData = Pick<GraduateProgramSummary, 'id' | 'name'> &
       GraduateProgramSummary &
         Pick<
           GraduateProgramDetail,
-          'institution' | 'counts' | 'research_lines'
+          | 'institution'
+          | 'headquarters'
+          | 'partner_institutions'
+          | 'is_associative'
+          | 'research_lines'
         >,
-      'id' | 'name'
+      'id' | 'name' | 'counts'
     >
-  >;
+  > & {
+    counts?: Partial<GraduateProgramCounts>;
+  };
 
 const EMPTY_SENTINELS = new Set(['', 'none', 'null', 'undefined']);
 const PORTUGUESE_PARTICLES = new Set([
@@ -310,7 +323,10 @@ export function formatProgramLocation(
 
 /** Rótulo curto da instituição (sigla preferencialmente, ou nome). */
 export function formatInstitutionLabel(
-  institution: GraduateProgramInstitutionRef | null | undefined,
+  institution:
+    | { id?: string | null; name: string; acronym?: string | null }
+    | null
+    | undefined,
   fallbackLabel?: string | null,
 ): string | null {
   const acronym = cleanProgramText(institution?.acronym);
@@ -318,6 +334,38 @@ export function formatInstitutionLabel(
   const name = cleanProgramText(institution?.name);
   if (name) return name;
   return cleanProgramText(fallbackLabel);
+}
+
+/** Rótulo composto para programas em rede (ex.: `"UFBA + 3 associadas"`). */
+export function formatProgramInstitutionsLabel(
+  program: Pick<
+    ProgramCardData,
+    'headquarters' | 'institution' | 'partner_institutions'
+  >,
+  fallbackLabel?: string | null,
+): string | null {
+  const hqLabel = formatInstitutionLabel(
+    program.headquarters ?? program.institution,
+    fallbackLabel,
+  );
+  const partnersCount = program.partner_institutions?.length ?? 0;
+  if (partnersCount === 0) return hqLabel;
+  const suffix =
+    partnersCount === 1 ? '+ 1 associada' : `+ ${partnersCount} associadas`;
+  return hqLabel ? `${hqLabel} ${suffix}` : `${partnersCount} associadas`;
+}
+
+/** Formata a categoria do docente na CAPES (`PERMANENTE` → `Permanente`). */
+export function formatFacultyCategory(
+  category: string | null | undefined,
+): string | null {
+  const cleaned = cleanProgramText(category);
+  if (!cleaned) return null;
+  const normalized = normalizeKey(cleaned);
+  if (normalized === 'PERMANENTE') return 'Permanente';
+  if (normalized === 'COLABORADOR') return 'Colaborador';
+  if (normalized === 'VISITANTE') return 'Visitante';
+  return isUniformCase(cleaned) ? toSentenceCase(cleaned) : cleaned;
 }
 
 /** Formata números inteiros no padrão `pt-BR`. */
