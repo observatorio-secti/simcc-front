@@ -31,6 +31,10 @@ import type { ResearcherSummary } from '@/entities/researcher/model';
 import { researcherListQueryOptions } from '@/entities/researcher/queries';
 import { PersonCard } from '@/entities/researcher/ui/person-card';
 import { cn } from '@/shared/lib/cn';
+import {
+  buildAnalyticsYearPatch,
+  resolveAnalyticsYears,
+} from '@/shared/lib/search-params';
 import { Tag } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
@@ -269,13 +273,17 @@ function InstitutionProgramsTab({
   return (
     <div aria-busy={isFetching || undefined} className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        {programs.map((program) => (
-          <ProgramCard
-            key={program.id}
-            program={program}
-            institutionLabel={institutionLabel}
-          />
-        ))}
+        {programs.map((program) => {
+          const hasProgramInst =
+            Boolean(program.headquarters) || Boolean(program.institution);
+          return (
+            <ProgramCard
+              key={program.id}
+              program={program}
+              institutionLabel={hasProgramInst ? undefined : institutionLabel}
+            />
+          );
+        })}
       </div>
 
       {data?.pagination && (
@@ -398,6 +406,7 @@ export function InstitutionDetailPage({
   const researchGroupsCount = institution.counts?.research_groups ?? 0;
   const labsCount = institution.counts?.labs ?? 0;
   const scholarshipsBreakdown = institution.scholarships ?? [];
+  const analyticsYears = resolveAnalyticsYears(search);
 
   return (
     <div className="flex flex-col gap-6">
@@ -509,9 +518,20 @@ export function InstitutionDetailPage({
         open={search.analises === true}
         onOpenChange={(open) =>
           updateSearch(
-            { analises: open ? true : undefined },
+            open
+              ? { analises: true }
+              : {
+                  analises: undefined,
+                  analises_year_start: undefined,
+                  analises_year_end: undefined,
+                },
             { resetPage: false },
           )
+        }
+        yearStart={analyticsYears.yearStart}
+        yearEnd={analyticsYears.yearEnd}
+        onYearChange={(next) =>
+          updateSearch(buildAnalyticsYearPatch(next), { resetPage: false })
         }
       />
 

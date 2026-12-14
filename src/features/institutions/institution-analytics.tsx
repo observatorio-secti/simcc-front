@@ -6,6 +6,9 @@ export interface InstitutionAnalyticsProps {
   institutionId: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  yearStart?: number;
+  yearEnd?: number;
+  onYearChange?: (next: { yearStart?: number; yearEnd?: number }) => void;
 }
 
 /**
@@ -16,6 +19,9 @@ export function InstitutionAnalytics({
   institutionId,
   open,
   onOpenChange,
+  yearStart,
+  yearEnd,
+  onYearChange,
 }: InstitutionAnalyticsProps) {
   return (
     <PeekSection
@@ -29,6 +35,9 @@ export function InstitutionAnalytics({
       <ScopeAnalyticsGrid
         scope={{ institution_id: [institutionId] }}
         showScholarships={false}
+        yearStart={yearStart}
+        yearEnd={yearEnd}
+        onYearChange={onYearChange}
       />
     </PeekSection>
   );

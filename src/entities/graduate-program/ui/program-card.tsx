@@ -13,8 +13,9 @@ import { focusRing } from '@/shared/ui/focus-ring';
 import {
   cleanProgramText,
   formatCapesRating,
-  formatInstitutionLabel,
+  formatCount,
   formatProgramArea,
+  formatProgramInstitutionsLabel,
   formatProgramLocation,
   formatProgramModality,
   formatProgramType,
@@ -71,15 +72,26 @@ export function ProgramCard({
 
   const resolvedInstitution =
     cleanProgramText(institutionLabel) ??
-    formatInstitutionLabel(program.institution);
+    formatProgramInstitutionsLabel(program);
   const location = formatProgramLocation(program.city, program.state);
 
   const resolvedResearchersCount =
     researchersCount ?? program.counts?.researchers ?? null;
-  const researchersText = formatResearchersCount(resolvedResearchersCount);
+  const resolvedLinkedCount = program.counts?.researchers_linked ?? null;
+  const baseResearchersText = formatResearchersCount(resolvedResearchersCount);
+  const researchersText =
+    baseResearchersText &&
+    resolvedResearchersCount !== null &&
+    resolvedLinkedCount !== null &&
+    resolvedLinkedCount < resolvedResearchersCount
+      ? `${baseResearchersText} (${formatCount(resolvedLinkedCount)} no SIMCC)`
+      : baseResearchersText;
 
   const resolvedLinesCount =
-    researchLinesCount ?? program.research_lines?.length ?? null;
+    researchLinesCount ??
+    program.counts?.research_lines ??
+    program.research_lines?.length ??
+    null;
   const linesText = formatResearchLinesCount(resolvedLinesCount);
 
   const hasBadges =

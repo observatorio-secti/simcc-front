@@ -507,12 +507,31 @@ const graduateProgramSummary: Schema<'GraduateProgramSummary'> = {
   name: graduateProgramRef.name,
   acronym: graduateProgramRef.acronym,
   institution_id: institutionRef.id,
+  is_associative: false,
+  headquarters: {
+    id: institutionRef.id,
+    ies_code: '405',
+    name: institutionRef.name,
+    acronym: institutionRef.acronym,
+    image: institutionRef.image,
+    cover: institutionRef.cover,
+    is_partner: true,
+    email: 'ppgmc@uesc.br',
+    phone: null,
+    site: 'https://www.uesc.br/cursos/pos_graduacao/ppgmc',
+  },
+  partner_institutions: [],
   area: 'INTERDISCIPLINAR',
   modality: 'Acadêmico',
   type: 'Mestrado e Doutorado',
   rating: '5',
   state: 'BA',
   city: 'Ilhéus',
+  counts: {
+    researchers: 22,
+    researchers_linked: 22,
+    research_lines: 1,
+  },
 };
 
 const graduateProgramDetail: Schema<'GraduateProgramDetail'> = {
@@ -536,8 +555,35 @@ const graduateProgramDetail: Schema<'GraduateProgramDetail'> = {
   ],
   counts: {
     researchers: 22,
+    researchers_linked: 22,
+    research_lines: 1,
   },
 };
+
+const graduateProgramResearchersResponse: Schema<'GraduateProgramResearchersResponse'> =
+  {
+    data: [
+      {
+        name: researcherSummary.name,
+        category: 'PERMANENTE',
+        ies_acronym: 'UESC',
+        lattes_id: '1234567890123456',
+        is_linked: true,
+        researcher: researcherSummary,
+      },
+    ],
+    pagination: openApiPagination,
+    filters_applied: {
+      q: null,
+      only_linked: false,
+    },
+    counts: {
+      total: 1,
+      linked: 1,
+      unlinked: 0,
+    },
+    meta: openApiMeta,
+  };
 
 const magazineItem: Schema<'Magazine'> = {
   id: '5d4c3b2a-1f0e-4987-a654-3210fedcba98',
@@ -631,6 +677,8 @@ export const v2Fixtures: V2Fixtures = {
   '/institution/{institution_id}': makeDetailResponse(institutionDetail),
   '/graduate-program': makeListResponse([graduateProgramSummary], {}),
   '/graduate-program/{program_id}': makeDetailResponse(graduateProgramDetail),
+  '/graduate-program/{program_id}/researchers':
+    graduateProgramResearchersResponse,
   '/production/article': makeListResponse([articleSummary], {}),
   '/production/article/{article_id}': makeDetailResponse(articleDetail),
   '/production/book': makeListResponse([bookSummary], {}),

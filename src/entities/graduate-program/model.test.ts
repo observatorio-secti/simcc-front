@@ -4,8 +4,10 @@ import {
   cleanProgramText,
   formatCapesRating,
   formatCount,
+  formatFacultyCategory,
   formatInstitutionLabel,
   formatProgramArea,
+  formatProgramInstitutionsLabel,
   formatProgramLocation,
   formatProgramModality,
   formatProgramType,
@@ -163,6 +165,28 @@ describe('localização, instituição, contagens e vigência', () => {
       }),
     ).toBe('Instituto Sem Sigla');
     expect(formatInstitutionLabel(null, 'UESC')).toBe('UESC');
+  });
+
+  it('formata instituições associadas e categoria docente', () => {
+    expect(
+      formatProgramInstitutionsLabel({
+        headquarters: { name: 'UFBA', acronym: 'UFBA', is_partner: true },
+        partner_institutions: [
+          { name: 'UNEB', acronym: 'UNEB', is_partner: true },
+          { name: 'LNCC', acronym: 'LNCC', is_partner: false },
+        ],
+      }),
+    ).toBe('UFBA + 2 associadas');
+    expect(
+      formatProgramInstitutionsLabel({
+        headquarters: { name: 'UFBA', acronym: 'UFBA', is_partner: true },
+        partner_institutions: [
+          { name: 'UNEB', acronym: 'UNEB', is_partner: true },
+        ],
+      }),
+    ).toBe('UFBA + 1 associada');
+    expect(formatFacultyCategory('PERMANENTE')).toBe('Permanente');
+    expect(formatFacultyCategory('COLABORADOR')).toBe('Colaborador');
   });
 
   it('formata contagens em pt-BR com singular e plural', () => {
