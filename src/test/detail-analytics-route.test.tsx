@@ -20,8 +20,10 @@ function analyticsSpy() {
   const calls = {
     terms: [] as URLSearchParams[],
     qualisCounts: [] as URLSearchParams[],
+    areaFacet: [] as URLSearchParams[],
     magazineFacet: [] as URLSearchParams[],
     scholarships: [] as URLSearchParams[],
+    articleMetrics: [] as URLSearchParams[],
   };
   const researcherFixture = v2Fixtures['/researcher'];
   const handlers = [
@@ -29,8 +31,18 @@ function analyticsSpy() {
       calls.terms.push(new URL(request.url).searchParams);
       return HttpResponse.json(v2Fixtures['/metrics/terms']);
     }),
+    http.get(simccV2Url('/metrics/production/article'), ({ request }) => {
+      calls.articleMetrics.push(new URL(request.url).searchParams);
+      return HttpResponse.json({
+        ...v2Fixtures['/metrics/production/{kind}'],
+        kind: 'article',
+      });
+    }),
     http.get(simccV2Url('/researcher'), ({ request }) => {
       const params = new URL(request.url).searchParams;
+      if (params.getAll('facets').includes('area')) {
+        calls.areaFacet.push(params);
+      }
       if (params.getAll('include').includes('qualis_counts')) {
         calls.qualisCounts.push(params);
         return HttpResponse.json({
@@ -162,5 +174,87 @@ describe('Análises no detalhe de programa e instituição (T14)', () => {
       screen.queryByRole('heading', { name: 'Bolsas de produtividade' }),
     ).not.toBeInTheDocument();
     expect(calls.scholarships).toHaveLength(0);
+  });
+
+  it('programa: aplica quadrienal CAPES em Análises, grava na URL e preserva bolsas sem filtro de ano', async () => {
+    const { calls, handlers } = analyticsSpy();
+    const { router, user } = await renderRoute(
+      '/pos-graduacao/prog-1?analises=true',
+      {
+        handlers,
+      },
+    );
+
+    await waitFor(() => expect(calls.terms.length).toBeGreaterThan(0));
+
+    await user.click(screen.getByRole('button', { name: '2021–2024' }));
+
+    await waitFor(() => {
+      expect(router.state.location.search).toMatchObject({
+        analises: true,
+        analises_year_start: 2021,
+        analises_year_end: 2024,
+      });
+    });
+
+    await waitFor(() => {
+      expect(calls.terms.at(-1)?.get('year_start')).toBe('2021');
+      expect(calls.terms.at(-1)?.get('year_end')).toBe('2024');
+      expect(calls.magazineFacet.at(-1)?.get('year_start')).toBe('2021');
+      expect(calls.magazineFacet.at(-1)?.get('year_end')).toBe('2024');
+      expect(calls.areaFacet.at(-1)?.get('year_start')).toBe('2021');
+      expect(calls.areaFacet.at(-1)?.get('year_end')).toBe('2024');
+      expect(calls.qualisCounts.at(-1)?.get('year_start')).toBe('2021');
+      expect(calls.qualisCounts.at(-1)?.get('year_end')).toBe('2024');
+    });
+
+    // /scholarship não suporta year_start/year_end e não deve recebê-los.
+    for (const params of calls.scholarships) {
+      expect(params.get('year_start')).toBeNull();
+      expect(params.get('year_end')).toBeNull();
+    }
+
+    expect(
+      screen.getByText('2021–2024 (Quadrienal CAPES)'),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Todo o período' }));
+    await waitFor(() => {
+      expect(router.state.location.search).not.toHaveProperty(
+        'analises_year_start',
+      );
+      expect(router.state.location.search).not.toHaveProperty(
+        'analises_year_end',
+      );
+    });
+  });
+
+  it('instituição: respeita analises_year_start/end iniciais e permite quadrienal na aba Artigos', async () => {
+    const { calls, handlers } = analyticsSpy();
+    const { user } = await renderRoute(
+      `/instituicoes/${INSTITUTION_ID}?analises=true&analises_year_start=2017&analises_year_end=2020`,
+      { handlers },
+    );
+
+    await waitFor(() => {
+      expect(calls.terms.at(-1)?.get('year_start')).toBe('2017');
+      expect(calls.terms.at(-1)?.get('year_end')).toBe('2020');
+      expect(calls.qualisCounts.at(-1)?.get('year_start')).toBe('2017');
+      expect(calls.qualisCounts.at(-1)?.get('year_end')).toBe('2020');
+    });
+    expect(
+      screen.getByText('2017–2020 (Quadrienal CAPES)'),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: 'Artigos' }));
+    await waitFor(() => expect(calls.articleMetrics.length).toBeGreaterThan(0));
+
+    const tabQuadButtons = screen.getAllByRole('button', { name: '2021–2024' });
+    await user.click(tabQuadButtons.at(-1)!);
+
+    await waitFor(() => {
+      expect(calls.articleMetrics.at(-1)?.get('year_start')).toBe('2021');
+      expect(calls.articleMetrics.at(-1)?.get('year_end')).toBe('2024');
+    });
   });
 });

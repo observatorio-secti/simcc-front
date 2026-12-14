@@ -675,6 +675,49 @@ export function createListSearchSchema<
   return createListSearch(options).schema;
 }
 
+/** Parâmetros extras de URL para o recorte temporal da seção "Análises". */
+export function analyticsYearExtraParams() {
+  return {
+    analises_year_start: searchYearParam(),
+    analises_year_end: searchYearParam(),
+  };
+}
+
+export interface AnalyticsYearSearch {
+  analises_year_start?: number;
+  analises_year_end?: number;
+}
+
+/** Lê e normaliza o intervalo de anos da seção "Análises" a partir da URL. */
+export function resolveAnalyticsYears(search: AnalyticsYearSearch): {
+  yearStart?: number;
+  yearEnd?: number;
+} {
+  const normalized = normalizeYearRange({
+    year_start: search.analises_year_start,
+    year_end: search.analises_year_end,
+  });
+  return {
+    yearStart: normalized.year_start,
+    yearEnd: normalized.year_end,
+  };
+}
+
+/** Gera patch de URL normalizado para atualizar o período de "Análises". */
+export function buildAnalyticsYearPatch(next: {
+  yearStart?: number;
+  yearEnd?: number;
+}): AnalyticsYearSearch {
+  const normalized = normalizeYearRange({
+    year_start: next.yearStart,
+    year_end: next.yearEnd,
+  });
+  return {
+    analises_year_start: normalized.year_start,
+    analises_year_end: normalized.year_end,
+  };
+}
+
 /** Motor de busca padrão (q, page, per_page, sort_by, sort_order, year_start, year_end). */
 export const baseListSearch = createListSearch();
 export const baseListSearchSchema = baseListSearch.schema;

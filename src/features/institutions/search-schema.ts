@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { productionRefParam } from '@/entities/production/links';
-import { createListSearch } from '@/shared/lib/search-params';
+import {
+  analyticsYearExtraParams,
+  createListSearch,
+} from '@/shared/lib/search-params';
 
 export const INSTITUTION_VIEW_MODES = ['grid', 'list'] as const;
 export type InstitutionViewMode = (typeof INSTITUTION_VIEW_MODES)[number];
@@ -53,6 +56,7 @@ export const institutionDetailSearch = createListSearch({
     production: productionRefParam,
     /** Seção "Análises" aberta (só então os gráficos buscam dados). */
     analises: z.literal(true).optional().catch(undefined),
+    ...analyticsYearExtraParams(),
   },
 });
 
