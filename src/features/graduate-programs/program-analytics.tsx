@@ -8,6 +8,9 @@ export interface ProgramAnalyticsProps {
   onOpenChange: (open: boolean) => void;
   /** Aviso opcional quando parte dos docentes não tem currículo indexado no SIMCC. */
   coverageNote?: string | null;
+  yearStart?: number;
+  yearEnd?: number;
+  onYearChange?: (next: { yearStart?: number; yearEnd?: number }) => void;
 }
 
 /** Seção "Análises" do detalhe do programa, recolhida até o clique. */
@@ -16,6 +19,9 @@ export function ProgramAnalytics({
   open,
   onOpenChange,
   coverageNote,
+  yearStart,
+  yearEnd,
+  onYearChange,
 }: ProgramAnalyticsProps) {
   return (
     <PeekSection
@@ -35,7 +41,12 @@ export function ProgramAnalytics({
           <span>{coverageNote}</span>
         </div>
       )}
-      <ScopeAnalyticsGrid scope={{ graduate_program_id: [programId] }} />
+      <ScopeAnalyticsGrid
+        scope={{ graduate_program_id: [programId] }}
+        yearStart={yearStart}
+        yearEnd={yearEnd}
+        onYearChange={onYearChange}
+      />
     </PeekSection>
   );
 }

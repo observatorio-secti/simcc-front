@@ -60,6 +60,8 @@ const countFormatter = new Intl.NumberFormat('pt-BR');
 
 export interface QualisResearcherTableProps {
   scope: QualisTableScope;
+  yearStart?: number;
+  yearEnd?: number;
   perPage?: number;
 }
 
@@ -69,6 +71,8 @@ export interface QualisResearcherTableProps {
  */
 export function QualisResearcherTable({
   scope,
+  yearStart,
+  yearEnd,
   perPage = 10,
 }: QualisResearcherTableProps) {
   const [sort, setSort] = useState<{ by: SortBy; order: SortOrder }>({
@@ -77,9 +81,18 @@ export function QualisResearcherTable({
   });
   const [page, setPage] = useState(1);
 
+  const periodKey = `${yearStart ?? ''}-${yearEnd ?? ''}`;
+  const [prevPeriodKey, setPrevPeriodKey] = useState(periodKey);
+  if (prevPeriodKey !== periodKey) {
+    setPrevPeriodKey(periodKey);
+    setPage(1);
+  }
+
   const query = useQuery({
     ...researcherListQueryOptions({
       ...scope,
+      ...(yearStart !== undefined ? { year_start: yearStart } : {}),
+      ...(yearEnd !== undefined ? { year_end: yearEnd } : {}),
       include: ['qualis_counts'],
       sort_by: sort.by,
       sort_order: sort.order,
@@ -110,10 +123,15 @@ export function QualisResearcherTable({
 
   const rows = query.data.data;
   if (rows.length === 0) {
+    const hasYearFilter = yearStart !== undefined || yearEnd !== undefined;
     return (
       <EmptyState
         title="Nenhum docente com artigos"
-        description="Não há docentes listados neste recorte."
+        description={
+          hasYearFilter
+            ? 'Não há docentes com produções no período selecionado.'
+            : 'Não há docentes listados neste recorte.'
+        }
       />
     );
   }

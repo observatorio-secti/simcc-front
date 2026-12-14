@@ -10,6 +10,7 @@ import {
 } from '@/entities/territory/model';
 import type { TerritorySelection } from '@/entities/territory/ui/territory-map';
 import {
+  analyticsYearExtraParams,
   createListSearch,
   searchStringArrayParam,
 } from '@/shared/lib/search-params';
@@ -155,6 +156,7 @@ export const graduateProgramDetailSearch = createListSearch({
     analises: z.literal(true).optional().catch(undefined),
     /** Filtra a aba de pesquisadores para exibir apenas perfis indexados no SIMCC. */
     only_linked: z.literal(true).optional().catch(undefined),
+    ...analyticsYearExtraParams(),
   },
 });
 

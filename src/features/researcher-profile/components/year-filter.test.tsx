@@ -2,16 +2,24 @@ import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import {
+  ALL_PERIOD_PRESET,
+  CAPES_QUADRENNIALS,
+} from '@/shared/lib/capes-quadrennials';
 import { getDefaultYearStart } from '@/shared/lib/search-params';
 import { YearFilter } from './year-filter';
 
 function ControlledYearFilter({
   initialStart,
   initialEnd,
+  allowClearToAll,
+  withPresets,
   onSpy,
 }: {
   initialStart?: number;
   initialEnd?: number;
+  allowClearToAll?: boolean;
+  withPresets?: boolean;
   onSpy?: (next: { yearStart?: number; yearEnd?: number }) => void;
 }) {
   const [range, setRange] = useState<{ yearStart?: number; yearEnd?: number }>({
@@ -23,6 +31,14 @@ function ControlledYearFilter({
     <YearFilter
       yearStart={range.yearStart}
       yearEnd={range.yearEnd}
+      allowClearToAll={allowClearToAll}
+      presets={
+        withPresets
+          ? allowClearToAll
+            ? [...CAPES_QUADRENNIALS, ALL_PERIOD_PRESET]
+            : CAPES_QUADRENNIALS
+          : undefined
+      }
       onChange={(next) => {
         setRange(next);
         onSpy?.(next);
@@ -129,6 +145,36 @@ describe('YearFilter', () => {
     expect(screen.getByLabelText('Ano final')).toHaveValue(null);
     expect(onSpy).toHaveBeenLastCalledWith({
       yearStart: defaultStart,
+      yearEnd: undefined,
+    });
+  });
+
+  it('seleciona quadrienal CAPES e limpa para todo o período quando allowClearToAll=true', async () => {
+    const user = userEvent.setup();
+    const onSpy = vi.fn();
+
+    render(<ControlledYearFilter allowClearToAll withPresets onSpy={onSpy} />);
+
+    const allButton = screen.getByRole('button', { name: 'Todo o período' });
+    expect(allButton).toHaveAttribute('aria-pressed', 'true');
+
+    const quadButton = screen.getByRole('button', { name: '2021–2024' });
+    await user.click(quadButton);
+
+    expect(quadButton).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText('Ano inicial')).toHaveValue(2021);
+    expect(screen.getByLabelText('Ano final')).toHaveValue(2024);
+    expect(onSpy).toHaveBeenLastCalledWith({
+      yearStart: 2021,
+      yearEnd: 2024,
+    });
+
+    await user.click(screen.getByRole('button', { name: 'Limpar anos' }));
+    expect(screen.getByLabelText('Ano inicial')).toHaveValue(null);
+    expect(screen.getByLabelText('Ano final')).toHaveValue(null);
+    expect(allButton).toHaveAttribute('aria-pressed', 'true');
+    expect(onSpy).toHaveBeenLastCalledWith({
+      yearStart: undefined,
       yearEnd: undefined,
     });
   });

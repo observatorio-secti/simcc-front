@@ -18,6 +18,7 @@ import {
   type ProductionYearChartQuery,
 } from '@/entities/production/ui/production-year-charts';
 import { RecentYearsNotice } from '@/entities/production/ui/recent-years-notice';
+import { CAPES_QUADRENNIALS } from '@/shared/lib/capes-quadrennials';
 import { getDefaultYearStart } from '@/shared/lib/search-params';
 import { Button } from '@/shared/ui/button';
 import { EmptyState } from '@/shared/ui/empty-state';
@@ -341,6 +342,7 @@ export function ProductionsTab({
         <YearFilter
           yearStart={search.year_start}
           yearEnd={search.year_end}
+          presets={CAPES_QUADRENNIALS}
           onChange={({ yearStart, yearEnd }) =>
             onUpdateSearch({
               year_start: yearStart,
