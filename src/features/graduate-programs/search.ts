@@ -10,6 +10,7 @@ import {
 } from '@/entities/territory/model';
 import type { TerritorySelection } from '@/entities/territory/ui/territory-map';
 import {
+  analyticsYearExtraParams,
   createListSearch,
   searchStringArrayParam,
 } from '@/shared/lib/search-params';
@@ -153,6 +154,7 @@ export const graduateProgramDetailSearch = createListSearch({
     production: productionRefParam,
     /** Seção "Análises" aberta (só então os gráficos buscam dados). */
     analises: z.literal(true).optional().catch(undefined),
+    ...analyticsYearExtraParams(),
   },
 });
 

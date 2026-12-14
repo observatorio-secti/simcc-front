@@ -6,6 +6,9 @@ export interface ProgramAnalyticsProps {
   programId: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  yearStart?: number;
+  yearEnd?: number;
+  onYearChange?: (next: { yearStart?: number; yearEnd?: number }) => void;
 }
 
 /** Seção "Análises" do detalhe do programa, recolhida até o clique. */
@@ -13,6 +16,9 @@ export function ProgramAnalytics({
   programId,
   open,
   onOpenChange,
+  yearStart,
+  yearEnd,
+  onYearChange,
 }: ProgramAnalyticsProps) {
   return (
     <PeekSection
@@ -23,7 +29,12 @@ export function ProgramAnalytics({
       onOpenChange={onOpenChange}
       expandLabel="Ver análises do programa"
     >
-      <ScopeAnalyticsGrid scope={{ graduate_program_id: [programId] }} />
+      <ScopeAnalyticsGrid
+        scope={{ graduate_program_id: [programId] }}
+        yearStart={yearStart}
+        yearEnd={yearEnd}
+        onYearChange={onYearChange}
+      />
     </PeekSection>
   );
 }

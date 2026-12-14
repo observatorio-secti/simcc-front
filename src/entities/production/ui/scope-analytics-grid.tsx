@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { BarChart3 } from 'lucide-react';
 import type { FacetItem } from '@/api/types';
@@ -8,6 +9,11 @@ import {
   scholarshipModalityColor,
 } from '@/entities/scholarship/model';
 import { scholarshipListQueryOptions } from '@/entities/scholarship/queries';
+import {
+  ALL_PERIOD_PRESET,
+  CAPES_QUADRENNIALS,
+  formatAnalyticsPeriodLabel,
+} from '@/shared/lib/capes-quadrennials';
 import { AREA_COLORS, areaKey } from '@/shared/lib/design-tokens';
 import {
   AnalyticsGrid,
@@ -15,8 +21,10 @@ import {
   type AnalyticsSlotStatus,
 } from '@/shared/ui/analytics-grid';
 import { BarList, type BarListItem } from '@/shared/ui/bar-list';
+import { Card } from '@/shared/ui/card';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { TermCloudSvg } from '@/shared/ui/term-cloud';
+import { YearFilter } from '@/shared/ui/year-filter';
 import { productionListQueryOptions } from '../queries';
 import { productionTermsQueryOptions } from '../terms-queries';
 
@@ -30,10 +38,14 @@ export interface ScopeAnalyticsGridProps {
   scope: AnalyticsScope;
   /** Mostra o gráfico de bolsas de produtividade (padrão: `true`). */
   showScholarships?: boolean;
+  yearStart?: number;
+  yearEnd?: number;
+  onYearChange?: (next: { yearStart?: number; yearEnd?: number }) => void;
 }
 
 const TERMS_LIMIT = 50;
 const FACET_LIMIT = 10;
+const ANALYTICS_PRESETS = [...CAPES_QUADRENNIALS, ALL_PERIOD_PRESET] as const;
 
 /**
  * Gráficos de agregados do escopo, calculados pela v2 (ADR 0014): termos,
@@ -44,10 +56,31 @@ const FACET_LIMIT = 10;
 export function ScopeAnalyticsGrid({
   scope,
   showScholarships = true,
+  yearStart,
+  yearEnd,
+  onYearChange,
 }: ScopeAnalyticsGridProps) {
+  const [localRange, setLocalRange] = useState<{
+    yearStart?: number;
+    yearEnd?: number;
+  }>({});
+  const effectiveYearStart = onYearChange ? yearStart : localRange.yearStart;
+  const effectiveYearEnd = onYearChange ? yearEnd : localRange.yearEnd;
+  const handleYearChange = onYearChange ?? setLocalRange;
+  const hasYearFilter =
+    effectiveYearStart !== undefined || effectiveYearEnd !== undefined;
+
+  const yearParams = {
+    ...(effectiveYearStart !== undefined
+      ? { year_start: effectiveYearStart }
+      : {}),
+    ...(effectiveYearEnd !== undefined ? { year_end: effectiveYearEnd } : {}),
+  };
+
   const termsQuery = useQuery(
     productionTermsQueryOptions({
       ...scope,
+      ...yearParams,
       source_type: ['article'],
       limit: TERMS_LIMIT,
     }),
@@ -55,6 +88,7 @@ export function ScopeAnalyticsGrid({
   const magazinesQuery = useQuery(
     productionListQueryOptions('article', {
       ...scope,
+      ...yearParams,
       per_page: 1,
       facets: ['magazine_name'],
       facet_limit: FACET_LIMIT,
@@ -63,6 +97,7 @@ export function ScopeAnalyticsGrid({
   const areasQuery = useQuery(
     researcherListQueryOptions({
       ...scope,
+      ...yearParams,
       per_page: 1,
       facets: ['area'],
       facet_limit: FACET_LIMIT,
@@ -105,7 +140,9 @@ export function ScopeAnalyticsGrid({
       {
         key: 'terms',
         title: 'Temas dos artigos',
-        description: 'Palavras mais frequentes nos títulos',
+        description: hasYearFilter
+          ? 'Palavras mais frequentes nos títulos no período selecionado'
+          : 'Palavras mais frequentes nos títulos',
         span: 7,
         ...slotState(termsQuery, terms.length),
         content: (
@@ -121,7 +158,9 @@ export function ScopeAnalyticsGrid({
       {
         key: 'magazines',
         title: 'Principais periódicos',
-        description: 'Periódicos com mais artigos publicados',
+        description: hasYearFilter
+          ? 'Periódicos com mais artigos publicados no período selecionado'
+          : 'Periódicos com mais artigos publicados',
         span: 5,
         ...slotState(magazinesQuery, magazineItems.length),
         content: (
@@ -134,8 +173,10 @@ export function ScopeAnalyticsGrid({
         key: 'areas',
         title: 'Grandes áreas',
         description: areaFacet?.covered
-          ? `${areaFacet.covered.toLocaleString('pt-BR')} docentes; um docente pode ter mais de uma área`
-          : 'Área do conhecimento dos docentes',
+          ? `${areaFacet.covered.toLocaleString('pt-BR')} docentes${hasYearFilter ? ' com produção no período' : ''}; um docente pode ter mais de uma área`
+          : hasYearFilter
+            ? 'Área do conhecimento dos docentes com produção no período'
+            : 'Área do conhecimento dos docentes',
         span: 6,
         ...slotState(areasQuery, areaItems.length),
         content: <BarList items={areaItems} ariaLabel="Grandes áreas" />,
@@ -143,7 +184,9 @@ export function ScopeAnalyticsGrid({
       {
         key: 'scholarships',
         title: 'Bolsas de produtividade',
-        description: 'Docentes por modalidade e nível',
+        description: hasYearFilter
+          ? 'Retrato atual do programa (não varia por ano)'
+          : 'Docentes por modalidade e nível',
         span: 6,
         ...(showScholarships
           ? slotState(scholarshipsQuery, scholarshipItems.length)
@@ -172,25 +215,62 @@ export function ScopeAnalyticsGrid({
       {
         key: 'qualis',
         title: 'Artigos por docente e estrato Qualis',
-        description: 'Clique no cabeçalho de uma coluna para ordenar',
+        description: hasYearFilter
+          ? 'Contagem filtrada pelo período selecionado; clique no cabeçalho de uma coluna para ordenar'
+          : 'Clique no cabeçalho de uma coluna para ordenar',
         span: 12,
         status: 'ready',
-        content: <QualisResearcherTable scope={scope} />,
+        content: (
+          <QualisResearcherTable
+            scope={scope}
+            yearStart={effectiveYearStart}
+            yearEnd={effectiveYearEnd}
+          />
+        ),
       },
     ],
   ];
 
+  const periodLabel = formatAnalyticsPeriodLabel(
+    effectiveYearStart,
+    effectiveYearEnd,
+  );
+
   return (
-    <AnalyticsGrid
-      rows={rows}
-      emptyState={
-        <EmptyState
-          icon={BarChart3}
-          title="Sem dados para analisar"
-          description="Ainda não há produções ou docentes neste recorte."
-        />
-      }
-    />
+    <div className="flex flex-col gap-4">
+      <Card className="p-4">
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-medium text-muted-foreground">
+              Período da análise:{' '}
+              <span className="text-foreground">{periodLabel}</span>
+            </p>
+          </div>
+          <YearFilter
+            yearStart={effectiveYearStart}
+            yearEnd={effectiveYearEnd}
+            allowClearToAll
+            presets={ANALYTICS_PRESETS}
+            onChange={handleYearChange}
+          />
+        </div>
+      </Card>
+
+      <AnalyticsGrid
+        rows={rows}
+        emptyState={
+          <EmptyState
+            icon={BarChart3}
+            title="Sem dados para analisar"
+            description={
+              hasYearFilter
+                ? 'Não encontramos produções ou docentes no período selecionado.'
+                : 'Ainda não há produções ou docentes neste recorte.'
+            }
+          />
+        }
+      />
+    </div>
   );
 }
 
