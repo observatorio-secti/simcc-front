@@ -3,7 +3,6 @@ import {
   useLocation,
   useRouter,
 } from '@tanstack/react-router';
-import { graduateProgramDetailQueryOptions } from '@/entities/graduate-program/queries';
 import {
   decodeProductionRef,
   encodeProductionRef,
@@ -15,23 +14,19 @@ import { GraduateProgramDetailPage } from '@/features/graduate-programs/graduate
 import { graduateProgramDetailSearch } from '@/features/graduate-programs/search';
 import { ProductionDetailOverlay } from '@/features/production-detail';
 
-export const Route = createFileRoute('/_public/pos-graduacao/$id')({
-  staticData: { crumb: 'Programa de pós-graduação' },
+export const Route = createFileRoute('/_public/pos-graduacao/$id/')({
   validateSearch: graduateProgramDetailSearch.schema,
   search: {
     middlewares: graduateProgramDetailSearch.middlewares,
   },
   loaderDeps: ({ search }) => ({ production: search.production }),
-  loader: ({ context, params, deps }) => {
+  loader: ({ context, deps }) => {
     const production = decodeProductionRef(deps.production);
     if (production) {
       void context.queryClient.prefetchQuery(
         productionDetailQueryOptions(production.kind, production.id),
       );
     }
-    return context.queryClient.ensureQueryData(
-      graduateProgramDetailQueryOptions(params.id),
-    );
   },
   component: GraduateProgramDetailRoute,
 });
@@ -39,7 +34,7 @@ export const Route = createFileRoute('/_public/pos-graduacao/$id')({
 function GraduateProgramDetailRoute() {
   const { id } = Route.useParams();
   const search = Route.useSearch();
-  const navigate = Route.useNavigate();
+  const navigate = useNavigateWrapper();
   const router = useRouter();
   const openedHere = useLocation({
     select: (location) => Boolean(location.state.productionOverlay),
@@ -83,4 +78,8 @@ function GraduateProgramDetailRoute() {
       />
     </>
   );
+}
+
+function useNavigateWrapper() {
+  return Route.useNavigate();
 }

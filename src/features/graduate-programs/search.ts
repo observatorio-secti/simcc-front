@@ -10,9 +10,14 @@ import {
 } from '@/entities/territory/model';
 import type { TerritorySelection } from '@/entities/territory/ui/territory-map';
 import {
-  analyticsYearExtraParams,
+  CAPES_QUADRENNIALS,
+  isPresetActive,
+} from '@/shared/lib/capes-quadrennials';
+import {
   createListSearch,
+  normalizeYearRange,
   searchStringArrayParam,
+  searchYearParam,
 } from '@/shared/lib/search-params';
 import type { SortOption } from '@/shared/ui/sort-select';
 
@@ -152,14 +157,111 @@ export const graduateProgramDetailSearch = createListSearch({
       .optional()
       .catch(undefined),
     production: productionRefParam,
-    /** Seção "Análises" aberta (só então os gráficos buscam dados). */
-    analises: z.literal(true).optional().catch(undefined),
     /** Filtra a aba de pesquisadores para exibir apenas perfis indexados no SIMCC. */
     only_linked: z.literal(true).optional().catch(undefined),
-    ...analyticsYearExtraParams(),
   },
 });
 
 export type GraduateProgramDetailSearch = z.output<
   typeof graduateProgramDetailSearch.schema
 >;
+
+export const DEFAULT_PROGRAM_METRICS_QUADRENNIAL = CAPES_QUADRENNIALS[0]!;
+
+export const programMetricsSearchSchema = z.object({
+  year_start: searchYearParam(),
+  year_end: searchYearParam(),
+  /** Marca explicitamente que o usuário escolheu visualizar todo o histórico. */
+  periodo: z.literal('all').optional().catch(undefined),
+});
+
+export type ProgramMetricsSearch = z.output<typeof programMetricsSearchSchema>;
+
+export interface ResolvedProgramMetricsPeriod {
+  yearStart?: number;
+  yearEnd?: number;
+  isDefaultQuadrennial: boolean;
+  isFilteredSlice: boolean;
+}
+
+/**
+ * Resolve o recorte temporal da página de métricas do programa.
+ * Sem parâmetros na URL, mantém a última quadrienal da CAPES selecionada.
+ */
+export function resolveProgramMetricsPeriod(
+  search: ProgramMetricsSearch,
+): ResolvedProgramMetricsPeriod {
+  if (search.periodo === 'all') {
+    return {
+      yearStart: undefined,
+      yearEnd: undefined,
+      isDefaultQuadrennial: false,
+      isFilteredSlice: false,
+    };
+  }
+
+  if (search.year_start !== undefined || search.year_end !== undefined) {
+    const normalized = normalizeYearRange({
+      year_start: search.year_start,
+      year_end: search.year_end,
+    });
+    return {
+      yearStart: normalized.year_start,
+      yearEnd: normalized.year_end,
+      isDefaultQuadrennial: isPresetActive(
+        DEFAULT_PROGRAM_METRICS_QUADRENNIAL,
+        normalized.year_start,
+        normalized.year_end,
+      ),
+      isFilteredSlice:
+        normalized.year_start !== undefined ||
+        normalized.year_end !== undefined,
+    };
+  }
+
+  return {
+    yearStart: DEFAULT_PROGRAM_METRICS_QUADRENNIAL.yearStart,
+    yearEnd: DEFAULT_PROGRAM_METRICS_QUADRENNIAL.yearEnd,
+    isDefaultQuadrennial: true,
+    isFilteredSlice: true,
+  };
+}
+
+/** Gera patch de URL para atualizar o recorte de anos na página de métricas. */
+export function buildProgramMetricsPeriodPatch(next: {
+  yearStart?: number;
+  yearEnd?: number;
+}): ProgramMetricsSearch {
+  if (next.yearStart === undefined && next.yearEnd === undefined) {
+    return {
+      year_start: undefined,
+      year_end: undefined,
+      periodo: 'all',
+    };
+  }
+
+  const normalized = normalizeYearRange({
+    year_start: next.yearStart,
+    year_end: next.yearEnd,
+  });
+
+  if (
+    isPresetActive(
+      DEFAULT_PROGRAM_METRICS_QUADRENNIAL,
+      normalized.year_start,
+      normalized.year_end,
+    )
+  ) {
+    return {
+      year_start: undefined,
+      year_end: undefined,
+      periodo: undefined,
+    };
+  }
+
+  return {
+    year_start: normalized.year_start,
+    year_end: normalized.year_end,
+    periodo: undefined,
+  };
+}

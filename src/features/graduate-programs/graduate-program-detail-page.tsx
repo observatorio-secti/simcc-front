@@ -55,10 +55,6 @@ import type { ResearcherSummary } from '@/entities/researcher/model';
 import { PersonCard } from '@/entities/researcher/ui/person-card';
 import { cn } from '@/shared/lib/cn';
 import { FALLBACK_COLOR } from '@/shared/lib/design-tokens';
-import {
-  buildAnalyticsYearPatch,
-  resolveAnalyticsYears,
-} from '@/shared/lib/search-params';
 import { Badge, Dot, Tag } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
@@ -77,7 +73,7 @@ import {
   type GraduateProgramDetailSearch,
   type GraduateProgramDetailTab,
 } from './search';
-import { ProgramAnalytics } from './program-analytics';
+import { ProgramMetricsCard } from './program-metrics-card';
 
 const DEFAULT_DETAIL_SEARCH: GraduateProgramDetailSearch =
   graduateProgramDetailSearch.schema.parse({});
@@ -573,7 +569,6 @@ export function GraduateProgramDetailPage({
     unlinkedResearchers > 0
       ? `As produções e indicadores deste programa consideram exclusivamente os ${formatCount(linkedResearchers)} docentes com currículo Lattes indexado no SIMCC (de ${formatCount(totalResearchers)} registrados na CAPES).`
       : null;
-  const analyticsYears = resolveAnalyticsYears(search);
 
   return (
     <div className="flex flex-col gap-6">
@@ -820,7 +815,9 @@ export function GraduateProgramDetailPage({
         <div className="grid gap-4 sm:grid-cols-2">
           <StatCard
             title={
-              onlyLinked ? 'Docentes indexados no SIMCC' : 'Docentes no programa'
+              onlyLinked
+                ? 'Docentes indexados no SIMCC'
+                : 'Docentes no programa'
             }
             value={onlyLinked ? linkedResearchers : totalResearchers}
             caption={
@@ -862,28 +859,7 @@ export function GraduateProgramDetailPage({
 
         <ResearchLines lines={researchLines} />
 
-        <ProgramAnalytics
-          programId={programId}
-          open={search.analises === true}
-          coverageNote={productionCoverageNote}
-          onOpenChange={(open) =>
-            updateSearch(
-              open
-                ? { analises: true }
-                : {
-                    analises: undefined,
-                    analises_year_start: undefined,
-                    analises_year_end: undefined,
-                  },
-              { resetPage: false },
-            )
-          }
-          yearStart={analyticsYears.yearStart}
-          yearEnd={analyticsYears.yearEnd}
-          onYearChange={(next) =>
-            updateSearch(buildAnalyticsYearPatch(next), { resetPage: false })
-          }
-        />
+        <ProgramMetricsCard programId={programId} />
 
         <Tabs
           value={activeTab}
@@ -968,7 +944,11 @@ export function GraduateProgramDetailPage({
           </TabsContent>
 
           {PRODUCTION_TAB_ITEMS.map(({ key, label, kinds }) => (
-            <TabsContent key={key} value={key} className="mt-0 flex flex-col gap-4">
+            <TabsContent
+              key={key}
+              value={key}
+              className="mt-0 flex flex-col gap-4"
+            >
               {productionCoverageNote && (
                 <CoverageNotice>{productionCoverageNote}</CoverageNotice>
               )}

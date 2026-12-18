@@ -91,26 +91,26 @@ function analyticsSpy() {
 }
 
 describe('Análises no detalhe de programa e instituição (T14)', () => {
-  it('programa: recolhida não busca nada; ao expandir busca e grava na URL', async () => {
+  it('programa: cartão não busca métricas; ao clicar navega para /metricas com a última quadrienal marcada', async () => {
     const { calls, handlers } = analyticsSpy();
     const { router, user } = await renderRoute('/pos-graduacao/prog-1', {
       handlers,
     });
 
-    const expand = await screen.findByRole('button', {
-      name: 'Ver análises do programa',
+    const link = await screen.findByRole('link', {
+      name: /Métricas do programa/i,
     });
-    // O botão não tem texto visível sob a seta: só o nome acessível.
-    expect(expand).toHaveTextContent('');
-    expect(expand).toHaveAttribute('aria-expanded', 'false');
+    expect(link).toHaveAttribute('href', '/pos-graduacao/prog-1/metricas');
     expect(calls.terms).toHaveLength(0);
     expect(calls.qualisCounts).toHaveLength(0);
     expect(calls.magazineFacet).toHaveLength(0);
 
-    await user.click(expand);
+    await user.click(link);
 
     await waitFor(() => {
-      expect(router.state.location.search).toMatchObject({ analises: true });
+      expect(router.state.location.pathname).toBe(
+        '/pos-graduacao/prog-1/metricas',
+      );
     });
     await waitFor(() => {
       expect(calls.terms.length).toBeGreaterThan(0);
@@ -120,7 +120,16 @@ describe('Análises no detalhe de programa e instituição (T14)', () => {
     });
     expect(calls.terms[0]!.getAll('graduate_program_id')).toEqual(['prog-1']);
     expect(calls.terms[0]!.getAll('source_type')).toEqual(['article']);
+    expect(calls.terms[0]!.get('year_start')).toBe('2025');
+    expect(calls.terms[0]!.get('year_end')).toBe('2028');
     expect(calls.qualisCounts[0]!.get('sort_by')).toBe('articles');
+
+    expect(
+      screen.getByText(/última avaliação quadrienal da CAPES \(2025–2028\)/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('2025–2028 (Quadrienal CAPES)'),
+    ).toBeInTheDocument();
 
     expect(
       await screen.findByRole('img', { name: /nuvem de palavras/i }),
@@ -133,22 +142,20 @@ describe('Análises no detalhe de programa e instituição (T14)', () => {
     expect(
       screen.queryByRole('heading', { name: 'Bolsas de produtividade' }),
     ).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Recolher' }));
-    await waitFor(() => {
-      expect(router.state.location.search).not.toHaveProperty('analises');
-    });
   });
 
-  it('programa: ?analises=true abre a seção já expandida', async () => {
+  it('programa: /metricas abre com recorte padrão e breadcrumb', async () => {
     const { calls, handlers } = analyticsSpy();
-    await renderRoute('/pos-graduacao/prog-1?analises=true', { handlers });
+    await renderRoute('/pos-graduacao/prog-1/metricas', { handlers });
 
     expect(
       await screen.findByRole('heading', {
         name: 'Artigos por docente e estrato Qualis',
       }),
     ).toBeInTheDocument();
+    const breadcrumb = screen.getByRole('navigation', { name: /breadcrumb/i });
+    expect(breadcrumb).toHaveTextContent('Programa de pós-graduação');
+    expect(breadcrumb).toHaveTextContent('Métricas');
     await waitFor(() => expect(calls.terms.length).toBeGreaterThan(0));
   });
 
@@ -176,10 +183,10 @@ describe('Análises no detalhe de programa e instituição (T14)', () => {
     expect(calls.scholarships).toHaveLength(0);
   });
 
-  it('programa: aplica quadrienal CAPES em Análises, grava na URL e preserva bolsas sem filtro de ano', async () => {
+  it('programa: aplica quadrienal CAPES em /metricas, grava na URL e preserva bolsas sem filtro de ano', async () => {
     const { calls, handlers } = analyticsSpy();
     const { router, user } = await renderRoute(
-      '/pos-graduacao/prog-1?analises=true',
+      '/pos-graduacao/prog-1/metricas',
       {
         handlers,
       },
@@ -191,9 +198,8 @@ describe('Análises no detalhe de programa e instituição (T14)', () => {
 
     await waitFor(() => {
       expect(router.state.location.search).toMatchObject({
-        analises: true,
-        analises_year_start: 2021,
-        analises_year_end: 2024,
+        year_start: 2021,
+        year_end: 2024,
       });
     });
 
@@ -220,12 +226,15 @@ describe('Análises no detalhe de programa e instituição (T14)', () => {
 
     await user.click(screen.getByRole('button', { name: 'Todo o período' }));
     await waitFor(() => {
-      expect(router.state.location.search).not.toHaveProperty(
-        'analises_year_start',
-      );
-      expect(router.state.location.search).not.toHaveProperty(
-        'analises_year_end',
-      );
+      expect(router.state.location.search).toMatchObject({
+        periodo: 'all',
+      });
+      expect(router.state.location.search).not.toHaveProperty('year_start');
+      expect(router.state.location.search).not.toHaveProperty('year_end');
+    });
+    await waitFor(() => {
+      expect(calls.terms.at(-1)?.get('year_start')).toBeNull();
+      expect(calls.terms.at(-1)?.get('year_end')).toBeNull();
     });
   });
 

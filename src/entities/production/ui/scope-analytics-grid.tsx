@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { BarChart3 } from 'lucide-react';
 import type { FacetItem } from '@/api/types';
@@ -40,6 +40,8 @@ export interface ScopeAnalyticsGridProps {
   showScholarships?: boolean;
   yearStart?: number;
   yearEnd?: number;
+  /** Aviso exibido logo abaixo do filtro de período. */
+  periodNotice?: ReactNode;
   onYearChange?: (next: { yearStart?: number; yearEnd?: number }) => void;
 }
 
@@ -58,6 +60,7 @@ export function ScopeAnalyticsGrid({
   showScholarships = true,
   yearStart,
   yearEnd,
+  periodNotice,
   onYearChange,
 }: ScopeAnalyticsGridProps) {
   const [localRange, setLocalRange] = useState<{
@@ -251,10 +254,13 @@ export function ScopeAnalyticsGrid({
             yearEnd={effectiveYearEnd}
             allowClearToAll
             presets={ANALYTICS_PRESETS}
+            layout="inline"
             onChange={handleYearChange}
           />
         </div>
       </Card>
+
+      {periodNotice}
 
       <AnalyticsGrid
         rows={rows}
