@@ -44,6 +44,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/datasets/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catálogo de grãos, colunas, filtros e formatos */
+        get: operations["get_dataset_catalog_datasets_catalog_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/datasets/exports/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download de uma exportação (válido por 24 h) */
+        get: operations["download_dataset_export_datasets_exports__token__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/datasets/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Prévia da tabela (até 50 linhas e o total) */
+        post: operations["preview_dataset_datasets_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/graduate-program": {
         parameters: {
             query?: never;
@@ -1767,6 +1818,156 @@ export interface components {
              */
             year?: number | null;
         };
+        /** CatalogColumn */
+        CatalogColumn: {
+            /**
+             * Description
+             * @description Definição da coluna
+             */
+            description: string;
+            /**
+             * Grains
+             * @description Grãos que aceitam
+             */
+            grains: ("researcher" | "graduate_program" | "institution" | "research_group" | "production")[];
+            /**
+             * Group
+             * @description Grupo para exibição
+             */
+            group: string;
+            /**
+             * Key
+             * @description Chave estável da coluna
+             */
+            key: string;
+            /**
+             * Kinds
+             * @description No grão `production`, tipos que aceitam (vazio = todos)
+             */
+            kinds?: ("article" | "book" | "book_chapter" | "software" | "patent" | "event" | "research_project" | "brand" | "guidance" | "report" | "magazine_text" | "event_work")[];
+            /**
+             * Label
+             * @description Rótulo (cabeçalho do arquivo)
+             */
+            label: string;
+            /**
+             * Notice
+             * @description Aviso específico
+             */
+            notice?: string | null;
+            /**
+             * Role
+             * @description Atributo ou métrica
+             * @enum {string}
+             */
+            role: "attribute" | "metric";
+            /**
+             * Type
+             * @description Tipo do valor
+             * @enum {string}
+             */
+            type: "string" | "integer" | "number" | "list" | "date";
+        };
+        /** CatalogFilter */
+        CatalogFilter: {
+            /**
+             * Description
+             * @description Explicação
+             */
+            description: string;
+            /**
+             * Key
+             * @description Campo em `DatasetFilters`
+             */
+            key: string;
+            /**
+             * Label
+             * @description Rótulo
+             */
+            label: string;
+            /**
+             * Options
+             * @description Valores aceitos, quando a lista é fechada
+             */
+            options?: components["schemas"]["CatalogOption"][];
+            /**
+             * Type
+             * @description Formato do valor
+             * @enum {string}
+             */
+            type: "uuid_list" | "string_list" | "enum_list";
+        };
+        /** CatalogFormat */
+        CatalogFormat: {
+            /**
+             * Description
+             * @description Quando usar
+             */
+            description: string;
+            /**
+             * Key
+             * @description Formato
+             * @enum {string}
+             */
+            key: "xlsx" | "csv" | "parquet";
+            /**
+             * Label
+             * @description Rótulo
+             */
+            label: string;
+            /**
+             * Max Rows
+             * @description Teto de linhas
+             */
+            max_rows?: number | null;
+        };
+        /** CatalogGrain */
+        CatalogGrain: {
+            /**
+             * Description
+             * @description O que é cada linha
+             */
+            description: string;
+            /**
+             * Key
+             * @description Chave do grão
+             * @enum {string}
+             */
+            key: "researcher" | "graduate_program" | "institution" | "research_group" | "production";
+            /**
+             * Kinds
+             * @description Tipos aceitos (só no grão `production`)
+             */
+            kinds?: ("article" | "book" | "book_chapter" | "software" | "patent" | "event" | "research_project" | "brand" | "guidance" | "report" | "magazine_text" | "event_work")[];
+            /**
+             * Label
+             * @description Rótulo
+             */
+            label: string;
+            /**
+             * Notices
+             * @description Avisos (deduplicação, coautoria, listas)
+             */
+            notices?: string[];
+        };
+        /** CatalogOption */
+        CatalogOption: {
+            /**
+             * Description
+             * @description Explicação
+             */
+            description?: string | null;
+            /**
+             * Label
+             * @description Rótulo
+             */
+            label: string;
+            /**
+             * Value
+             * @description Valor aceito
+             */
+            value: string;
+        };
         /**
          * CatalogResponse
          * @description Resposta da listagem de programas de pós-graduação.
@@ -1801,6 +2002,182 @@ export interface components {
              */
             name: string;
         };
+        /** DatasetCatalog */
+        DatasetCatalog: {
+            /** Collections */
+            collections: components["schemas"]["CatalogOption"][];
+            /** Columns */
+            columns: components["schemas"]["CatalogColumn"][];
+            /** Filters */
+            filters: components["schemas"]["CatalogFilter"][];
+            /** Formats */
+            formats: components["schemas"]["CatalogFormat"][];
+            /** Grains */
+            grains: components["schemas"]["CatalogGrain"][];
+            /**
+             * Max Columns
+             * @description Máximo de colunas
+             * @default 60
+             */
+            max_columns: number;
+            /**
+             * Preview Rows
+             * @description Linhas da prévia
+             * @default 50
+             */
+            preview_rows: number;
+        };
+        /** DatasetColumnRef */
+        DatasetColumnRef: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "string" | "integer" | "number" | "list" | "date";
+        };
+        /**
+         * DatasetFilters
+         * @description Filtros do conjunto. Listas combinam com OU; filtros diferentes, com E.
+         *
+         *     Filtros de pesquisador definem quem entra: no grão `researcher`, as
+         *     linhas; nos grãos coletivos, os membros considerados nas métricas; no
+         *     grão `production`, os autores exigidos.
+         */
+        DatasetFilters: {
+            /**
+             * Area
+             * @description Grandes áreas do conhecimento
+             */
+            area?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios
+             */
+            city_code?: string[];
+            /**
+             * Collection
+             * @description `simcc`: pesquisadores das instituições parceiras. `fomento`: bolsistas fornecidos pela Fapesb
+             */
+            collection?: ("simcc" | "fomento")[];
+            /**
+             * Graduate Program Id
+             * @description Programas de pós-graduação (corpo docente oficial CAPES, `graduate_program_member`)
+             */
+            graduate_program_id?: string[];
+            /**
+             * Graduation
+             * @description Maior titulação
+             */
+            graduation?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade (código SEI ou nome)
+             */
+            identity_territory?: string[];
+            /**
+             * Institution Id
+             * @description Instituições de vínculo
+             */
+            institution_id?: string[];
+            /**
+             * Modality
+             * @description Modalidades de bolsa de fomento
+             */
+            modality?: string[];
+            /**
+             * Qualis
+             * @description Estratos Qualis (só no grão `production` com `kind=article`; 'SQ' = sem Qualis)
+             */
+            qualis?: string[];
+            /**
+             * Research Group Id
+             * @description Grupos de pesquisa
+             */
+            research_group_id?: string[];
+        };
+        /** DatasetPreview */
+        DatasetPreview: {
+            /** Columns */
+            columns: components["schemas"]["DatasetColumnRef"][];
+            /**
+             * Notices
+             * @description Avisos do grão e das colunas
+             */
+            notices?: string[];
+            /**
+             * Rows
+             * @description Até 50 linhas, com as chaves de `columns`
+             */
+            rows: {
+                [key: string]: string | number | boolean | string[] | null;
+            }[];
+            spec: components["schemas"]["DatasetSpec"];
+            /**
+             * Total Rows
+             * @description Total de linhas do arquivo
+             */
+            total_rows: number;
+        };
+        /** DatasetSort */
+        DatasetSort: {
+            /**
+             * Key
+             * @description Chave de uma coluna selecionada
+             */
+            key: string;
+            /**
+             * Order
+             * @description Direção
+             * @default desc
+             * @enum {string}
+             */
+            order: "asc" | "desc";
+        };
+        /**
+         * DatasetSpec
+         * @description O que exportar. Serializável na URL do front e no bloco da Maria.
+         */
+        DatasetSpec: {
+            /**
+             * Columns
+             * @description Chaves de colunas do catálogo, na ordem do arquivo
+             */
+            columns: string[];
+            filters?: components["schemas"]["DatasetFilters"];
+            /**
+             * Grain
+             * @description O que é cada linha
+             * @enum {string}
+             */
+            grain: "researcher" | "graduate_program" | "institution" | "research_group" | "production";
+            /**
+             * Kind
+             * @description Tipo de produção (obrigatório no grão `production`)
+             */
+            kind?: ("article" | "book" | "book_chapter" | "software" | "patent" | "event" | "research_project" | "brand" | "guidance" | "report" | "magazine_text" | "event_work") | null;
+            sort?: components["schemas"]["DatasetSort"] | null;
+            window?: components["schemas"]["DatasetWindow"];
+        };
+        /**
+         * DatasetWindow
+         * @description Janela de anos das métricas (e das linhas no grão `production`).
+         */
+        DatasetWindow: {
+            /**
+             * Year End
+             * @description Ano final (inclusive)
+             */
+            year_end?: number | null;
+            /**
+             * Year Start
+             * @description Ano inicial (inclusive)
+             */
+            year_start?: number | null;
+        };
         /** DetailResponse[ArticleDetail] */
         DetailResponse_ArticleDetail_: {
             data: components["schemas"]["ArticleDetail"];
@@ -1819,6 +2196,16 @@ export interface components {
         /** DetailResponse[BrandDetail] */
         DetailResponse_BrandDetail_: {
             data: components["schemas"]["BrandDetail"];
+            meta: components["schemas"]["Meta"];
+        };
+        /** DetailResponse[DatasetCatalog] */
+        DetailResponse_DatasetCatalog_: {
+            data: components["schemas"]["DatasetCatalog"];
+            meta: components["schemas"]["Meta"];
+        };
+        /** DetailResponse[DatasetPreview] */
+        DetailResponse_DatasetPreview_: {
+            data: components["schemas"]["DatasetPreview"];
             meta: components["schemas"]["Meta"];
         };
         /** DetailResponse[EventDetail] */
@@ -5396,6 +5783,124 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnalyticsPagesResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_dataset_catalog_datasets_catalog_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_DatasetCatalog_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    download_dataset_export_datasets_exports__token__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Arquivo exportado (attachment) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    preview_dataset_datasets_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DatasetSpec"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_DatasetPreview_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Parâmetros inválidos */
