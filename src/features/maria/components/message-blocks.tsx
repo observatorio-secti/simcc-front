@@ -36,6 +36,7 @@ import { Markdown } from '@/shared/ui/markdown';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { BlockCard, BlockTitle, DataTable, OriginNote } from './block-parts';
 import { ChartBlockView } from './chart-block';
+import { DatasetBlockView } from './dataset-block';
 
 function affiliationLabel(researcher: CitedResearcher): string {
   const labels = (researcher.affiliations ?? [])
@@ -479,8 +480,12 @@ export function MessageBlocks({
               <SuggestionsBlockView key={index} block={block} onAsk={onAsk} />
             );
           default:
-            // Tipos novos da API são ignorados até o front saber mostrá-los.
-            return null;
+            // `dataset` ainda não está nos tipos gerados da MarIA; o próprio
+            // componente valida o bloco e ignora o que for inválido. Os outros
+            // tipos novos são ignorados até o front saber mostrá-los.
+            return (block as { type: string }).type === 'dataset' ? (
+              <DatasetBlockView key={index} block={block} />
+            ) : null;
         }
       })}
     </div>

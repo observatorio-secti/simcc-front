@@ -58,52 +58,53 @@ graph LR
 
 ## Quadro de tarefas
 
-| ID    | Tarefa                                            | Depende de       | Bloqueio externo  | Status  | Responsável    |
-| ----- | ------------------------------------------------- | ---------------- | ----------------- | ------- | -------------- |
-| F0    | Setup inicial                                     | —                | —                 | feito   | —              |
-| F1.1  | Cliente e tipos da API v2                         | F0               | —                 | feito   |                |
-| F1.2  | Primitivos do kit e `design-tokens.ts`            | F0               | —                 | feito   |                |
-| F1.3  | Moldura e navegação                               | F1.2             | —                 | feito   |                |
-| F1.4  | Sessão e autenticação                             | F1.1             | —                 | feito   |                |
-| F1.5  | Motor de listagem                                 | F1.1, F1.2       | —                 | feito   |                |
-| F1.6  | Infraestrutura de testes (MSW)                    | F1.1             | —                 | feito   |                |
-| F1.7  | Analytics (GA4)                                   | F0               | —                 | feito   |                |
-| K1    | Gerar tema e CSS do kit a partir de `tokens.json` | F0               | —                 | feito   |                |
-| E1    | Entidade pesquisador                              | F1.1, F1.2       | —                 | feito   |                |
-| E2    | Entidade produção (registro por tipo)             | F1.1, F1.2       | —                 | feito   |                |
-| E3    | Entidade instituição                              | F1.1, F1.2       | —                 | feito   |                |
-| E4    | Entidade programa de pós-graduação                | F1.1, F1.2       | —                 | feito   |                |
-| E5    | Entidade grupo de pesquisa (adaptador ODA)        | F1.1, F1.2       | —                 | feito   |                |
-| E6    | Entidade revista                                  | F1.1, F1.2       | —                 | feito   |                |
-| T1    | Busca: home e barra de busca                      | F1.3             | —                 | feito   | t1-busca-home  |
-| T2    | Busca: resultados                                 | T1, F1.5, E1, E2 | —                 | feito   | t2-busca       |
-| T2.1  | Busca: gráficos por ano nas abas de produção      | T2, T3           | —                 | feito   |                |
-| T2.2  | Gráfico de patentes: concedidas e depositadas     | T2.1             | —                 | feito   |                |
-| T2.3  | Busca: mapa por território                        | T2, T5           | —                 | feito   |                |
-| T3    | Perfil do pesquisador                             | F1.3, E1, E2     | —                 | feito   |                |
-| T4    | Instituições (lista e detalhe)                    | F1.3, F1.5, E3   | —                 | feito   | t4-instit      |
-| T5    | Pós-graduação (landing, lista e detalhe)          | F1.3, F1.5, E4   | —                 | feito   | t5-pos-grad    |
-| T6    | Grupos de pesquisa                                | F1.3, F1.5, E5   | —                 | feito   | t6-grupos      |
-| T7    | Indicadores                                       | F1.3             | —                 | feito   | t7-indicadores |
-| T10   | MarIA                                             | F1.3, E1, E2     | —                 | feito   | t10-maria      |
-| T10.2 | MarIA: gráficos, contexto e cartões               | T10              | —                 | feito   |                |
-| T12   | Console (proposta aprovada)                       | F1.4, F1.2       | —                 | feito   |                |
-| T12.1 | Console: base e admins                            | T12              | —                 | feito   | t12-1-console  |
-| T12.2 | Console: cadastro acadêmico                       | T12.1            | —                 | feito   |                |
-| T12.3 | Console: sincronização (ETL)                      | T12.1            | —                 | feito   |                |
-| T12.4 | Console: métricas de acesso (GA4)                 | T12.1, F1.7      | —                 | feito   |                |
-| T13   | Detalhe de produção (rota com overlay)            | E2, T2           | —                 | feito   | t13-producao   |
-| T14   | Análises no detalhe de programa e instituição     | T4, T5           | —                 | feito   | t14-analises   |
-| D1.1  | InCites                                           | F1.3             | —                 | feito   | d1-1-incites   |
-| D1.2  | Painéis de dados externos                         | F1.3             | —                 | feito   | d1-2-paineis   |
-| D1.3  | Índice do pesquisador                             | F1.3, F1.2       | —                 | feito   | d1-3-indice    |
-| D1.4  | Listagens                                         | F1.5, E1, E2, E6 | —                 | feito   | d1-4-listagens |
-| D1.5  | Vídeos tutoriais                                  | F1.3             | —                 | feito   |                |
-| V4.1  | Contrato final da v2                              | fase 3           | —                 | feito   |                |
-| V1    | Paridade (ver fase 4)                             | fase 3           | —                 | feito   | v1-paridade    |
-| V2    | Redirects das URLs do legado                      | fase 3           | —                 | feito   | v2-redirects   |
-| V3    | Ambiente de produção                              | —                | —                 | feito   | v3-prod        |
-| V4–V5 | Virada (ver fase 4: V4 e V5)                      | fase 3           | Virada do backend | a fazer |                |
+| ID    | Tarefa                                            | Depende de       | Bloqueio externo  | Status       | Responsável    |
+| ----- | ------------------------------------------------- | ---------------- | ----------------- | ------------ | -------------- |
+| F0    | Setup inicial                                     | —                | —                 | feito        | —              |
+| F1.1  | Cliente e tipos da API v2                         | F0               | —                 | feito        |                |
+| F1.2  | Primitivos do kit e `design-tokens.ts`            | F0               | —                 | feito        |                |
+| F1.3  | Moldura e navegação                               | F1.2             | —                 | feito        |                |
+| F1.4  | Sessão e autenticação                             | F1.1             | —                 | feito        |                |
+| F1.5  | Motor de listagem                                 | F1.1, F1.2       | —                 | feito        |                |
+| F1.6  | Infraestrutura de testes (MSW)                    | F1.1             | —                 | feito        |                |
+| F1.7  | Analytics (GA4)                                   | F0               | —                 | feito        |                |
+| K1    | Gerar tema e CSS do kit a partir de `tokens.json` | F0               | —                 | feito        |                |
+| E1    | Entidade pesquisador                              | F1.1, F1.2       | —                 | feito        |                |
+| E2    | Entidade produção (registro por tipo)             | F1.1, F1.2       | —                 | feito        |                |
+| E3    | Entidade instituição                              | F1.1, F1.2       | —                 | feito        |                |
+| E4    | Entidade programa de pós-graduação                | F1.1, F1.2       | —                 | feito        |                |
+| E5    | Entidade grupo de pesquisa (adaptador ODA)        | F1.1, F1.2       | —                 | feito        |                |
+| E6    | Entidade revista                                  | F1.1, F1.2       | —                 | feito        |                |
+| T1    | Busca: home e barra de busca                      | F1.3             | —                 | feito        | t1-busca-home  |
+| T2    | Busca: resultados                                 | T1, F1.5, E1, E2 | —                 | feito        | t2-busca       |
+| T2.1  | Busca: gráficos por ano nas abas de produção      | T2, T3           | —                 | feito        |                |
+| T2.2  | Gráfico de patentes: concedidas e depositadas     | T2.1             | —                 | feito        |                |
+| T2.3  | Busca: mapa por território                        | T2, T5           | —                 | feito        |                |
+| T3    | Perfil do pesquisador                             | F1.3, E1, E2     | —                 | feito        |                |
+| T4    | Instituições (lista e detalhe)                    | F1.3, F1.5, E3   | —                 | feito        | t4-instit      |
+| T5    | Pós-graduação (landing, lista e detalhe)          | F1.3, F1.5, E4   | —                 | feito        | t5-pos-grad    |
+| T6    | Grupos de pesquisa                                | F1.3, F1.5, E5   | —                 | feito        | t6-grupos      |
+| T7    | Indicadores                                       | F1.3             | —                 | feito        | t7-indicadores |
+| T10   | MarIA                                             | F1.3, E1, E2     | —                 | feito        | t10-maria      |
+| T10.2 | MarIA: gráficos, contexto e cartões               | T10              | —                 | feito        |                |
+| T12   | Console (proposta aprovada)                       | F1.4, F1.2       | —                 | feito        |                |
+| T12.1 | Console: base e admins                            | T12              | —                 | feito        | t12-1-console  |
+| T12.2 | Console: cadastro acadêmico                       | T12.1            | —                 | feito        |                |
+| T12.3 | Console: sincronização (ETL)                      | T12.1            | —                 | feito        |                |
+| T12.4 | Console: métricas de acesso (GA4)                 | T12.1, F1.7      | —                 | feito        |                |
+| T13   | Detalhe de produção (rota com overlay)            | E2, T2           | —                 | feito        | t13-producao   |
+| T14   | Análises no detalhe de programa e instituição     | T4, T5           | —                 | feito        | t14-analises   |
+| T15   | Exportar dados (construtor de tabelas)            | F1.4, T10        | —                 | em andamento |                |
+| D1.1  | InCites                                           | F1.3             | —                 | feito        | d1-1-incites   |
+| D1.2  | Painéis de dados externos                         | F1.3             | —                 | feito        | d1-2-paineis   |
+| D1.3  | Índice do pesquisador                             | F1.3, F1.2       | —                 | feito        | d1-3-indice    |
+| D1.4  | Listagens                                         | F1.5, E1, E2, E6 | —                 | feito        | d1-4-listagens |
+| D1.5  | Vídeos tutoriais                                  | F1.3             | —                 | feito        |                |
+| V4.1  | Contrato final da v2                              | fase 3           | —                 | feito        |                |
+| V1    | Paridade (ver fase 4)                             | fase 3           | —                 | feito        | v1-paridade    |
+| V2    | Redirects das URLs do legado                      | fase 3           | —                 | feito        | v2-redirects   |
+| V3    | Ambiente de produção                              | —                | —                 | feito        | v3-prod        |
+| V4–V5 | Virada (ver fase 4: V4 e V5)                      | fase 3           | Virada do backend | a fazer      |                |
 
 ## Fase 1: fundação
 
@@ -222,6 +223,17 @@ Templates de `design-kit/DESIGN.md` §6.2. As rotas novas propostas estão em [l
 | T12   | Console                             | C (lista) | **Reimaginar, não portar.** Proposta [aprovada](propostas/t12-console.md) em 2026-11-22: kit público (`--sc-*`), status de execução no tema (`run-*`), GA4 fora, admin cadastrado pelo `sub`. Tipos da API de admin gerados do OpenAPI. Admin faz tudo ([ADR 0008](decisoes/0008-autenticacao.md)). **T12.1**: layout, guarda, visão geral, `/console/admins`, entidades `admin`/`etl`/`academic`, `ConfirmImpactDialog`. **T12.2**: instituições, pesquisadores, coleções. **T12.3**: `/console/etl(/$runId)`. O legado (`legado-v1`) só serviu para levantar o que havia.                                                                                                                                   |
 | T13   | Detalhe de produção                 | E         | `/producoes/$kind/$id`, com `$kind` = slug pt-BR do registro da E2 (`artigo`, `capitulo-de-livro`, `texto-em-revista`…). Página completa com `ProductionDetail` no template E. Overlay sobre `/busca` (cards de produção e perfil em overlay) e sobre `/pesquisadores/$id` pelo parâmetro `production=<kind>:<id>` mascarado, como no ADR 0010 (nota de 2026-11-22). Substitui o diálogo `prod_kind`/`prod_id` do perfil                                                                                                                                                                                                                                                                                      |
 | T14   | Análises de programa e instituição  | E         | Seção "Análises" recolhida (`PeekSection`, prévia borrada e seta animada) entre o topo e as abas de `/pos-graduacao/$id` e `/instituicoes/$id`, aberta por `?analises=true`. Os dados só são buscados ao expandir. Gráficos: termos (`/v2/metrics/terms?source_type=article`), principais periódicos (faceta `magazine_name`), grandes áreas (faceta `area` de `/v2/researcher`), bolsas (faceta `modality`, só no programa: na instituição o cartão "Bolsistas de produtividade" já detalha) e tabela Qualis × docente (`include=qualis_counts`, ordenação e paginação no servidor). Agregados calculados pela API ([ADR 0014](decisoes/0014-analises-agregadas-no-detalhe.md)). Sem filtro de período na v1 |
+
+### T15 Exportar dados (construtor de tabelas)
+
+- **Status:** em andamento. **Decisão:** [ADR 0015](decisoes/0015-construtor-de-tabelas.md).
+- **Toca em:** `src/entities/dataset/`, `src/features/dataset-builder/`, `src/routes/_public/exportar-dados.tsx`, `src/api/admin.ts`, bloco `dataset` da MarIA, navegação.
+- **Pronto quando:**
+  - `/exportar-dados` monta a tabela (grão, colunas, filtros, janela, ordenação) com a spec nos search params e mostra a prévia (até 50 linhas e o total) contra `/v2/datasets/*`;
+  - só admin vê o botão Exportar (`POST <admin>/datasets/exports`); o resultado mostra link, linhas, tamanho e validade;
+  - o seletor de formato avisa do limite do Excel e explica o Parquet;
+  - o bloco `dataset` da MarIA mostra a prévia e abre o construtor com a mesma spec;
+  - há testes com a API simulada (entidade, `exportDataset`, rota e bloco da MarIA).
 
 ### Telas complementares (D1)
 

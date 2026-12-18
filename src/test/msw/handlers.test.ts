@@ -188,6 +188,7 @@ describe('MSW da API v2', () => {
         }),
       ),
       unwrap(simcc.GET('/metrics/general')),
+      unwrap(simcc.GET('/datasets/catalog')),
       unwrap(
         simcc.GET('/metrics/terms', {
           params: { query: { graduate_program_id: [id] } },

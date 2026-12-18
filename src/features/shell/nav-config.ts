@@ -4,6 +4,7 @@ import {
   BarChart3,
   Building2,
   Download,
+  FileSpreadsheet,
   GraduationCap,
   Home,
   Landmark,
@@ -57,6 +58,11 @@ export const PLATFORM_NAV_SECTIONS: readonly NavSection[] = [
     defaultOpen: true,
     items: [
       { title: 'Listagens', url: '/listagens', icon: Download },
+      {
+        title: 'Exportar dados',
+        url: '/exportar-dados',
+        icon: FileSpreadsheet,
+      },
       { title: 'Dados', url: '/paineis-dados-externos', icon: Link2 },
     ],
   },

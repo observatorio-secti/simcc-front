@@ -1,4 +1,5 @@
 import type { GetPath, ResponseOf, Schema } from '@/api/types';
+import { datasetCatalogFixture } from './dataset-catalog';
 import rawExamples from './openapi-examples.json';
 
 // Fixtures derivadas do contrato gerado (`simcc-v2.d.ts` via `src/api/types.ts`)
@@ -9,7 +10,10 @@ import rawExamples from './openapi-examples.json';
 // na virada (V4.1): as fixtures seguem o schema gerado sem exceções.
 export type ModernResponse<P extends GetPath> = ResponseOf<P>;
 
-export type V2JsonPath = Exclude<GetPath, '/researcher/{researcher_id}/image'>;
+export type V2JsonPath = Exclude<
+  GetPath,
+  '/researcher/{researcher_id}/image' | '/datasets/exports/{token}'
+>;
 
 export type V2Fixtures = {
   [P in V2JsonPath]: ModernResponse<P>;
@@ -613,6 +617,7 @@ const scholarshipItem: Schema<'Scholarship'> = {
 
 /** Fixtures padrão tipadas para todas as rotas JSON da API v2. */
 export const v2Fixtures: V2Fixtures = {
+  '/datasets/catalog': { data: datasetCatalogFixture, meta: openApiMeta },
   '/analytics': {
     data: [
       {

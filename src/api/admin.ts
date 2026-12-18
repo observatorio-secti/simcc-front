@@ -1,4 +1,5 @@
 import createClient, { type Client, type Middleware } from 'openapi-fetch';
+import { z } from 'zod';
 import { env } from '@/config/env';
 import {
   ApiError,
@@ -9,6 +10,7 @@ import {
   networkError,
 } from './errors';
 import type { components, paths } from './generated/simcc-admin';
+import type { components as v2Components } from './generated/simcc-v2';
 import { idp } from './idp';
 import { unwrap } from './simcc';
 
@@ -28,6 +30,37 @@ export type AdminPaths = paths;
 /** Identidade devolvida por `GET /me`. */
 export type AdminUser = AdminSchemas['MeUser'];
 export type AdminMeResponse = AdminSchemas['MeResponse'];
+
+// Exportação do construtor de tabelas (ADR 0015). A rota ainda não está no
+// OpenAPI da API de admin: o corpo usa os tipos gerados da v2 e a resposta é
+// validada aqui com zod.
+
+export type DatasetExportRequest = {
+  spec: v2Components['schemas']['DatasetSpec'];
+  format: v2Components['schemas']['CatalogFormat']['key'];
+};
+
+const datasetExportResultSchema = z.object({
+  url: z.string().min(1),
+  file_name: z.string().min(1),
+  format: z.enum(['xlsx', 'csv', 'parquet']),
+  rows: z.number().int().nonnegative(),
+  size_bytes: z.number().int().nonnegative(),
+  expires_at: z.string().min(1),
+  data_as_of: z.string().nullish(),
+});
+
+export type DatasetExportResult = z.infer<typeof datasetExportResultSchema>;
+
+type DatasetExportPaths = {
+  '/datasets/exports': {
+    post: {
+      parameters: Record<string, never>;
+      requestBody: { content: { 'application/json': DatasetExportRequest } };
+      responses: { 200: { content: { 'application/json': unknown } } };
+    };
+  };
+};
 
 export interface AdminClientOptions {
   baseUrl?: string;
@@ -251,10 +284,47 @@ export function createAdminClient(options: AdminClientOptions) {
     return unwrap(api().GET('/me', { signal }));
   }
 
+  async function exportDataset(
+    input: DatasetExportRequest,
+    signal?: AbortSignal,
+  ): Promise<DatasetExportResult> {
+    const client = api() as unknown as Client<DatasetExportPaths>;
+    let body: unknown;
+    try {
+      body = await unwrap(
+        client.POST('/datasets/exports', { body: input, signal }),
+      );
+    } catch (error) {
+      if (isApiError(error) && (error.status === 502 || error.status === 504)) {
+        throw new ApiError({
+          status: error.status,
+          code: error.code,
+          message:
+            error.status === 504
+              ? 'A geração do arquivo demorou demais. Reduza colunas ou filtros, ou escolha CSV ou Parquet. Sua sessão continua ativa.'
+              : 'Não foi possível gerar o arquivo agora. Sua sessão continua ativa; tente novamente em instantes.',
+          details: error.details,
+        });
+      }
+      throw error;
+    }
+    const parsed = datasetExportResultSchema.safeParse(body);
+    if (!parsed.success) {
+      throw new ApiError({
+        status: 200,
+        code: clientErrorCodes.invalidResponse,
+        message: 'A API administrativa respondeu num formato inesperado.',
+        cause: parsed.error,
+      });
+    }
+    return parsed.data;
+  }
+
   return {
     isConfigured: () => isAdminApiConfigured(getBaseUrl()),
     api,
     fetchMe,
+    exportDataset,
     setAuthFailureHandler(handler: (() => void) | undefined) {
       authFailureHandler = handler;
     },
@@ -277,6 +347,9 @@ export const admin = createAdminClient({
 export const adminApi = () => admin.api();
 
 export const fetchMe = (signal?: AbortSignal) => admin.fetchMe(signal);
+
+export const exportDataset = (input: DatasetExportRequest) =>
+  admin.exportDataset(input);
 
 /**
  * Para chamadas sem corpo de resposta (ex.: `DELETE` com `204`): o

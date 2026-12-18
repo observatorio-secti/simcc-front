@@ -13,6 +13,7 @@ import { Route as PublicRouteImport } from './routes/_public'
 import { Route as ConsoleRouteImport } from './routes/console'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicBuscaRouteImport } from './routes/_public/busca'
+import { Route as PublicExportarDadosRouteImport } from './routes/_public/exportar-dados'
 import { Route as PublicIncitesRouteImport } from './routes/_public/incites'
 import { Route as PublicIndicadoresRouteImport } from './routes/_public/indicadores'
 import { Route as PublicIndicePesquisadorRouteImport } from './routes/_public/indice-pesquisador'
@@ -67,6 +68,11 @@ const PublicIndexRoute = PublicIndexRouteImport.update({
 const PublicBuscaRoute = PublicBuscaRouteImport.update({
   id: '/busca',
   path: '/busca',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicExportarDadosRoute = PublicExportarDadosRouteImport.update({
+  id: '/exportar-dados',
+  path: '/exportar-dados',
   getParentRoute: () => PublicRoute,
 } as any)
 const PublicIncitesRoute = PublicIncitesRouteImport.update({
@@ -264,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/console': typeof ConsoleRouteWithChildren
   '/maria': typeof PublicMariaRouteRouteWithChildren
   '/busca': typeof PublicBuscaRoute
+  '/exportar-dados': typeof PublicExportarDadosRoute
   '/incites': typeof PublicIncitesRoute
   '/indicadores': typeof PublicIndicadoresRoute
   '/indice-pesquisador': typeof PublicIndicePesquisadorRoute
@@ -302,6 +309,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/busca': typeof PublicBuscaRoute
+  '/exportar-dados': typeof PublicExportarDadosRoute
   '/incites': typeof PublicIncitesRoute
   '/indicadores': typeof PublicIndicadoresRoute
   '/indice-pesquisador': typeof PublicIndicePesquisadorRoute
@@ -345,6 +353,7 @@ export interface FileRoutesById {
   '/console': typeof ConsoleRouteWithChildren
   '/_public/maria': typeof PublicMariaRouteRouteWithChildren
   '/_public/busca': typeof PublicBuscaRoute
+  '/_public/exportar-dados': typeof PublicExportarDadosRoute
   '/_public/incites': typeof PublicIncitesRoute
   '/_public/indicadores': typeof PublicIndicadoresRoute
   '/_public/indice-pesquisador': typeof PublicIndicePesquisadorRoute
@@ -389,6 +398,7 @@ export interface FileRouteTypes {
     | '/console'
     | '/maria'
     | '/busca'
+    | '/exportar-dados'
     | '/incites'
     | '/indicadores'
     | '/indice-pesquisador'
@@ -427,6 +437,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/busca'
+    | '/exportar-dados'
     | '/incites'
     | '/indicadores'
     | '/indice-pesquisador'
@@ -469,6 +480,7 @@ export interface FileRouteTypes {
     | '/console'
     | '/_public/maria'
     | '/_public/busca'
+    | '/_public/exportar-dados'
     | '/_public/incites'
     | '/_public/indicadores'
     | '/_public/indice-pesquisador'
@@ -543,6 +555,13 @@ declare module '@tanstack/react-router' {
       path: '/busca'
       fullPath: '/busca'
       preLoaderRoute: typeof PublicBuscaRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/exportar-dados': {
+      id: '/_public/exportar-dados'
+      path: '/exportar-dados'
+      fullPath: '/exportar-dados'
+      preLoaderRoute: typeof PublicExportarDadosRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/incites': {
@@ -816,6 +835,7 @@ const PublicMariaRouteRouteWithChildren =
 interface PublicRouteChildren {
   PublicMariaRouteRoute: typeof PublicMariaRouteRouteWithChildren
   PublicBuscaRoute: typeof PublicBuscaRoute
+  PublicExportarDadosRoute: typeof PublicExportarDadosRoute
   PublicIncitesRoute: typeof PublicIncitesRoute
   PublicIndicadoresRoute: typeof PublicIndicadoresRoute
   PublicIndicePesquisadorRoute: typeof PublicIndicePesquisadorRoute
@@ -843,6 +863,7 @@ interface PublicRouteChildren {
 const PublicRouteChildren: PublicRouteChildren = {
   PublicMariaRouteRoute: PublicMariaRouteRouteWithChildren,
   PublicBuscaRoute: PublicBuscaRoute,
+  PublicExportarDadosRoute: PublicExportarDadosRoute,
   PublicIncitesRoute: PublicIncitesRoute,
   PublicIndicadoresRoute: PublicIndicadoresRoute,
   PublicIndicePesquisadorRoute: PublicIndicePesquisadorRoute,

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { DatasetExportRequest } from './admin';
 import { ApiError } from './errors';
 
 vi.stubEnv('VITE_SIMCC_API_URL', 'https://api.test/simcc/api/');
@@ -473,5 +474,121 @@ describe('createAdminClient tipado (openapi-fetch)', () => {
     await expect(client.fetchMe()).rejects.toMatchObject({
       code: 'invalid_response',
     });
+  });
+});
+
+describe('exportDataset (ADR 0015)', () => {
+  const input: DatasetExportRequest = {
+    spec: { grain: 'researcher', columns: ['name'] },
+    format: 'csv',
+  };
+  const result = {
+    url: 'https://api.test/simcc/api/v2/datasets/exports/abc',
+    file_name: 'pesquisadores.zip',
+    format: 'csv',
+    rows: 1234,
+    size_bytes: 20480,
+    expires_at: '2026-12-20T10:00:00Z',
+    data_as_of: null,
+  };
+
+  function clientWith(handler: FetchMock) {
+    const fetchMock = adminFetchMock(handler);
+    const client = createAdminClient({
+      baseUrl: 'https://api.test/simcc/admin/',
+      fetch: fetchMock,
+      getAccessToken: () => 'at-valid',
+      refreshAccessToken: vi.fn(),
+    });
+    return { client, fetchMock };
+  }
+
+  it('envia o corpo com Bearer para POST <admin>/datasets/exports e valida a resposta', async () => {
+    const { client, fetchMock } = clientWith(async () => json(result));
+
+    await expect(client.exportDataset(input)).resolves.toEqual(result);
+
+    const sent = fetchMock.mock.calls[0]?.[0] as Request;
+    expect(sent.url).toBe('https://api.test/simcc/admin/datasets/exports');
+    expect(sent.method).toBe('POST');
+    expect(sent.headers.get('Authorization')).toBe('Bearer at-valid');
+    await expect(sent.json()).resolves.toEqual(input);
+  });
+
+  it('rejeita resposta fora do formato esperado', async () => {
+    const { client } = clientWith(async () => json({ url: 'x' }));
+    await expect(client.exportDataset(input)).rejects.toMatchObject({
+      code: 'invalid_response',
+    });
+  });
+
+  it('normaliza 422 da v2 repassado pela API de admin', async () => {
+    const { client } = clientWith(async () =>
+      json(
+        {
+          error: {
+            code: 'too_many_rows_for_xlsx',
+            message: 'Use CSV ou Parquet.',
+            details: [],
+          },
+        },
+        422,
+      ),
+    );
+    await expect(client.exportDataset(input)).rejects.toMatchObject({
+      status: 422,
+      code: 'too_many_rows_for_xlsx',
+      message: 'Use CSV ou Parquet.',
+    });
+  });
+
+  it('403 avisa a sessão e 504 vira erro da ação, sem derrubar a sessão', async () => {
+    const onForbidden = vi.fn();
+    const onAuthFailure = vi.fn();
+    const status = { current: 403 };
+    const fetchMock = adminFetchMock(async () =>
+      json({ detail: 'x' }, status.current),
+    );
+    const client = createAdminClient({
+      baseUrl: 'https://api.test/simcc/admin/',
+      fetch: fetchMock,
+      getAccessToken: () => 'at',
+      refreshAccessToken: vi.fn(),
+      onForbidden,
+      onAuthFailure,
+    });
+
+    await expect(client.exportDataset(input)).rejects.toMatchObject({
+      status: 403,
+    });
+    expect(onForbidden).toHaveBeenCalledTimes(1);
+
+    status.current = 504;
+    await expect(client.exportDataset(input)).rejects.toMatchObject({
+      status: 504,
+      message: expect.stringContaining('sessão continua ativa'),
+    });
+    expect(onAuthFailure).not.toHaveBeenCalled();
+  });
+
+  it('em 401 renova o token e repete a chamada uma vez', async () => {
+    let calls = 0;
+    const refresh = vi.fn(async () => 'at-fresh');
+    const fetchMock = adminFetchMock(async (request) => {
+      calls += 1;
+      return request.headers.get('Authorization') === 'Bearer at-fresh'
+        ? json(result)
+        : json({ detail: 'expired' }, 401);
+    });
+    const client = createAdminClient({
+      baseUrl: 'https://api.test/simcc/admin/',
+      fetch: fetchMock,
+      getAccessToken: () => 'at-old',
+      refreshAccessToken: refresh,
+    });
+
+    await expect(client.exportDataset(input)).resolves.toEqual(result);
+    expect(calls).toBe(2);
+    expect(refresh).toHaveBeenCalledWith('at-old');
   });
 });
