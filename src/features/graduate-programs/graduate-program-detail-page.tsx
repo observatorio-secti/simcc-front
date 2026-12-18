@@ -820,7 +820,9 @@ export function GraduateProgramDetailPage({
         <div className="grid gap-4 sm:grid-cols-2">
           <StatCard
             title={
-              onlyLinked ? 'Docentes indexados no SIMCC' : 'Docentes no programa'
+              onlyLinked
+                ? 'Docentes indexados no SIMCC'
+                : 'Docentes no programa'
             }
             value={onlyLinked ? linkedResearchers : totalResearchers}
             caption={
@@ -968,7 +970,11 @@ export function GraduateProgramDetailPage({
           </TabsContent>
 
           {PRODUCTION_TAB_ITEMS.map(({ key, label, kinds }) => (
-            <TabsContent key={key} value={key} className="mt-0 flex flex-col gap-4">
+            <TabsContent
+              key={key}
+              value={key}
+              className="mt-0 flex flex-col gap-4"
+            >
               {productionCoverageNote && (
                 <CoverageNotice>{productionCoverageNote}</CoverageNotice>
               )}

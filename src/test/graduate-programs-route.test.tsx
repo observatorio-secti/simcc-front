@@ -510,9 +510,7 @@ describe('Rotas de Pós-graduação (T5)', () => {
     expect(screen.getByText('Externa')).toBeInTheDocument();
 
     // Docente não cadastrado aparece na listagem híbrida com aviso
-    expect(
-      await screen.findByText('Docente Externo LNCC'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('Docente Externo LNCC')).toBeInTheDocument();
     expect(screen.getByText('Não indexado no SIMCC')).toBeInTheDocument();
     expect(
       screen.getByText(/42 na CAPES · 29 no SIMCC e 13 fora da plataforma/),
