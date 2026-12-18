@@ -4,6 +4,7 @@ import type {
   ResearcherSummary,
 } from '@/entities/researcher/model';
 import { PersonCard } from '@/entities/researcher/ui/person-card';
+import { PersonGrid } from '@/entities/researcher/ui/person-grid';
 import { ResearcherAvatar } from '@/entities/researcher/ui/researcher-avatar';
 import { ResearcherProfileHeader } from '@/entities/researcher/ui/researcher-profile-header';
 import { ResearcherRef } from '@/entities/researcher/ui/researcher-ref';
@@ -186,12 +187,12 @@ export function ResearcherShowcase() {
           <p className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
             PersonCard (grade e lista)
           </p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <PersonGrid>
             <PersonCard researcher={HELENA_RESEARCHER} searchType="profile" />
             <PersonCard researcher={CAIO_RESEARCHER} searchType="article" />
             <PersonCard researcher={JULIA_RESEARCHER} searchType="profile" />
             <PersonCard researcher={RAFAEL_RESEARCHER} />
-          </div>
+          </PersonGrid>
           <PersonCard
             researcher={HELENA_RESEARCHER}
             searchType="profile"

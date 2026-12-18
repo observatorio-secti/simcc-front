@@ -53,6 +53,7 @@ import {
 } from '@/entities/production/ui/productions-tab-config';
 import type { ResearcherSummary } from '@/entities/researcher/model';
 import { PersonCard } from '@/entities/researcher/ui/person-card';
+import { PersonGrid } from '@/entities/researcher/ui/person-grid';
 import { cn } from '@/shared/lib/cn';
 import { FALLBACK_COLOR } from '@/shared/lib/design-tokens';
 import { Badge, Dot, Tag } from '@/shared/ui/badge';
@@ -330,7 +331,7 @@ function GraduateProgramResearchersTab({
         </CoverageNotice>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <PersonGrid>
         {members.map((member, index) =>
           member.is_linked && member.researcher ? (
             <PersonCard
@@ -344,7 +345,7 @@ function GraduateProgramResearchersTab({
             />
           ),
         )}
-      </div>
+      </PersonGrid>
 
       {data?.pagination && (
         <Pagination

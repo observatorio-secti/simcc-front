@@ -30,6 +30,7 @@ import type { ProductionKind } from '@/entities/production/model';
 import type { ResearcherSummary } from '@/entities/researcher/model';
 import { researcherListQueryOptions } from '@/entities/researcher/queries';
 import { PersonCard } from '@/entities/researcher/ui/person-card';
+import { PersonGrid } from '@/entities/researcher/ui/person-grid';
 import { cn } from '@/shared/lib/cn';
 import {
   buildAnalyticsYearPatch,
@@ -200,14 +201,14 @@ function InstitutionResearchersTab({
 
   return (
     <div aria-busy={isFetching || undefined} className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <PersonGrid>
         {researchers.map((researcher) => (
           <PersonCard
             key={researcher.id}
             researcher={researcher as ResearcherSummary}
           />
         ))}
-      </div>
+      </PersonGrid>
 
       {data?.pagination && (
         <Pagination

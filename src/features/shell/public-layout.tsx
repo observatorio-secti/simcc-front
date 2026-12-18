@@ -146,7 +146,7 @@ export function PublicLayout({
 
           <main
             id="main-content"
-            className="flex flex-1 flex-col px-4 pt-4 pb-12 md:px-8"
+            className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-4 pt-4 pb-12 md:px-8"
           >
             {children}
           </main>

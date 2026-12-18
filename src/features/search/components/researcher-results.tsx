@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { LayoutGrid, Rows3, Users } from 'lucide-react';
 import type { ResearcherSummary } from '@/entities/researcher/model';
 import { PersonCard } from '@/entities/researcher/ui/person-card';
+import { PERSON_GRID_CLASS } from '@/entities/researcher/ui/person-grid';
 import { cn } from '@/shared/lib/cn';
 import { LoadingBlock } from '@/shared/ui/loading-block';
 import { Pagination, type PaginationMeta } from '@/shared/ui/pagination';
@@ -138,9 +139,7 @@ export function ResearcherResults({
               <ul
                 className={cn(
                   'grid gap-3',
-                  view === 'list'
-                    ? 'grid-cols-1'
-                    : 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5',
+                  view === 'list' ? 'grid-cols-1' : PERSON_GRID_CLASS,
                 )}
               >
                 {researchers.map((researcher) => (
