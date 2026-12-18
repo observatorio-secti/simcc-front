@@ -70,11 +70,13 @@ import { Switch } from '@/shared/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { DISCENTES_PANEL } from './program-panels';
 import {
+  buildProgramAnalyticsYearPatch,
   graduateProgramDetailSearch,
+  resolveProgramAnalyticsYears,
   type GraduateProgramDetailSearch,
   type GraduateProgramDetailTab,
 } from './search';
-import { ProgramMetricsCard } from './program-metrics-card';
+import { ProgramAnalytics } from './program-analytics';
 
 const DEFAULT_DETAIL_SEARCH: GraduateProgramDetailSearch =
   graduateProgramDetailSearch.schema.parse({});
@@ -570,6 +572,7 @@ export function GraduateProgramDetailPage({
     unlinkedResearchers > 0
       ? `As produções e indicadores deste programa consideram exclusivamente os ${formatCount(linkedResearchers)} docentes com currículo Lattes indexado no SIMCC (de ${formatCount(totalResearchers)} registrados na CAPES).`
       : null;
+  const analyticsYears = resolveProgramAnalyticsYears(search);
 
   return (
     <div className="flex flex-col gap-6">
@@ -860,7 +863,31 @@ export function GraduateProgramDetailPage({
 
         <ResearchLines lines={researchLines} />
 
-        <ProgramMetricsCard programId={programId} />
+        <ProgramAnalytics
+          programId={programId}
+          open={search.analises === true}
+          coverageNote={productionCoverageNote}
+          onOpenChange={(open) =>
+            updateSearch(
+              open
+                ? { analises: true }
+                : {
+                    analises: undefined,
+                    analises_year_start: undefined,
+                    analises_year_end: undefined,
+                    analises_periodo: undefined,
+                  },
+              { resetPage: false },
+            )
+          }
+          yearStart={analyticsYears.yearStart}
+          yearEnd={analyticsYears.yearEnd}
+          onYearChange={(next) =>
+            updateSearch(buildProgramAnalyticsYearPatch(next), {
+              resetPage: false,
+            })
+          }
+        />
 
         <Tabs
           value={activeTab}

@@ -41,15 +41,13 @@ import { Route as PublicMariaIndexRouteImport } from './routes/_public/maria/ind
 import { Route as PublicMariaConversationIdRouteImport } from './routes/_public/maria/$conversationId'
 import { Route as PublicPesquisadoresIdRouteImport } from './routes/_public/pesquisadores/$id'
 import { Route as PublicPosGraduacaoIndexRouteImport } from './routes/_public/pos-graduacao/index'
-import { Route as PublicPosGraduacaoIdRouteRouteImport } from './routes/_public/pos-graduacao/$id/route'
+import { Route as PublicPosGraduacaoIdRouteImport } from './routes/_public/pos-graduacao/$id'
 import { Route as ConsoleEtlIndexRouteImport } from './routes/console/etl/index'
 import { Route as ConsoleEtlRunIdRouteImport } from './routes/console/etl/$runId'
 import { Route as ConsoleInstituicoesIndexRouteImport } from './routes/console/instituicoes/index'
 import { Route as ConsoleInstituicoesInstitutionIdRouteImport } from './routes/console/instituicoes/$institutionId'
 import { Route as ConsolePesquisadoresIndexRouteImport } from './routes/console/pesquisadores/index'
 import { Route as ConsolePesquisadoresResearcherIdRouteImport } from './routes/console/pesquisadores/$researcherId'
-import { Route as PublicPosGraduacaoIdIndexRouteImport } from './routes/_public/pos-graduacao/$id/index'
-import { Route as PublicPosGraduacaoIdMetricasRouteImport } from './routes/_public/pos-graduacao/$id/metricas'
 import { Route as PublicProducoesKindIdRouteImport } from './routes/_public/producoes/$kind/$id'
 
 const PublicRoute = PublicRouteImport.update({
@@ -216,12 +214,11 @@ const PublicPosGraduacaoIndexRoute = PublicPosGraduacaoIndexRouteImport.update({
   path: '/pos-graduacao/',
   getParentRoute: () => PublicRoute,
 } as any)
-const PublicPosGraduacaoIdRouteRoute =
-  PublicPosGraduacaoIdRouteRouteImport.update({
-    id: '/pos-graduacao/$id',
-    path: '/pos-graduacao/$id',
-    getParentRoute: () => PublicRoute,
-  } as any)
+const PublicPosGraduacaoIdRoute = PublicPosGraduacaoIdRouteImport.update({
+  id: '/pos-graduacao/$id',
+  path: '/pos-graduacao/$id',
+  getParentRoute: () => PublicRoute,
+} as any)
 const ConsoleEtlIndexRoute = ConsoleEtlIndexRouteImport.update({
   id: '/etl/',
   path: '/etl/',
@@ -256,18 +253,6 @@ const ConsolePesquisadoresResearcherIdRoute =
     path: '/pesquisadores/$researcherId',
     getParentRoute: () => ConsoleRoute,
   } as any)
-const PublicPosGraduacaoIdIndexRoute =
-  PublicPosGraduacaoIdIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PublicPosGraduacaoIdRouteRoute,
-  } as any)
-const PublicPosGraduacaoIdMetricasRoute =
-  PublicPosGraduacaoIdMetricasRouteImport.update({
-    id: '/metricas',
-    path: '/metricas',
-    getParentRoute: () => PublicPosGraduacaoIdRouteRoute,
-  } as any)
 const PublicProducoesKindIdRoute = PublicProducoesKindIdRouteImport.update({
   id: '/producoes/$kind/$id',
   path: '/producoes/$kind/$id',
@@ -296,12 +281,12 @@ export interface FileRoutesByFullPath {
   '/console/colecoes': typeof ConsoleColecoesRoute
   '/dev/vitrine': typeof DevVitrineRoute
   '/console/': typeof ConsoleIndexRoute
-  '/pos-graduacao/$id': typeof PublicPosGraduacaoIdRouteRouteWithChildren
   '/grupos-pesquisa/$id': typeof PublicGruposPesquisaIdRoute
   '/instituicao/$acronym': typeof PublicInstituicaoAcronymRoute
   '/instituicoes/$id': typeof PublicInstituicoesIdRoute
   '/maria/$conversationId': typeof PublicMariaConversationIdRoute
   '/pesquisadores/$id': typeof PublicPesquisadoresIdRoute
+  '/pos-graduacao/$id': typeof PublicPosGraduacaoIdRoute
   '/console/etl/$runId': typeof ConsoleEtlRunIdRoute
   '/console/instituicoes/$institutionId': typeof ConsoleInstituicoesInstitutionIdRoute
   '/console/pesquisadores/$researcherId': typeof ConsolePesquisadoresResearcherIdRoute
@@ -313,9 +298,7 @@ export interface FileRoutesByFullPath {
   '/console/etl/': typeof ConsoleEtlIndexRoute
   '/console/instituicoes/': typeof ConsoleInstituicoesIndexRoute
   '/console/pesquisadores/': typeof ConsolePesquisadoresIndexRoute
-  '/pos-graduacao/$id/metricas': typeof PublicPosGraduacaoIdMetricasRoute
   '/producoes/$kind/$id': typeof PublicProducoesKindIdRoute
-  '/pos-graduacao/$id/': typeof PublicPosGraduacaoIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/busca': typeof PublicBuscaRoute
@@ -342,6 +325,7 @@ export interface FileRoutesByTo {
   '/instituicoes/$id': typeof PublicInstituicoesIdRoute
   '/maria/$conversationId': typeof PublicMariaConversationIdRoute
   '/pesquisadores/$id': typeof PublicPesquisadoresIdRoute
+  '/pos-graduacao/$id': typeof PublicPosGraduacaoIdRoute
   '/console/etl/$runId': typeof ConsoleEtlRunIdRoute
   '/console/instituicoes/$institutionId': typeof ConsoleInstituicoesInstitutionIdRoute
   '/console/pesquisadores/$researcherId': typeof ConsolePesquisadoresResearcherIdRoute
@@ -353,9 +337,7 @@ export interface FileRoutesByTo {
   '/console/etl': typeof ConsoleEtlIndexRoute
   '/console/instituicoes': typeof ConsoleInstituicoesIndexRoute
   '/console/pesquisadores': typeof ConsolePesquisadoresIndexRoute
-  '/pos-graduacao/$id/metricas': typeof PublicPosGraduacaoIdMetricasRoute
   '/producoes/$kind/$id': typeof PublicProducoesKindIdRoute
-  '/pos-graduacao/$id': typeof PublicPosGraduacaoIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -381,12 +363,12 @@ export interface FileRoutesById {
   '/dev/vitrine': typeof DevVitrineRoute
   '/_public/': typeof PublicIndexRoute
   '/console/': typeof ConsoleIndexRoute
-  '/_public/pos-graduacao/$id': typeof PublicPosGraduacaoIdRouteRouteWithChildren
   '/_public/grupos-pesquisa/$id': typeof PublicGruposPesquisaIdRoute
   '/_public/instituicao/$acronym': typeof PublicInstituicaoAcronymRoute
   '/_public/instituicoes/$id': typeof PublicInstituicoesIdRoute
   '/_public/maria/$conversationId': typeof PublicMariaConversationIdRoute
   '/_public/pesquisadores/$id': typeof PublicPesquisadoresIdRoute
+  '/_public/pos-graduacao/$id': typeof PublicPosGraduacaoIdRoute
   '/console/etl/$runId': typeof ConsoleEtlRunIdRoute
   '/console/instituicoes/$institutionId': typeof ConsoleInstituicoesInstitutionIdRoute
   '/console/pesquisadores/$researcherId': typeof ConsolePesquisadoresResearcherIdRoute
@@ -398,9 +380,7 @@ export interface FileRoutesById {
   '/console/etl/': typeof ConsoleEtlIndexRoute
   '/console/instituicoes/': typeof ConsoleInstituicoesIndexRoute
   '/console/pesquisadores/': typeof ConsolePesquisadoresIndexRoute
-  '/_public/pos-graduacao/$id/metricas': typeof PublicPosGraduacaoIdMetricasRoute
   '/_public/producoes/$kind/$id': typeof PublicProducoesKindIdRoute
-  '/_public/pos-graduacao/$id/': typeof PublicPosGraduacaoIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -426,12 +406,12 @@ export interface FileRouteTypes {
     | '/console/colecoes'
     | '/dev/vitrine'
     | '/console/'
-    | '/pos-graduacao/$id'
     | '/grupos-pesquisa/$id'
     | '/instituicao/$acronym'
     | '/instituicoes/$id'
     | '/maria/$conversationId'
     | '/pesquisadores/$id'
+    | '/pos-graduacao/$id'
     | '/console/etl/$runId'
     | '/console/instituicoes/$institutionId'
     | '/console/pesquisadores/$researcherId'
@@ -443,9 +423,7 @@ export interface FileRouteTypes {
     | '/console/etl/'
     | '/console/instituicoes/'
     | '/console/pesquisadores/'
-    | '/pos-graduacao/$id/metricas'
     | '/producoes/$kind/$id'
-    | '/pos-graduacao/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/busca'
@@ -472,6 +450,7 @@ export interface FileRouteTypes {
     | '/instituicoes/$id'
     | '/maria/$conversationId'
     | '/pesquisadores/$id'
+    | '/pos-graduacao/$id'
     | '/console/etl/$runId'
     | '/console/instituicoes/$institutionId'
     | '/console/pesquisadores/$researcherId'
@@ -483,9 +462,7 @@ export interface FileRouteTypes {
     | '/console/etl'
     | '/console/instituicoes'
     | '/console/pesquisadores'
-    | '/pos-graduacao/$id/metricas'
     | '/producoes/$kind/$id'
-    | '/pos-graduacao/$id'
   id:
     | '__root__'
     | '/_public'
@@ -510,12 +487,12 @@ export interface FileRouteTypes {
     | '/dev/vitrine'
     | '/_public/'
     | '/console/'
-    | '/_public/pos-graduacao/$id'
     | '/_public/grupos-pesquisa/$id'
     | '/_public/instituicao/$acronym'
     | '/_public/instituicoes/$id'
     | '/_public/maria/$conversationId'
     | '/_public/pesquisadores/$id'
+    | '/_public/pos-graduacao/$id'
     | '/console/etl/$runId'
     | '/console/instituicoes/$institutionId'
     | '/console/pesquisadores/$researcherId'
@@ -527,9 +504,7 @@ export interface FileRouteTypes {
     | '/console/etl/'
     | '/console/instituicoes/'
     | '/console/pesquisadores/'
-    | '/_public/pos-graduacao/$id/metricas'
     | '/_public/producoes/$kind/$id'
-    | '/_public/pos-graduacao/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -770,7 +745,7 @@ declare module '@tanstack/react-router' {
       id: '/_public/pos-graduacao/$id'
       path: '/pos-graduacao/$id'
       fullPath: '/pos-graduacao/$id'
-      preLoaderRoute: typeof PublicPosGraduacaoIdRouteRouteImport
+      preLoaderRoute: typeof PublicPosGraduacaoIdRouteImport
       parentRoute: typeof PublicRoute
     }
     '/console/etl/': {
@@ -815,20 +790,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsolePesquisadoresResearcherIdRouteImport
       parentRoute: typeof ConsoleRoute
     }
-    '/_public/pos-graduacao/$id/': {
-      id: '/_public/pos-graduacao/$id/'
-      path: '/'
-      fullPath: '/pos-graduacao/$id/'
-      preLoaderRoute: typeof PublicPosGraduacaoIdIndexRouteImport
-      parentRoute: typeof PublicPosGraduacaoIdRouteRoute
-    }
-    '/_public/pos-graduacao/$id/metricas': {
-      id: '/_public/pos-graduacao/$id/metricas'
-      path: '/metricas'
-      fullPath: '/pos-graduacao/$id/metricas'
-      preLoaderRoute: typeof PublicPosGraduacaoIdMetricasRouteImport
-      parentRoute: typeof PublicPosGraduacaoIdRouteRoute
-    }
     '/_public/producoes/$kind/$id': {
       id: '/_public/producoes/$kind/$id'
       path: '/producoes/$kind/$id'
@@ -852,22 +813,6 @@ const PublicMariaRouteRouteChildren: PublicMariaRouteRouteChildren = {
 const PublicMariaRouteRouteWithChildren =
   PublicMariaRouteRoute._addFileChildren(PublicMariaRouteRouteChildren)
 
-interface PublicPosGraduacaoIdRouteRouteChildren {
-  PublicPosGraduacaoIdMetricasRoute: typeof PublicPosGraduacaoIdMetricasRoute
-  PublicPosGraduacaoIdIndexRoute: typeof PublicPosGraduacaoIdIndexRoute
-}
-
-const PublicPosGraduacaoIdRouteRouteChildren: PublicPosGraduacaoIdRouteRouteChildren =
-  {
-    PublicPosGraduacaoIdMetricasRoute: PublicPosGraduacaoIdMetricasRoute,
-    PublicPosGraduacaoIdIndexRoute: PublicPosGraduacaoIdIndexRoute,
-  }
-
-const PublicPosGraduacaoIdRouteRouteWithChildren =
-  PublicPosGraduacaoIdRouteRoute._addFileChildren(
-    PublicPosGraduacaoIdRouteRouteChildren,
-  )
-
 interface PublicRouteChildren {
   PublicMariaRouteRoute: typeof PublicMariaRouteRouteWithChildren
   PublicBuscaRoute: typeof PublicBuscaRoute
@@ -883,11 +828,11 @@ interface PublicRouteChildren {
   PublicResultadosPerfilRoute: typeof PublicResultadosPerfilRoute
   PublicVideosRoute: typeof PublicVideosRoute
   PublicIndexRoute: typeof PublicIndexRoute
-  PublicPosGraduacaoIdRouteRoute: typeof PublicPosGraduacaoIdRouteRouteWithChildren
   PublicGruposPesquisaIdRoute: typeof PublicGruposPesquisaIdRoute
   PublicInstituicaoAcronymRoute: typeof PublicInstituicaoAcronymRoute
   PublicInstituicoesIdRoute: typeof PublicInstituicoesIdRoute
   PublicPesquisadoresIdRoute: typeof PublicPesquisadoresIdRoute
+  PublicPosGraduacaoIdRoute: typeof PublicPosGraduacaoIdRoute
   PublicGruposPesquisaIndexRoute: typeof PublicGruposPesquisaIndexRoute
   PublicInstituicaoIndexRoute: typeof PublicInstituicaoIndexRoute
   PublicInstituicoesIndexRoute: typeof PublicInstituicoesIndexRoute
@@ -910,11 +855,11 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicResultadosPerfilRoute: PublicResultadosPerfilRoute,
   PublicVideosRoute: PublicVideosRoute,
   PublicIndexRoute: PublicIndexRoute,
-  PublicPosGraduacaoIdRouteRoute: PublicPosGraduacaoIdRouteRouteWithChildren,
   PublicGruposPesquisaIdRoute: PublicGruposPesquisaIdRoute,
   PublicInstituicaoAcronymRoute: PublicInstituicaoAcronymRoute,
   PublicInstituicoesIdRoute: PublicInstituicoesIdRoute,
   PublicPesquisadoresIdRoute: PublicPesquisadoresIdRoute,
+  PublicPosGraduacaoIdRoute: PublicPosGraduacaoIdRoute,
   PublicGruposPesquisaIndexRoute: PublicGruposPesquisaIndexRoute,
   PublicInstituicaoIndexRoute: PublicInstituicaoIndexRoute,
   PublicInstituicoesIndexRoute: PublicInstituicoesIndexRoute,

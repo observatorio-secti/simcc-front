@@ -9,15 +9,13 @@ import {
   TERRITORY_FACET_LIMIT,
 } from '@/entities/territory/model';
 import type { TerritorySelection } from '@/entities/territory/ui/territory-map';
+import { CAPES_QUADRENNIALS } from '@/shared/lib/capes-quadrennials';
 import {
-  CAPES_QUADRENNIALS,
-  isPresetActive,
-} from '@/shared/lib/capes-quadrennials';
-import {
+  analyticsYearExtraParams,
+  buildAnalyticsYearPatch,
   createListSearch,
-  normalizeYearRange,
+  resolveAnalyticsYears,
   searchStringArrayParam,
-  searchYearParam,
 } from '@/shared/lib/search-params';
 import type { SortOption } from '@/shared/ui/sort-select';
 
@@ -157,8 +155,13 @@ export const graduateProgramDetailSearch = createListSearch({
       .optional()
       .catch(undefined),
     production: productionRefParam,
+    /** Seção "Análises" aberta (só então os gráficos buscam dados). */
+    analises: z.literal(true).optional().catch(undefined),
     /** Filtra a aba de pesquisadores para exibir apenas perfis indexados no SIMCC. */
     only_linked: z.literal(true).optional().catch(undefined),
+    ...analyticsYearExtraParams(),
+    /** Marca que o usuário escolheu todo o histórico em "Análises". */
+    analises_periodo: z.literal('all').optional().catch(undefined),
   },
 });
 
@@ -166,102 +169,57 @@ export type GraduateProgramDetailSearch = z.output<
   typeof graduateProgramDetailSearch.schema
 >;
 
-export const DEFAULT_PROGRAM_METRICS_QUADRENNIAL = CAPES_QUADRENNIALS[0]!;
+/** Recorte padrão de "Análises": a quadrienal CAPES mais recente. */
+export const DEFAULT_PROGRAM_ANALYTICS_QUADRENNIAL = CAPES_QUADRENNIALS[0]!;
 
-export const programMetricsSearchSchema = z.object({
-  year_start: searchYearParam(),
-  year_end: searchYearParam(),
-  /** Marca explicitamente que o usuário escolheu visualizar todo o histórico. */
-  periodo: z.literal('all').optional().catch(undefined),
-});
-
-export type ProgramMetricsSearch = z.output<typeof programMetricsSearchSchema>;
-
-export interface ResolvedProgramMetricsPeriod {
-  yearStart?: number;
-  yearEnd?: number;
-  isDefaultQuadrennial: boolean;
-  isFilteredSlice: boolean;
-}
+type ProgramAnalyticsSearch = Pick<
+  GraduateProgramDetailSearch,
+  'analises_year_start' | 'analises_year_end' | 'analises_periodo'
+>;
 
 /**
- * Resolve o recorte temporal da página de métricas do programa.
- * Sem parâmetros na URL, mantém a última quadrienal da CAPES selecionada.
+ * Período de "Análises" do programa. Sem anos na URL, usa a quadrienal mais
+ * recente; `analises_periodo=all` mostra todo o histórico.
  */
-export function resolveProgramMetricsPeriod(
-  search: ProgramMetricsSearch,
-): ResolvedProgramMetricsPeriod {
-  if (search.periodo === 'all') {
-    return {
-      yearStart: undefined,
-      yearEnd: undefined,
-      isDefaultQuadrennial: false,
-      isFilteredSlice: false,
-    };
+export function resolveProgramAnalyticsYears(search: ProgramAnalyticsSearch): {
+  yearStart?: number;
+  yearEnd?: number;
+} {
+  if (search.analises_periodo === 'all') return {};
+  if (
+    search.analises_year_start !== undefined ||
+    search.analises_year_end !== undefined
+  ) {
+    return resolveAnalyticsYears(search);
   }
-
-  if (search.year_start !== undefined || search.year_end !== undefined) {
-    const normalized = normalizeYearRange({
-      year_start: search.year_start,
-      year_end: search.year_end,
-    });
-    return {
-      yearStart: normalized.year_start,
-      yearEnd: normalized.year_end,
-      isDefaultQuadrennial: isPresetActive(
-        DEFAULT_PROGRAM_METRICS_QUADRENNIAL,
-        normalized.year_start,
-        normalized.year_end,
-      ),
-      isFilteredSlice:
-        normalized.year_start !== undefined ||
-        normalized.year_end !== undefined,
-    };
-  }
-
   return {
-    yearStart: DEFAULT_PROGRAM_METRICS_QUADRENNIAL.yearStart,
-    yearEnd: DEFAULT_PROGRAM_METRICS_QUADRENNIAL.yearEnd,
-    isDefaultQuadrennial: true,
-    isFilteredSlice: true,
+    yearStart: DEFAULT_PROGRAM_ANALYTICS_QUADRENNIAL.yearStart,
+    yearEnd: DEFAULT_PROGRAM_ANALYTICS_QUADRENNIAL.yearEnd,
   };
 }
 
-/** Gera patch de URL para atualizar o recorte de anos na página de métricas. */
-export function buildProgramMetricsPeriodPatch(next: {
+/** Patch de URL para o período de "Análises"; o padrão não fica na URL. */
+export function buildProgramAnalyticsYearPatch(next: {
   yearStart?: number;
   yearEnd?: number;
-}): ProgramMetricsSearch {
+}): ProgramAnalyticsSearch {
   if (next.yearStart === undefined && next.yearEnd === undefined) {
     return {
-      year_start: undefined,
-      year_end: undefined,
-      periodo: 'all',
+      analises_year_start: undefined,
+      analises_year_end: undefined,
+      analises_periodo: 'all',
     };
   }
-
-  const normalized = normalizeYearRange({
-    year_start: next.yearStart,
-    year_end: next.yearEnd,
-  });
-
-  if (
-    isPresetActive(
-      DEFAULT_PROGRAM_METRICS_QUADRENNIAL,
-      normalized.year_start,
-      normalized.year_end,
-    )
-  ) {
-    return {
-      year_start: undefined,
-      year_end: undefined,
-      periodo: undefined,
-    };
-  }
-
-  return {
-    year_start: normalized.year_start,
-    year_end: normalized.year_end,
-    periodo: undefined,
-  };
+  const patch = buildAnalyticsYearPatch(next);
+  const isDefault =
+    patch.analises_year_start ===
+      DEFAULT_PROGRAM_ANALYTICS_QUADRENNIAL.yearStart &&
+    patch.analises_year_end === DEFAULT_PROGRAM_ANALYTICS_QUADRENNIAL.yearEnd;
+  return isDefault
+    ? {
+        analises_year_start: undefined,
+        analises_year_end: undefined,
+        analises_periodo: undefined,
+      }
+    : { ...patch, analises_periodo: undefined };
 }

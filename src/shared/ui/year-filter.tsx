@@ -19,8 +19,6 @@ export interface YearFilterProps {
   presets?: readonly YearRangePreset[];
   /** Rótulo exibido antes dos atalhos (padrão: `Quadrienais CAPES`). */
   presetsLabel?: string;
-  /** Disposição dos atalhos e campos de ano (`stacked` padrão, `inline` em largura total). */
-  layout?: 'stacked' | 'inline';
   onChange: (next: { yearStart?: number; yearEnd?: number }) => void;
 }
 
@@ -55,7 +53,6 @@ export function YearFilter({
   allowClearToAll = false,
   presets,
   presetsLabel = 'Quadrienais CAPES',
-  layout = 'stacked',
   onChange,
 }: YearFilterProps) {
   const baseId = useId();
@@ -114,13 +111,7 @@ export function YearFilter({
   }
 
   return (
-    <div
-      className={
-        layout === 'inline'
-          ? 'flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between'
-          : 'flex flex-col gap-3'
-      }
-    >
+    <div className="flex flex-col gap-3">
       {presets && presets.length > 0 && (
         <div
           role="group"
