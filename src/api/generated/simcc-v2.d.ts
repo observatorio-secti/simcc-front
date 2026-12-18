@@ -51,7 +51,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Catálogo de grãos, colunas, filtros e formatos */
+        /**
+         * Catálogo de grãos, colunas, filtros e formatos
+         * @description Grãos, colunas, filtros, formatos e coleções aceitos.
+         */
         get: operations["get_dataset_catalog_datasets_catalog_get"];
         put?: never;
         post?: never;
@@ -87,7 +90,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Prévia da tabela (até 50 linhas e o total) */
+        /**
+         * Prévia da tabela (até 50 linhas e o total)
+         * @description Prévia com até 50 linhas e o total. Timeout de 10 s.
+         */
         post: operations["preview_dataset_datasets_preview_post"];
         delete?: never;
         options?: never;
