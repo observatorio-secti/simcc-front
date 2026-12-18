@@ -8,7 +8,14 @@ import {
 import { firstParam, legacyParams } from '../../-redirects/legacy-params';
 
 export const Route = createFileRoute('/_public/grupos-pesquisa/')({
-  staticData: { crumb: 'Grupos de pesquisa' },
+  staticData: {
+    crumb: 'Grupos de pesquisa',
+    freshness: {
+      mode: 'under-construction',
+      message:
+        'O monitoramento de atualização dos dados de grupos de pesquisa (ODA) está em construção até segunda ordem.',
+    },
+  },
   validateSearch: researchGroupsSearch.schema,
   search: {
     middlewares: researchGroupsSearch.middlewares,

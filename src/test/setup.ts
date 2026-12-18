@@ -40,9 +40,12 @@ if (typeof window !== 'undefined') {
 beforeAll(() => startMswServer());
 beforeEach(() => ensureTestEnv());
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
   server.resetHandlers();
+  ensureTestEnv();
+  const { freshnessStore } = await import('@/entities/freshness');
+  freshnessStore.reset();
 });
 
 afterAll(() => stopMswServer());

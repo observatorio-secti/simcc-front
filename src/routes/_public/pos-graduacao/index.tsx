@@ -8,7 +8,14 @@ import {
 import { firstParam, legacyParams } from '../../-redirects/legacy-params';
 
 export const Route = createFileRoute('/_public/pos-graduacao/')({
-  staticData: { crumb: 'Pós-graduação' },
+  staticData: {
+    crumb: 'Pós-graduação',
+    freshness: {
+      mode: 'sources',
+      sources: ['capes', 'lattes', 'qualis', 'foment'],
+      contextLabel: 'Pós-graduação',
+    },
+  },
   validateSearch: graduateProgramListSearch.schema,
   search: {
     middlewares: graduateProgramListSearch.middlewares,

@@ -12,7 +12,14 @@ import {
 // registro da E2 (`artigo`, `capitulo-de-livro`, `texto-em-revista`…), não o
 // tipo da v2. Slug desconhecido ou id inexistente dão 404.
 export const Route = createFileRoute('/_public/producoes/$kind/$id')({
-  staticData: { crumb: 'Produção' },
+  staticData: {
+    crumb: 'Produção',
+    freshness: {
+      mode: 'sources',
+      sources: ['lattes', 'openalex', 'qualis'],
+      contextLabel: 'Produção científica',
+    },
+  },
   loader: async ({ context, params }) => {
     const kind = productionKindFromSlug(params.kind);
     if (!kind) throw notFound();

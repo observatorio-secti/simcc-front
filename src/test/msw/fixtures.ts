@@ -760,4 +760,11 @@ export const v2Fixtures: V2Fixtures = {
     },
     meta: openApiMeta,
   },
+  '/freshness': {
+    data: {
+      published_at: openApiMeta.data_as_of ?? null,
+      sources: openApiMeta.sources ?? {},
+    },
+    meta: openApiMeta,
+  },
 };

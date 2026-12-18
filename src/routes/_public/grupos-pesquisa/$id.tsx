@@ -7,7 +7,14 @@ import { ResearchGroupDetailPage } from '@/features/research-groups/research-gro
 import { researchGroupDetailSearch } from '@/features/research-groups/search';
 
 export const Route = createFileRoute('/_public/grupos-pesquisa/$id')({
-  staticData: { crumb: 'Detalhe do grupo' },
+  staticData: {
+    crumb: 'Detalhe do grupo',
+    freshness: {
+      mode: 'under-construction',
+      message:
+        'O monitoramento de atualização dos dados de grupos de pesquisa (ODA) está em construção até segunda ordem.',
+    },
+  },
   validateSearch: researchGroupDetailSearch.schema,
   search: {
     middlewares: researchGroupDetailSearch.middlewares,

@@ -17,7 +17,14 @@ import { institutionDetailSearch } from '@/features/institutions/search-schema';
 import { ProductionDetailOverlay } from '@/features/production-detail';
 
 export const Route = createFileRoute('/_public/instituicoes/$id')({
-  staticData: { crumb: 'Instituição' },
+  staticData: {
+    crumb: 'Instituição',
+    freshness: {
+      mode: 'sources',
+      sources: ['lattes', 'capes', 'openalex', 'foment'],
+      contextLabel: 'Instituições',
+    },
+  },
   validateSearch: institutionDetailSearch.schema,
   search: {
     middlewares: institutionDetailSearch.middlewares,

@@ -5,7 +5,14 @@ import { InstitutionsListPage } from '@/features/institutions/institutions-list-
 import { institutionListSearch } from '@/features/institutions/search-schema';
 
 export const Route = createFileRoute('/_public/instituicoes/')({
-  staticData: { crumb: 'Instituições' },
+  staticData: {
+    crumb: 'Instituições',
+    freshness: {
+      mode: 'sources',
+      sources: ['lattes', 'capes', 'openalex', 'foment'],
+      contextLabel: 'Instituições',
+    },
+  },
   validateSearch: institutionListSearch.schema,
   search: {
     middlewares: institutionListSearch.middlewares,

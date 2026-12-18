@@ -16,7 +16,14 @@ import { graduateProgramDetailSearch } from '@/features/graduate-programs/search
 import { ProductionDetailOverlay } from '@/features/production-detail';
 
 export const Route = createFileRoute('/_public/pos-graduacao/$id')({
-  staticData: { crumb: 'Programa de pós-graduação' },
+  staticData: {
+    crumb: 'Programa de pós-graduação',
+    freshness: {
+      mode: 'sources',
+      sources: ['capes', 'lattes', 'qualis', 'foment'],
+      contextLabel: 'Pós-graduação',
+    },
+  },
   validateSearch: graduateProgramDetailSearch.schema,
   search: {
     middlewares: graduateProgramDetailSearch.middlewares,

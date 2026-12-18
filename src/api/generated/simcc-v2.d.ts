@@ -44,7 +44,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/graduate-program": {
+    "/freshness": {
         parameters: {
             query?: never;
             header?: never;
@@ -52,643 +52,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * List Graduate Programs
-         * @description Retorna lista paginada de programas de pós-graduação.
+         * Frescor dos dados por plataforma
+         * @description Retorna o frescor consolidado das plataformas e do banco.
          */
-        get: operations["list_graduate_programs_graduate_program_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/graduate-program/{program_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Graduate Program
-         * @description Retorna o detalhe do programa com suas linhas de pesquisa.
-         */
-        get: operations["get_graduate_program_graduate_program__program_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/graduate-program/{program_id}/researchers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Graduate Program Researchers
-         * @description Lista os docentes do programa (indexados no SIMCC e apenas CAPES).
-         */
-        get: operations["list_graduate_program_researchers_graduate_program__program_id__researchers_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/institution": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Institutions
-         * @description Retorna lista paginada de instituições cadastradas.
-         */
-        get: operations["list_institutions_institution_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/institution/{institution_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Institution
-         * @description Retorna o detalhe de uma instituição.
-         */
-        get: operations["get_institution_institution__institution_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/magazine": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Magazines
-         * @description Revistas com Qualis e JCR, buscáveis por nome e ISSN.
-         */
-        get: operations["list_magazines_magazine_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/magazine/{magazine_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Magazine */
-        get: operations["get_magazine_magazine__magazine_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/metrics/general": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get General Metrics
-         * @description Métricas gerais únicas da plataforma (MVs canônicas + cache Redis).
-         */
-        get: operations["get_general_metrics_metrics_general_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/metrics/production/{kind}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Production Metric
-         * @description Série anual de produções de um tipo, com os mesmos filtros de
-         *     `/v2/production/{kind}` e agrupamento opcional (`group_by`).
-         */
-        get: operations["get_production_metric_metrics_production__kind__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/metrics/terms": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Metrics Terms
-         * @description Palavras mais frequentes nos títulos das produções do escopo
-         *     (nuvem de palavras), sem stopwords e com `label` acentuado.
-         *
-         *     Exige ao menos um filtro de escopo (`institution_id`,
-         *     `graduate_program_id` ou `researcher_id`). Sem `source_type`, agrega os
-         *     12 tipos de produção canônicos.
-         */
-        get: operations["get_metrics_terms_metrics_terms_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/article": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Busca e listagem paginada de artigos científicos
-         * @description Retorna lista paginada de artigos com busca textual ponderada.
-         */
-        get: operations["list_articles_production_article_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/article/{article_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Dossiê detalhado de um artigo científico
-         * @description Retorna o detalhe do artigo pelo ID canônico (UUID) ou DOI.
-         */
-        get: operations["get_article_production_article__article_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/book": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Busca e listagem paginada de livros
-         * @description Retorna lista paginada de livros com busca textual e filtros.
-         */
-        get: operations["list_books_production_book_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/book-chapter": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Busca e listagem paginada de capítulos de livros
-         * @description Retorna lista paginada de capítulos de livros com filtros.
-         */
-        get: operations["list_book_chapters_production_book_chapter_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/book-chapter/{chapter_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Dossiê detalhado de capítulo de livro
-         * @description Retorna detalhes de um capítulo pelo ID canônico ou ISBN.
-         */
-        get: operations["get_book_chapter_production_book_chapter__chapter_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/book/{book_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Dossiê detalhado de livro
-         * @description Retorna detalhes de um livro pelo ID canônico ou ISBN.
-         */
-        get: operations["get_book_production_book__book_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/brand": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Busca e listagem paginada de marcas */
-        get: operations["list_brand_production_brand_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/brand/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Detalhe de marcas */
-        get: operations["get_brand_production_brand__item_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/event": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Busca e listagem paginada de participação em eventos
-         * @description Retorna lista paginada de eventos com filtros.
-         */
-        get: operations["list_events_production_event_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/event-work": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Busca e listagem paginada de trabalhos em eventos */
-        get: operations["list_event_work_production_event_work_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/event-work/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Detalhe de trabalhos em eventos */
-        get: operations["get_event_work_production_event_work__item_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/event/{event_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Dossiê detalhado de participação em evento
-         * @description Retorna detalhes de uma participação em evento pelo ID canônico.
-         */
-        get: operations["get_event_production_event__event_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/guidance": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Busca e listagem paginada de orientações */
-        get: operations["list_guidance_production_guidance_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/guidance/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Detalhe de orientações */
-        get: operations["get_guidance_production_guidance__item_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/magazine-text": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Busca e listagem paginada de textos em revista */
-        get: operations["list_magazine_text_production_magazine_text_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/magazine-text/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Detalhe de textos em revista */
-        get: operations["get_magazine_text_production_magazine_text__item_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/patent": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Busca e listagem paginada de patentes
-         * @description Retorna lista paginada de patentes com filtros.
-         */
-        get: operations["list_patents_production_patent_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/patent/{patent_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Dossiê detalhado de patente
-         * @description Retorna detalhes de uma patente pelo ID canônico ou código.
-         */
-        get: operations["get_patent_production_patent__patent_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/report": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Busca e listagem paginada de relatórios técnicos */
-        get: operations["list_report_production_report_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/report/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Detalhe de relatórios técnicos */
-        get: operations["get_report_production_report__item_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/research-project": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Busca e listagem paginada de projetos de pesquisa
-         * @description Retorna lista paginada de projetos de pesquisa com filtros.
-         */
-        get: operations["list_research_projects_production_research_project_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/research-project/{project_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Dossiê detalhado de projeto de pesquisa
-         * @description Retorna detalhes de um projeto de pesquisa pelo ID canônico.
-         */
-        get: operations["get_research_project_production_research_project__project_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/software": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Busca e listagem paginada de softwares
-         * @description Retorna lista paginada de softwares com filtros.
-         */
-        get: operations["list_software_production_software_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/production/software/{software_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Dossiê detalhado de software
-         * @description Retorna detalhes de um software pelo ID canônico ou código.
-         */
-        get: operations["get_software_production_software__software_id__get"];
+        get: operations["get_freshness_freshness_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -758,7 +125,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/researcher/{researcher_id}/terms": {
+    "/institution": {
         parameters: {
             query?: never;
             header?: never;
@@ -766,11 +133,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get Researcher Terms
-         * @description Palavras mais frequentes nos títulos das produções do pesquisador
-         *     (nuvem de palavras).
+         * List Institutions
+         * @description Retorna lista paginada de instituições cadastradas.
          */
-        get: operations["get_researcher_terms_researcher__researcher_id__terms_get"];
+        get: operations["list_institutions_institution_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -779,7 +145,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/scholarship": {
+    "/institution/{institution_id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -787,10 +153,520 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * List Scholarships
-         * @description Bolsas e auxílios (fomento) dos pesquisadores.
+         * Get Institution
+         * @description Retorna o detalhe de uma instituição.
          */
-        get: operations["list_scholarships_scholarship_get"];
+        get: operations["get_institution_institution__institution_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/graduate-program": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Graduate Programs
+         * @description Retorna lista paginada de programas de pós-graduação.
+         */
+        get: operations["list_graduate_programs_graduate_program_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/graduate-program/{program_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Graduate Program
+         * @description Retorna o detalhe do programa com suas linhas de pesquisa.
+         */
+        get: operations["get_graduate_program_graduate_program__program_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/graduate-program/{program_id}/researchers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Graduate Program Researchers
+         * @description Lista os docentes do programa (indexados no SIMCC e apenas CAPES).
+         */
+        get: operations["list_graduate_program_researchers_graduate_program__program_id__researchers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/article": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Busca e listagem paginada de artigos científicos
+         * @description Retorna lista paginada de artigos com busca textual ponderada.
+         */
+        get: operations["list_articles_production_article_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/article/{article_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Dossiê detalhado de um artigo científico
+         * @description Retorna o detalhe do artigo pelo ID canônico (UUID) ou DOI.
+         */
+        get: operations["get_article_production_article__article_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/book": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Busca e listagem paginada de livros
+         * @description Retorna lista paginada de livros com busca textual e filtros.
+         */
+        get: operations["list_books_production_book_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/book/{book_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Dossiê detalhado de livro
+         * @description Retorna detalhes de um livro pelo ID canônico ou ISBN.
+         */
+        get: operations["get_book_production_book__book_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/book-chapter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Busca e listagem paginada de capítulos de livros
+         * @description Retorna lista paginada de capítulos de livros com filtros.
+         */
+        get: operations["list_book_chapters_production_book_chapter_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/book-chapter/{chapter_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Dossiê detalhado de capítulo de livro
+         * @description Retorna detalhes de um capítulo pelo ID canônico ou ISBN.
+         */
+        get: operations["get_book_chapter_production_book_chapter__chapter_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/software": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Busca e listagem paginada de softwares
+         * @description Retorna lista paginada de softwares com filtros.
+         */
+        get: operations["list_software_production_software_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/software/{software_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Dossiê detalhado de software
+         * @description Retorna detalhes de um software pelo ID canônico ou código.
+         */
+        get: operations["get_software_production_software__software_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/patent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Busca e listagem paginada de patentes
+         * @description Retorna lista paginada de patentes com filtros.
+         */
+        get: operations["list_patents_production_patent_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/patent/{patent_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Dossiê detalhado de patente
+         * @description Retorna detalhes de uma patente pelo ID canônico ou código.
+         */
+        get: operations["get_patent_production_patent__patent_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/event": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Busca e listagem paginada de participação em eventos
+         * @description Retorna lista paginada de eventos com filtros.
+         */
+        get: operations["list_events_production_event_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/event/{event_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Dossiê detalhado de participação em evento
+         * @description Retorna detalhes de uma participação em evento pelo ID canônico.
+         */
+        get: operations["get_event_production_event__event_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/research-project": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Busca e listagem paginada de projetos de pesquisa
+         * @description Retorna lista paginada de projetos de pesquisa com filtros.
+         */
+        get: operations["list_research_projects_production_research_project_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/research-project/{project_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Dossiê detalhado de projeto de pesquisa
+         * @description Retorna detalhes de um projeto de pesquisa pelo ID canônico.
+         */
+        get: operations["get_research_project_production_research_project__project_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/brand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca e listagem paginada de marcas */
+        get: operations["list_brand_production_brand_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/brand/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalhe de marcas */
+        get: operations["get_brand_production_brand__item_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/guidance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca e listagem paginada de orientações */
+        get: operations["list_guidance_production_guidance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/guidance/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalhe de orientações */
+        get: operations["get_guidance_production_guidance__item_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca e listagem paginada de relatórios técnicos */
+        get: operations["list_report_production_report_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/report/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalhe de relatórios técnicos */
+        get: operations["get_report_production_report__item_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/magazine-text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca e listagem paginada de textos em revista */
+        get: operations["list_magazine_text_production_magazine_text_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/magazine-text/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalhe de textos em revista */
+        get: operations["get_magazine_text_production_magazine_text__item_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/event-work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca e listagem paginada de trabalhos em eventos */
+        get: operations["list_event_work_production_event_work_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/production/event-work/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalhe de trabalhos em eventos */
+        get: operations["get_event_work_production_event_work__item_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -819,38 +695,172 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/magazine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Magazines
+         * @description Revistas com Qualis e JCR, buscáveis por nome e ISSN.
+         */
+        get: operations["list_magazines_magazine_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/magazine/{magazine_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Magazine */
+        get: operations["get_magazine_magazine__magazine_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/scholarship": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Scholarships
+         * @description Bolsas e auxílios (fomento) dos pesquisadores.
+         */
+        get: operations["list_scholarships_scholarship_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/researcher/{researcher_id}/terms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Researcher Terms
+         * @description Palavras mais frequentes nos títulos das produções do pesquisador
+         *     (nuvem de palavras).
+         */
+        get: operations["get_researcher_terms_researcher__researcher_id__terms_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/metrics/production/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Production Metric
+         * @description Série anual de produções de um tipo, com os mesmos filtros de
+         *     `/v2/production/{kind}` e agrupamento opcional (`group_by`).
+         */
+        get: operations["get_production_metric_metrics_production__kind__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/metrics/general": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get General Metrics
+         * @description Métricas gerais únicas da plataforma (MVs canônicas + cache Redis).
+         */
+        get: operations["get_general_metrics_metrics_general_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/metrics/terms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Metrics Terms
+         * @description Palavras mais frequentes nos títulos das produções do escopo
+         *     (nuvem de palavras), sem stopwords e com `label` acentuado.
+         *
+         *     Exige ao menos um filtro de escopo (`institution_id`,
+         *     `graduate_program_id` ou `researcher_id`). Sem `source_type`, agrega os
+         *     12 tipos de produção canônicos.
+         */
+        get: operations["get_metrics_terms_metrics_terms_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /** Affiliation */
         Affiliation: {
-            /** @description Cidade do vínculo */
-            city?: components["schemas"]["CityRef"] | null;
-            /**
-             * Identity Territory
-             * @description Território de identidade do vínculo
-             */
-            identity_territory?: string | null;
             institution: components["schemas"]["InstitutionRef"];
             /**
              * Workload
              * @description Regime de trabalho em horas semanais
              */
             workload?: number | null;
+            /**
+             * Identity Territory
+             * @description Território de identidade do vínculo
+             */
+            identity_territory?: string | null;
+            /** @description Cidade do vínculo */
+            city?: components["schemas"]["CityRef"] | null;
         };
         /** AnalyticsMetricItem */
         AnalyticsMetricItem: {
-            /**
-             * Active Users
-             * @description Quantidade de usuários ativos
-             */
-            active_users: number;
-            /**
-             * Country
-             * @description País de origem do acesso
-             */
-            country: string;
             /**
              * Date
              * Format: date
@@ -858,20 +868,30 @@ export interface components {
              */
             date: string;
             /**
-             * Event Count
-             * @description Quantidade de eventos disparados
-             */
-            event_count: number;
-            /**
              * Event Name
              * @description Nome do evento registrado no GA4
              */
             event_name: string;
             /**
+             * Country
+             * @description País de origem do acesso
+             */
+            country: string;
+            /**
              * Host Name
              * @description Host do site acessado
              */
             host_name: string;
+            /**
+             * Event Count
+             * @description Quantidade de eventos disparados
+             */
+            event_count: number;
+            /**
+             * Active Users
+             * @description Quantidade de usuários ativos
+             */
+            active_users: number;
         };
         /** AnalyticsPageMetric */
         AnalyticsPageMetric: {
@@ -903,26 +923,26 @@ export interface components {
              * @description Lista de métricas detalhadas
              */
             data: components["schemas"]["AnalyticsMetricItem"][];
-            meta: components["schemas"]["Meta"];
             /** @description Resumo do período */
             summary: components["schemas"]["AnalyticsSummary"];
+            meta: components["schemas"]["Meta"];
         };
         /** AnalyticsSummary */
         AnalyticsSummary: {
-            /** End Date */
-            end_date: string;
-            /** Start Date */
-            start_date: string;
-            /**
-             * Total Active Users
-             * @description Total acumulado de usuários ativos
-             */
-            total_active_users: number;
             /**
              * Total Events
              * @description Total acumulado de eventos no período
              */
             total_events: number;
+            /**
+             * Total Active Users
+             * @description Total acumulado de usuários ativos
+             */
+            total_active_users: number;
+            /** Start Date */
+            start_date: string;
+            /** End Date */
+            end_date: string;
         };
         /**
          * ArticleDetail
@@ -930,31 +950,38 @@ export interface components {
          */
         ArticleDetail: {
             /**
-             * Abstract
-             * @description Resumo completo do artigo (OpenAlex)
+             * Id
+             * Format: uuid
+             * @description Identificador único canônico do artigo
              */
-            abstract?: string | null;
+            id: string;
             /**
-             * All Authors Raw
-             * @description Citação textual de todos os autores da publicação
+             * Title
+             * @description Título do artigo
              */
-            all_authors_raw?: string | null;
+            title: string;
             /**
-             * Authors
-             * @description Autores separados a partir de `all_authors_raw`
+             * Year
+             * @description Ano de publicação
              */
-            authors?: components["schemas"]["AuthorName"][];
+            year?: number | null;
+            /**
+             * Doi
+             * @description DOI do artigo
+             */
+            doi?: string | null;
+            magazine?: components["schemas"]["MagazineRef"] | null;
+            /**
+             * Platform Authors
+             * @description Coautores pesquisadores cadastrados na plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
              * Citations Count
              * @description Total de citações registradas no OpenAlex
              * @default 0
              */
             citations_count: number;
-            /**
-             * Doi
-             * @description DOI do artigo
-             */
-            doi?: string | null;
             /**
              * Has Abstract
              * @description Indica se o artigo possui resumo no OpenAlex
@@ -968,52 +995,45 @@ export interface components {
              */
             has_open_access_pdf: boolean;
             /**
-             * Id
-             * Format: uuid
-             * @description Identificador único canônico do artigo
+             * Matches
+             * @description Evidências de busca quando termo textual (q) pesquisado
              */
-            id: string;
+            matches?: components["schemas"]["ArticleMatch"][] | null;
             /**
-             * Keywords
-             * @description Palavras-chave registradas no OpenAlex
+             * Authors
+             * @description Autores separados a partir de `all_authors_raw`
              */
-            keywords?: string[];
+            authors?: components["schemas"]["AuthorName"][];
+            /**
+             * Abstract
+             * @description Resumo completo do artigo (OpenAlex)
+             */
+            abstract?: string | null;
             /**
              * Landing Page Url
              * @description URL da página oficial da publicação
              */
             landing_page_url?: string | null;
             /**
-             * Language
-             * @description Idioma da publicação
-             */
-            language?: string | null;
-            magazine?: components["schemas"]["MagazineRef"] | null;
-            /**
-             * Matches
-             * @description Evidências de busca quando termo textual (q) pesquisado
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
              * Pdf Url
              * @description URL direta do arquivo PDF em acesso aberto
              */
             pdf_url?: string | null;
             /**
-             * Platform Authors
-             * @description Coautores pesquisadores cadastrados na plataforma
+             * Keywords
+             * @description Palavras-chave registradas no OpenAlex
              */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
+            keywords?: string[];
             /**
-             * Title
-             * @description Título do artigo
+             * All Authors Raw
+             * @description Citação textual de todos os autores da publicação
              */
-            title: string;
+            all_authors_raw?: string | null;
             /**
-             * Year
-             * @description Ano de publicação
+             * Language
+             * @description Idioma da publicação
              */
-            year?: number | null;
+            language?: string | null;
         };
         /**
          * ArticleFilter
@@ -1021,80 +1041,80 @@ export interface components {
          */
         ArticleFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Has Open Access
-             * @description Filtrar apenas artigos com PDF em acesso aberto
-             */
-            has_open_access?: boolean | null;
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
-             * Issn
-             * @description ISSN do periódico
-             */
-            issn?: string[];
-            /**
-             * Magazine Name
-             * @description Nome da revista/periódico
-             */
-            magazine_name?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Qualis
-             * @description Estrato Qualis (A1...C) ou ausência (not_rated, not_applicable). Aceita também SQ e NP
+             * Year Start
+             * @description Ano inicial
              */
-            qualis?: ("A1" | "A2" | "A3" | "A4" | "B1" | "B2" | "B3" | "B4" | "B5" | "C" | "not_rated" | "not_applicable")[];
-            /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
-             */
-            researcher_id?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
+            /**
+             * Qualis
+             * @description Estrato Qualis (A1...C) ou ausência (not_rated, not_applicable). Aceita também SQ e NP
+             */
+            qualis?: ("A1" | "A2" | "A3" | "A4" | "B1" | "B2" | "B3" | "B4" | "B5" | "C" | "not_rated" | "not_applicable")[];
+            /**
+             * Has Open Access
+             * @description Filtrar apenas artigos com PDF em acesso aberto
+             */
+            has_open_access?: boolean | null;
+            /**
+             * Magazine Name
+             * @description Nome da revista/periódico
+             */
+            magazine_name?: string[];
+            /**
+             * Issn
+             * @description ISSN do periódico
+             */
+            issn?: string[];
         };
         /**
          * ArticleMatch
@@ -1107,6 +1127,11 @@ export interface components {
              */
             field: string;
             /**
+             * Snippet
+             * @description Trecho em texto puro, sem marcação
+             */
+            snippet: string;
+            /**
              * Highlights
              * @description Intervalos [início, fim) destacados em `snippet`, em unidades UTF-16 (as de String.slice no JavaScript)
              */
@@ -1114,11 +1139,6 @@ export interface components {
                 number,
                 number
             ][];
-            /**
-             * Snippet
-             * @description Trecho em texto puro, sem marcação
-             */
-            snippet: string;
         };
         /**
          * ArticleSearchResponse
@@ -1130,6 +1150,14 @@ export interface components {
              * @description Lista paginada de artigos
              */
             data: components["schemas"]["ArticleSummary"][];
+            /** @description Metadados de paginação */
+            pagination: components["schemas"]["Pagination"];
+            /** @description Filtros aplicados na busca */
+            filters_applied: components["schemas"]["ArticleFilter"];
+            /** @description Critério e direção de ordenação */
+            sort: components["schemas"]["Sort"];
+            /** @description Metadados de performance e cache */
+            meta: components["schemas"]["Meta"];
             /**
              * Facets
              * @description Facets solicitados em `facets`
@@ -1137,14 +1165,6 @@ export interface components {
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            /** @description Filtros aplicados na busca */
-            filters_applied: components["schemas"]["ArticleFilter"];
-            /** @description Metadados de performance e cache */
-            meta: components["schemas"]["Meta"];
-            /** @description Metadados de paginação */
-            pagination: components["schemas"]["Pagination"];
-            /** @description Critério e direção de ordenação */
-            sort: components["schemas"]["Sort"];
         };
         /**
          * ArticleSummary
@@ -1152,16 +1172,38 @@ export interface components {
          */
         ArticleSummary: {
             /**
-             * Citations Count
-             * @description Total de citações registradas no OpenAlex
-             * @default 0
+             * Id
+             * Format: uuid
+             * @description Identificador único canônico do artigo
              */
-            citations_count: number;
+            id: string;
+            /**
+             * Title
+             * @description Título do artigo
+             */
+            title: string;
+            /**
+             * Year
+             * @description Ano de publicação
+             */
+            year?: number | null;
             /**
              * Doi
              * @description DOI do artigo
              */
             doi?: string | null;
+            magazine?: components["schemas"]["MagazineRef"] | null;
+            /**
+             * Platform Authors
+             * @description Coautores pesquisadores cadastrados na plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Citations Count
+             * @description Total de citações registradas no OpenAlex
+             * @default 0
+             */
+            citations_count: number;
             /**
              * Has Abstract
              * @description Indica se o artigo possui resumo no OpenAlex
@@ -1175,32 +1217,10 @@ export interface components {
              */
             has_open_access_pdf: boolean;
             /**
-             * Id
-             * Format: uuid
-             * @description Identificador único canônico do artigo
-             */
-            id: string;
-            magazine?: components["schemas"]["MagazineRef"] | null;
-            /**
              * Matches
              * @description Evidências de busca quando termo textual (q) pesquisado
              */
             matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Platform Authors
-             * @description Coautores pesquisadores cadastrados na plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
-            /**
-             * Title
-             * @description Título do artigo
-             */
-            title: string;
-            /**
-             * Year
-             * @description Ano de publicação
-             */
-            year?: number | null;
         };
         /**
          * AuthorName
@@ -1215,12 +1235,12 @@ export interface components {
         };
         /** Bibliometrics */
         Bibliometrics: {
-            /** Cited By Count */
-            cited_by_count?: number | null;
             /** H Index */
             h_index?: number | null;
             /** I10 Index */
             i10_index?: number | null;
+            /** Cited By Count */
+            cited_by_count?: number | null;
             /** Works Count */
             works_count?: number | null;
         };
@@ -1230,76 +1250,76 @@ export interface components {
          */
         BookChapterDetail: {
             /**
-             * All Authors Raw
-             * @description Autores brutos
-             */
-            all_authors_raw?: string | null;
-            /**
-             * Authors
-             * @description Autores separados a partir de `all_authors_raw`
-             */
-            authors?: components["schemas"]["AuthorName"][];
-            /**
-             * Book Title
-             * @description Título do livro
-             */
-            book_title?: string | null;
-            /**
-             * Doi
-             * @description DOI
-             */
-            doi?: string | null;
-            /**
-             * End Page
-             * @description Página final
-             */
-            end_page?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico do capítulo
              */
             id: string;
             /**
+             * Title
+             * @description Título do capítulo
+             */
+            title: string;
+            /**
+             * Book Title
+             * @description Título do livro
+             */
+            book_title?: string | null;
+            /**
+             * Year
+             * @description Ano de publicação
+             */
+            year?: number | null;
+            /**
              * Isbn
              * @description ISBN
              */
             isbn?: string | null;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Organizers
-             * @description Organizadores
-             */
-            organizers?: string | null;
-            /**
-             * Platform Authors
-             * @description Autores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
              * Publishing Company
              * @description Editora
              */
             publishing_company?: string | null;
             /**
+             * Platform Authors
+             * @description Autores da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
+            /**
+             * Authors
+             * @description Autores separados a partir de `all_authors_raw`
+             */
+            authors?: components["schemas"]["AuthorName"][];
+            /**
+             * Doi
+             * @description DOI
+             */
+            doi?: string | null;
+            /**
+             * Organizers
+             * @description Organizadores
+             */
+            organizers?: string | null;
+            /**
              * Start Page
              * @description Página inicial
              */
             start_page?: string | null;
             /**
-             * Title
-             * @description Título do capítulo
+             * End Page
+             * @description Página final
              */
-            title: string;
+            end_page?: string | null;
             /**
-             * Year
-             * @description Ano de publicação
+             * All Authors Raw
+             * @description Autores brutos
              */
-            year?: number | null;
+            all_authors_raw?: string | null;
         };
         /**
          * BookChapterFilter
@@ -1307,60 +1327,60 @@ export interface components {
          */
         BookChapterFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
         };
         /**
          * BookChapterSearchResponse
@@ -1369,14 +1389,14 @@ export interface components {
         BookChapterSearchResponse: {
             /** Data */
             data: components["schemas"]["BookChapterSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["BookChapterFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["BookChapterFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * BookChapterSummary
@@ -1384,46 +1404,46 @@ export interface components {
          */
         BookChapterSummary: {
             /**
-             * Book Title
-             * @description Título do livro
-             */
-            book_title?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico do capítulo
              */
             id: string;
             /**
+             * Title
+             * @description Título do capítulo
+             */
+            title: string;
+            /**
+             * Book Title
+             * @description Título do livro
+             */
+            book_title?: string | null;
+            /**
+             * Year
+             * @description Ano de publicação
+             */
+            year?: number | null;
+            /**
              * Isbn
              * @description ISBN
              */
             isbn?: string | null;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Platform Authors
-             * @description Autores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
              * Publishing Company
              * @description Editora
              */
             publishing_company?: string | null;
             /**
-             * Title
-             * @description Título do capítulo
+             * Platform Authors
+             * @description Autores da plataforma
              */
-            title: string;
+            platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
-             * Year
-             * @description Ano de publicação
+             * Matches
+             * @description Matches
              */
-            year?: number | null;
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /**
          * BookDetail
@@ -1431,10 +1451,41 @@ export interface components {
          */
         BookDetail: {
             /**
-             * All Authors Raw
-             * @description Autores brutos
+             * Id
+             * Format: uuid
+             * @description ID canônico do livro
              */
-            all_authors_raw?: string | null;
+            id: string;
+            /**
+             * Title
+             * @description Título do livro
+             */
+            title: string;
+            /**
+             * Year
+             * @description Ano de publicação
+             */
+            year?: number | null;
+            /**
+             * Isbn
+             * @description ISBN
+             */
+            isbn?: string | null;
+            /**
+             * Publishing Company
+             * @description Editora
+             */
+            publishing_company?: string | null;
+            /**
+             * Platform Authors
+             * @description Autores da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
             /**
              * Authors
              * @description Autores separados a partir de `all_authors_raw`
@@ -1446,46 +1497,15 @@ export interface components {
              */
             doi?: string | null;
             /**
-             * Id
-             * Format: uuid
-             * @description ID canônico do livro
-             */
-            id: string;
-            /**
-             * Isbn
-             * @description ISBN
-             */
-            isbn?: string | null;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Platform Authors
-             * @description Autores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
-            /**
-             * Publishing Company
-             * @description Editora
-             */
-            publishing_company?: string | null;
-            /**
              * Publishing Company City
              * @description Cidade
              */
             publishing_company_city?: string | null;
             /**
-             * Title
-             * @description Título do livro
+             * All Authors Raw
+             * @description Autores brutos
              */
-            title: string;
-            /**
-             * Year
-             * @description Ano de publicação
-             */
-            year?: number | null;
+            all_authors_raw?: string | null;
         };
         /**
          * BookFilter
@@ -1493,60 +1513,60 @@ export interface components {
          */
         BookFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
         };
         /**
          * BookSearchResponse
@@ -1555,14 +1575,14 @@ export interface components {
         BookSearchResponse: {
             /** Data */
             data: components["schemas"]["BookSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["BookFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["BookFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * BookSummary
@@ -1576,26 +1596,6 @@ export interface components {
              */
             id: string;
             /**
-             * Isbn
-             * @description ISBN
-             */
-            isbn?: string | null;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Platform Authors
-             * @description Autores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
-            /**
-             * Publishing Company
-             * @description Editora
-             */
-            publishing_company?: string | null;
-            /**
              * Title
              * @description Título do livro
              */
@@ -1605,6 +1605,26 @@ export interface components {
              * @description Ano de publicação
              */
             year?: number | null;
+            /**
+             * Isbn
+             * @description ISBN
+             */
+            isbn?: string | null;
+            /**
+             * Publishing Company
+             * @description Editora
+             */
+            publishing_company?: string | null;
+            /**
+             * Platform Authors
+             * @description Autores da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /**
          * BrandDetail
@@ -1612,21 +1632,21 @@ export interface components {
          */
         BrandDetail: {
             /**
-             * Goal
-             * @description Finalidade da marca
-             */
-            goal?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico da marca
              */
             id: string;
             /**
-             * Matches
-             * @description Matches
+             * Title
+             * @description Nome da marca
              */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
+            title: string;
+            /**
+             * Year
+             * @description Ano
+             */
+            year?: number | null;
             /**
              * Nature
              * @description Natureza da marca
@@ -1638,15 +1658,15 @@ export interface components {
              */
             platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
-             * Title
-             * @description Nome da marca
+             * Matches
+             * @description Matches
              */
-            title: string;
+            matches?: components["schemas"]["ArticleMatch"][] | null;
             /**
-             * Year
-             * @description Ano
+             * Goal
+             * @description Finalidade da marca
              */
-            year?: number | null;
+            goal?: string | null;
         };
         /**
          * BrandFilter
@@ -1654,65 +1674,65 @@ export interface components {
          */
         BrandFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
-             * Nature
-             * @description Natureza da marca
-             */
-            nature?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
+            /**
+             * Nature
+             * @description Natureza da marca
+             */
+            nature?: string[];
         };
         /**
          * BrandSearchResponse
@@ -1721,14 +1741,14 @@ export interface components {
         BrandSearchResponse: {
             /** Data */
             data: components["schemas"]["BrandSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["BrandFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["BrandFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * BrandSummary
@@ -1742,10 +1762,15 @@ export interface components {
              */
             id: string;
             /**
-             * Matches
-             * @description Matches
+             * Title
+             * @description Nome da marca
              */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
+            title: string;
+            /**
+             * Year
+             * @description Ano
+             */
+            year?: number | null;
             /**
              * Nature
              * @description Natureza da marca
@@ -1757,15 +1782,10 @@ export interface components {
              */
             platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
-             * Title
-             * @description Nome da marca
+             * Matches
+             * @description Matches
              */
-            title: string;
-            /**
-             * Year
-             * @description Ano
-             */
-            year?: number | null;
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /**
          * CatalogResponse
@@ -1777,15 +1797,15 @@ export interface components {
              * @description Lista de programas
              */
             data: components["schemas"]["GraduateProgramSummary"][];
+            /** @description Metadados de paginação */
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["GraduateProgramFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["GraduateProgramFilter"];
-            meta: components["schemas"]["Meta"];
-            /** @description Metadados de paginação */
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /** CityRef */
         CityRef: {
@@ -1829,6 +1849,11 @@ export interface components {
         /** DetailResponse[EventWorkDetail] */
         DetailResponse_EventWorkDetail_: {
             data: components["schemas"]["EventWorkDetail"];
+            meta: components["schemas"]["Meta"];
+        };
+        /** DetailResponse[FreshnessData] */
+        DetailResponse_FreshnessData_: {
+            data: components["schemas"]["FreshnessData"];
             meta: components["schemas"]["Meta"];
         };
         /** DetailResponse[GeneralMetrics] */
@@ -1889,40 +1914,40 @@ export interface components {
         /** Education */
         Education: {
             /**
-             * Course
-             * @description Nome do curso
-             */
-            course?: string | null;
-            /**
              * Degree
              * @description Nível (ex.: Doutorado)
              */
             degree: string;
             /**
-             * End Year
-             * @description Ano de conclusão
+             * Course
+             * @description Nome do curso
              */
-            end_year?: number | null;
+            course?: string | null;
             /**
              * Institution
              * @description Instituição
              */
             institution?: string | null;
             /**
-             * Keywords
-             * @description Palavras-chave
-             */
-            keywords?: string[];
-            /**
              * Start Year
              * @description Ano de início
              */
             start_year?: number | null;
             /**
+             * End Year
+             * @description Ano de conclusão
+             */
+            end_year?: number | null;
+            /**
              * Status
              * @description Situação
              */
             status?: string | null;
+            /**
+             * Keywords
+             * @description Palavras-chave
+             */
+            keywords?: string[];
         };
         /** ErrorBody */
         ErrorBody: {
@@ -1931,13 +1956,13 @@ export interface components {
              * @description Código estável do erro (ex.: not_found, validation_error, unknown_parameter)
              */
             code: string;
-            /** Details */
-            details?: components["schemas"]["ErrorDetail"][];
             /**
              * Message
              * @description Mensagem legível
              */
             message: string;
+            /** Details */
+            details?: components["schemas"]["ErrorDetail"][];
         };
         /** ErrorDetail */
         ErrorDetail: {
@@ -1946,11 +1971,6 @@ export interface components {
              * @description Parâmetro ou campo relacionado ao erro
              */
             field?: string | null;
-            /**
-             * Input
-             * @description Valor recebido
-             */
-            input?: unknown | null;
             /**
              * Message
              * @description Descrição do problema
@@ -1961,6 +1981,11 @@ export interface components {
              * @description Tipo do erro de validação
              */
             type?: string | null;
+            /**
+             * Input
+             * @description Valor recebido
+             */
+            input?: unknown | null;
         };
         /**
          * ErrorResponse
@@ -1994,51 +2019,51 @@ export interface components {
          */
         EventDetail: {
             /**
-             * Event Name
-             * @description Nome do evento
-             */
-            event_name?: string | null;
-            /**
-             * Form Participation
-             * @description Forma de participação
-             */
-            form_participation?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico da participação
              */
             id: string;
             /**
-             * Matches
-             * @description Matches
+             * Title
+             * @description Título do trabalho ou apresentação (ausente quando a participação não teve trabalho apresentado)
              */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
+            title?: string | null;
+            /**
+             * Event Name
+             * @description Nome do evento
+             */
+            event_name?: string | null;
+            /**
+             * Year
+             * @description Ano do evento
+             */
+            year?: number | null;
             /**
              * Nature
              * @description Natureza do evento
              */
             nature?: string | null;
             /**
-             * Platform Authors
-             * @description Participantes da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
-            /**
-             * Title
-             * @description Título do trabalho ou apresentação (ausente quando a participação não teve trabalho apresentado)
-             */
-            title?: string | null;
-            /**
              * Type Participation
              * @description Tipo de participação
              */
             type_participation?: string | null;
             /**
-             * Year
-             * @description Ano do evento
+             * Platform Authors
+             * @description Participantes da plataforma
              */
-            year?: number | null;
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
+            /**
+             * Form Participation
+             * @description Forma de participação
+             */
+            form_participation?: string | null;
         };
         /**
          * EventFilter
@@ -2046,75 +2071,75 @@ export interface components {
          */
         EventFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Form Participation
-             * @description Forma de participação (ex.: Convidado, Ouvinte)
-             */
-            form_participation?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
-             * Nature
-             * @description Natureza do evento (ex.: Congresso, Seminário)
-             */
-            nature?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
-            /**
-             * Type Participation
-             * @description Tipo de participação (ex.: Apresentação Oral)
-             */
-            type_participation?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
+            /**
+             * Nature
+             * @description Natureza do evento (ex.: Congresso, Seminário)
+             */
+            nature?: string[];
+            /**
+             * Type Participation
+             * @description Tipo de participação (ex.: Apresentação Oral)
+             */
+            type_participation?: string[];
+            /**
+             * Form Participation
+             * @description Forma de participação (ex.: Convidado, Ouvinte)
+             */
+            form_participation?: string[];
         };
         /**
          * EventSearchResponse
@@ -2123,14 +2148,14 @@ export interface components {
         EventSearchResponse: {
             /** Data */
             data: components["schemas"]["EventSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["EventFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["EventFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * EventSummary
@@ -2138,46 +2163,46 @@ export interface components {
          */
         EventSummary: {
             /**
-             * Event Name
-             * @description Nome do evento
-             */
-            event_name?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico da participação
              */
             id: string;
             /**
-             * Matches
-             * @description Matches
+             * Title
+             * @description Título do trabalho ou apresentação (ausente quando a participação não teve trabalho apresentado)
              */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
+            title?: string | null;
+            /**
+             * Event Name
+             * @description Nome do evento
+             */
+            event_name?: string | null;
+            /**
+             * Year
+             * @description Ano do evento
+             */
+            year?: number | null;
             /**
              * Nature
              * @description Natureza do evento
              */
             nature?: string | null;
             /**
-             * Platform Authors
-             * @description Participantes da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
-            /**
-             * Title
-             * @description Título do trabalho ou apresentação (ausente quando a participação não teve trabalho apresentado)
-             */
-            title?: string | null;
-            /**
              * Type Participation
              * @description Tipo de participação
              */
             type_participation?: string | null;
             /**
-             * Year
-             * @description Ano do evento
+             * Platform Authors
+             * @description Participantes da plataforma
              */
-            year?: number | null;
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /**
          * EventWorkDetail
@@ -2185,96 +2210,66 @@ export interface components {
          */
         EventWorkDetail: {
             /**
-             * All Authors Raw
-             * @description Lista bruta de autores
-             */
-            all_authors_raw?: string | null;
-            /**
-             * End Page
-             * @description Página final
-             */
-            end_page?: string | null;
-            /**
-             * Event City
-             * @description Cidade do evento
-             */
-            event_city?: string | null;
-            /**
-             * Event Classification
-             * @description Classificação do evento
-             */
-            event_classification?: string | null;
-            /**
-             * Event Name
-             * @description Nome do evento
-             */
-            event_name?: string | null;
-            /**
-             * Event Year
-             * @description Ano do evento
-             */
-            event_year?: number | null;
-            /**
-             * Homepage
-             * @description URL do trabalho
-             */
-            homepage?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico do trabalho em evento
              */
             id: string;
             /**
-             * Isbn
-             * @description ISBN dos anais
+             * Title
+             * @description Título do trabalho
              */
-            isbn?: string | null;
+            title: string;
             /**
-             * Issue
-             * @description Fascículo
+             * Year
+             * @description Ano de publicação
              */
-            issue?: string | null;
-            /**
-             * Language
-             * @description Idioma
-             */
-            language?: string | null;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Means Divulgation
-             * @description Meio de divulgação
-             */
-            means_divulgation?: string | null;
+            year?: number | null;
             /**
              * Nature
              * @description Natureza do trabalho
              */
             nature?: string | null;
             /**
+             * Event Name
+             * @description Nome do evento
+             */
+            event_name?: string | null;
+            /**
+             * Event Classification
+             * @description Classificação do evento
+             */
+            event_classification?: string | null;
+            /**
              * Platform Authors
              * @description Autores da plataforma
              */
             platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
-             * Proceedings Title
-             * @description Título dos anais
+             * Matches
+             * @description Matches
              */
-            proceedings_title?: string | null;
+            matches?: components["schemas"]["ArticleMatch"][] | null;
             /**
-             * Publisher City
-             * @description Cidade da editora
+             * Title En
+             * @description Título em inglês
              */
-            publisher_city?: string | null;
+            title_en?: string | null;
             /**
-             * Publisher Name
-             * @description Editora
+             * Language
+             * @description Idioma
              */
-            publisher_name?: string | null;
+            language?: string | null;
+            /**
+             * Means Divulgation
+             * @description Meio de divulgação
+             */
+            means_divulgation?: string | null;
+            /**
+             * Homepage
+             * @description URL do trabalho
+             */
+            homepage?: string | null;
             /**
              * Relevance
              * @description Produção relevante
@@ -2286,6 +2281,36 @@ export interface components {
              */
             scientific_divulgation?: boolean | null;
             /**
+             * All Authors Raw
+             * @description Lista bruta de autores
+             */
+            all_authors_raw?: string | null;
+            /**
+             * Event City
+             * @description Cidade do evento
+             */
+            event_city?: string | null;
+            /**
+             * Event Year
+             * @description Ano do evento
+             */
+            event_year?: number | null;
+            /**
+             * Proceedings Title
+             * @description Título dos anais
+             */
+            proceedings_title?: string | null;
+            /**
+             * Volume
+             * @description Volume
+             */
+            volume?: string | null;
+            /**
+             * Issue
+             * @description Fascículo
+             */
+            issue?: string | null;
+            /**
              * Series
              * @description Série
              */
@@ -2296,25 +2321,25 @@ export interface components {
              */
             start_page?: string | null;
             /**
-             * Title
-             * @description Título do trabalho
+             * End Page
+             * @description Página final
              */
-            title: string;
+            end_page?: string | null;
             /**
-             * Title En
-             * @description Título em inglês
+             * Publisher Name
+             * @description Editora
              */
-            title_en?: string | null;
+            publisher_name?: string | null;
             /**
-             * Volume
-             * @description Volume
+             * Publisher City
+             * @description Cidade da editora
              */
-            volume?: string | null;
+            publisher_city?: string | null;
             /**
-             * Year
-             * @description Ano de publicação
+             * Isbn
+             * @description ISBN dos anais
              */
-            year?: number | null;
+            isbn?: string | null;
         };
         /**
          * EventWorkFilter
@@ -2322,70 +2347,70 @@ export interface components {
          */
         EventWorkFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Event Classification
-             * @description Classificação do evento
-             */
-            event_classification?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
-             * Nature
-             * @description Natureza do trabalho
-             */
-            nature?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
+            /**
+             * Nature
+             * @description Natureza do trabalho
+             */
+            nature?: string[];
+            /**
+             * Event Classification
+             * @description Classificação do evento
+             */
+            event_classification?: string[];
         };
         /**
          * EventWorkSearchResponse
@@ -2394,14 +2419,14 @@ export interface components {
         EventWorkSearchResponse: {
             /** Data */
             data: components["schemas"]["EventWorkSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["EventWorkFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["EventWorkFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * EventWorkSummary
@@ -2409,36 +2434,11 @@ export interface components {
          */
         EventWorkSummary: {
             /**
-             * Event Classification
-             * @description Classificação do evento
-             */
-            event_classification?: string | null;
-            /**
-             * Event Name
-             * @description Nome do evento
-             */
-            event_name?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico do trabalho em evento
              */
             id: string;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Nature
-             * @description Natureza do trabalho
-             */
-            nature?: string | null;
-            /**
-             * Platform Authors
-             * @description Autores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
              * Title
              * @description Título do trabalho
@@ -2449,34 +2449,59 @@ export interface components {
              * @description Ano de publicação
              */
             year?: number | null;
+            /**
+             * Nature
+             * @description Natureza do trabalho
+             */
+            nature?: string | null;
+            /**
+             * Event Name
+             * @description Nome do evento
+             */
+            event_name?: string | null;
+            /**
+             * Event Classification
+             * @description Classificação do evento
+             */
+            event_classification?: string | null;
+            /**
+             * Platform Authors
+             * @description Autores da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /** FacetItem */
         FacetItem: {
             /**
-             * Acronym
-             * @description Sigla, quando o valor for uma entidade
+             * Value
+             * @description Valor a enviar no filtro correspondente. Nulo só no grupo sem território da faceta territory_city
              */
-            acronym?: string | null;
+            value: string | null;
             /**
-             * Children
-             * @description Valores do nível seguinte, em facetas hierárquicas (ex.: municípios de um território). O facet_limit vale por nível
+             * Label
+             * @description Texto de exibição
              */
-            children?: components["schemas"]["FacetItem"][] | null;
-            /**
-             * Code
-             * @description Código estável: SEI (1 a 27) para território, IBGE (7 dígitos) para cidade
-             */
-            code?: number | null;
+            label: string;
             /**
              * Count
              * @description Itens do resultado com esse valor
              */
             count: number;
             /**
-             * Label
-             * @description Texto de exibição
+             * Acronym
+             * @description Sigla, quando o valor for uma entidade
              */
-            label: string;
+            acronym?: string | null;
+            /**
+             * Code
+             * @description Código estável: SEI (1 a 27) para território, IBGE (7 dígitos) para cidade
+             */
+            code?: number | null;
             /**
              * Selected
              * @description Se o valor está aplicado no filtro atual
@@ -2484,10 +2509,10 @@ export interface components {
              */
             selected: boolean;
             /**
-             * Value
-             * @description Valor a enviar no filtro correspondente. Nulo só no grupo sem território da faceta territory_city
+             * Children
+             * @description Valores do nível seguinte, em facetas hierárquicas (ex.: municípios de um território). O facet_limit vale por nível
              */
-            value: string | null;
+            children?: components["schemas"]["FacetItem"][] | null;
         };
         /**
          * FacetResult
@@ -2507,21 +2532,6 @@ export interface components {
          */
         FacetResult: {
             /**
-             * Covered
-             * @description Itens distintos do resultado com algum valor na faceta. Use no lugar da soma dos count, que conta em dobro itens com mais de um valor
-             */
-            covered?: number | null;
-            /**
-             * Items
-             * @description Valores mais frequentes e os valores selecionados
-             */
-            items: components["schemas"]["FacetItem"][];
-            /**
-             * Overlap
-             * @description Itens distintos do resultado com mais de um valor na faceta. Só na faceta collection
-             */
-            overlap?: number | null;
-            /**
              * Param
              * @description Parâmetro de filtro correspondente à faceta. Lista quando a faceta mapeia para um intervalo (ex.: year → year_start, year_end)
              */
@@ -2531,24 +2541,44 @@ export interface components {
              * @description Quantidade de valores distintos com resultados
              */
             total: number;
+            /**
+             * Covered
+             * @description Itens distintos do resultado com algum valor na faceta. Use no lugar da soma dos count, que conta em dobro itens com mais de um valor
+             */
+            covered?: number | null;
+            /**
+             * Overlap
+             * @description Itens distintos do resultado com mais de um valor na faceta. Só na faceta collection
+             */
+            overlap?: number | null;
+            /**
+             * Items
+             * @description Valores mais frequentes e os valores selecionados
+             */
+            items: components["schemas"]["FacetItem"][];
         };
         /** Foment */
         Foment: {
             /**
-             * Aid Quantity
-             * @description Auxílios
+             * Modality Code
+             * @description Código
              */
-            aid_quantity?: number | null;
+            modality_code?: string | null;
             /**
-             * Call Title
-             * @description Chamada
+             * Modality
+             * @description Modalidade (ex.: Produtividade em Pesquisa)
              */
-            call_title?: string | null;
+            modality?: string | null;
             /**
              * Category Level
              * @description Categoria/nível (ex.: 1A)
              */
             category_level?: string | null;
+            /**
+             * Call Title
+             * @description Chamada
+             */
+            call_title?: string | null;
             /**
              * Funding Program
              * @description Programa de fomento
@@ -2560,20 +2590,27 @@ export interface components {
              */
             institute?: string | null;
             /**
-             * Modality
-             * @description Modalidade (ex.: Produtividade em Pesquisa)
+             * Aid Quantity
+             * @description Auxílios
              */
-            modality?: string | null;
-            /**
-             * Modality Code
-             * @description Código
-             */
-            modality_code?: string | null;
+            aid_quantity?: number | null;
             /**
              * Scholarship Quantity
              * @description Bolsas
              */
             scholarship_quantity?: number | null;
+        };
+        /**
+         * FreshnessData
+         * @description Snapshot consolidado de frescor das plataformas e do banco.
+         */
+        FreshnessData: {
+            /** Published At */
+            published_at?: string | null;
+            /** Sources */
+            sources?: {
+                [key: string]: components["schemas"]["SourceFreshness"];
+            };
         };
         /** GeneralMetrics */
         GeneralMetrics: {
@@ -2584,23 +2621,23 @@ export interface components {
              */
             articles: number;
             /**
-             * Book Chapters
-             * @description Total de capítulos de livros únicos
-             * @default 0
-             */
-            book_chapters: number;
-            /**
              * Books
              * @description Total de livros únicos
              * @default 0
              */
             books: number;
             /**
-             * Brands
-             * @description Total de marcas únicas
+             * Book Chapters
+             * @description Total de capítulos de livros únicos
              * @default 0
              */
-            brands: number;
+            book_chapters: number;
+            /**
+             * Work In Event
+             * @description Total de trabalhos em eventos únicos
+             * @default 0
+             */
+            work_in_event: number;
             /**
              * Patents
              * @description Total de patentes únicas
@@ -2608,32 +2645,26 @@ export interface components {
              */
             patents: number;
             /**
-             * Researchers
-             * @description Total de pesquisadores cadastrados
-             * @default 0
-             */
-            researchers: number;
-            /**
              * Software
              * @description Total de softwares únicos
              * @default 0
              */
             software: number;
             /**
-             * Work In Event
-             * @description Total de trabalhos em eventos únicos
+             * Brands
+             * @description Total de marcas únicas
              * @default 0
              */
-            work_in_event: number;
+            brands: number;
+            /**
+             * Researchers
+             * @description Total de pesquisadores cadastrados
+             * @default 0
+             */
+            researchers: number;
         };
         /** GraduateProgramCounts */
         GraduateProgramCounts: {
-            /**
-             * Research Lines
-             * @description Quantidade de linhas de pesquisa
-             * @default 0
-             */
-            research_lines: number;
             /**
              * Researchers
              * @description Total oficial de docentes no programa (dentro e fora da plataforma)
@@ -2646,121 +2677,127 @@ export interface components {
              * @default 0
              */
             researchers_linked: number;
+            /**
+             * Research Lines
+             * @description Quantidade de linhas de pesquisa
+             * @default 0
+             */
+            research_lines: number;
         };
         /** GraduateProgramDetail */
         GraduateProgramDetail: {
-            /**
-             * Acronym
-             * @description Sigla do recurso
-             */
-            acronym?: string | null;
-            /**
-             * Area
-             * @description Área de avaliação
-             */
-            area?: string | null;
-            /**
-             * City
-             * @description Cidade
-             */
-            city?: string | null;
-            /**
-             * Code
-             * @description Código CAPES
-             */
-            code?: string | null;
-            /**
-             * Coordinator
-             * @description Coordenação
-             */
-            coordinator?: string | null;
-            counts?: components["schemas"]["GraduateProgramCounts"];
-            /**
-             * Description
-             * @description Descrição
-             */
-            description?: string | null;
-            /**
-             * Email
-             * @description E-mail de contato
-             */
-            email?: string | null;
-            /** @description Instituição sede/proponente do programa */
-            headquarters?: components["schemas"]["ProgramInstitution"] | null;
             /**
              * Id
              * Format: uuid
              * @description Identificador do recurso
              */
             id: string;
-            /** @description Referência da instituição sede (quando parceira) */
-            institution?: components["schemas"]["InstitutionRef"] | null;
-            /**
-             * Institution Id
-             * @description ID da instituição sede (quando parceira no SIMCC)
-             */
-            institution_id?: string | null;
-            /**
-             * Is Associative
-             * @description Indica se o programa opera em forma associativa
-             * @default false
-             */
-            is_associative: boolean;
-            /**
-             * Modality
-             * @description Modalidade
-             */
-            modality?: string | null;
             /**
              * Name
              * @description Nome do recurso
              */
             name: string;
             /**
-             * Name En
-             * @description Nome em inglês
+             * Acronym
+             * @description Sigla do recurso
              */
-            name_en?: string | null;
+            acronym?: string | null;
+            /**
+             * Institution Id
+             * @description ID da instituição sede (quando parceira no SIMCC)
+             */
+            institution_id?: string | null;
+            /** @description Referência da instituição sede (quando parceira) */
+            institution?: components["schemas"]["InstitutionRef"] | null;
+            /**
+             * Is Associative
+             * @description Indica se o programa opera em forma associativa
+             * @default false
+             */
+            is_associative: boolean;
+            /** @description Instituição sede/proponente do programa */
+            headquarters?: components["schemas"]["ProgramInstitution"] | null;
             /**
              * Partner Institutions
              * @description Demais instituições associadas/parceiras do programa
              */
             partner_institutions?: components["schemas"]["ProgramInstitution"][];
             /**
-             * Phone
-             * @description Telefone de contato
+             * Area
+             * @description Área de avaliação
              */
-            phone?: string | null;
+            area?: string | null;
+            /**
+             * Modality
+             * @description Modalidade
+             */
+            modality?: string | null;
+            /**
+             * Type
+             * @description Tipo (ex.: Mestrado)
+             */
+            type?: string | null;
             /**
              * Rating
              * @description Conceito CAPES
              */
             rating?: string | null;
             /**
-             * Research Lines
-             * @description Linhas de pesquisa
+             * State
+             * @description UF
              */
-            research_lines?: components["schemas"]["ResearchLine"][];
+            state?: string | null;
+            /**
+             * City
+             * @description Cidade
+             */
+            city?: string | null;
+            counts?: components["schemas"]["GraduateProgramCounts"];
+            /**
+             * Code
+             * @description Código CAPES
+             */
+            code?: string | null;
+            /**
+             * Name En
+             * @description Nome em inglês
+             */
+            name_en?: string | null;
+            /**
+             * Description
+             * @description Descrição
+             */
+            description?: string | null;
             /**
              * Site
              * @description Site do programa
              */
             site?: string | null;
             /**
+             * Coordinator
+             * @description Coordenação
+             */
+            coordinator?: string | null;
+            /**
+             * Email
+             * @description E-mail de contato
+             */
+            email?: string | null;
+            /**
+             * Phone
+             * @description Telefone de contato
+             */
+            phone?: string | null;
+            /**
              * Start
              * @description Data de início
              */
             start?: string | null;
             /**
-             * State
-             * @description UF
+             * Research Lines
+             * @description Linhas de pesquisa
              */
-            state?: string | null;
-            /**
-             * Type
-             * @description Tipo (ex.: Mestrado)
-             */
-            type?: string | null;
+            research_lines?: components["schemas"]["ResearchLine"][];
         };
         /**
          * GraduateProgramFilter
@@ -2769,10 +2806,40 @@ export interface components {
          */
         GraduateProgramFilter: {
             /**
+             * Q
+             * @description Termo para busca por nome ou sigla
+             */
+            q?: string | null;
+            /**
+             * Institution Id
+             * @description IDs das instituições
+             */
+            institution_id?: string[];
+            /**
              * Area
              * @description Área de avaliação CAPES
              */
             area?: string[];
+            /**
+             * Modality
+             * @description Modalidade (ex.: Acadêmico, Profissional)
+             */
+            modality?: string[];
+            /**
+             * Type
+             * @description Tipo do programa (ex.: Mestrado, Doutorado)
+             */
+            type?: string[];
+            /**
+             * Rating
+             * @description Conceito CAPES
+             */
+            rating?: string[];
+            /**
+             * State
+             * @description UF
+             */
+            state?: string[];
             /**
              * City
              * @description Cidade
@@ -2788,36 +2855,6 @@ export interface components {
              * @description Território de identidade da sede: código SEI (1 a 27) ou nome
              */
             identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description IDs das instituições
-             */
-            institution_id?: string[];
-            /**
-             * Modality
-             * @description Modalidade (ex.: Acadêmico, Profissional)
-             */
-            modality?: string[];
-            /**
-             * Q
-             * @description Termo para busca por nome ou sigla
-             */
-            q?: string | null;
-            /**
-             * Rating
-             * @description Conceito CAPES
-             */
-            rating?: string[];
-            /**
-             * State
-             * @description UF
-             */
-            state?: string[];
-            /**
-             * Type
-             * @description Tipo do programa (ex.: Mestrado, Doutorado)
-             */
-            type?: string[];
         };
         /** GraduateProgramLink */
         GraduateProgramLink: {
@@ -2831,17 +2868,17 @@ export interface components {
         /** GraduateProgramMembersCounts */
         GraduateProgramMembersCounts: {
             /**
-             * Linked
-             * @description Docentes com perfil indexado na plataforma SIMCC
-             * @default 0
-             */
-            linked: number;
-            /**
              * Total
              * @description Total oficial de docentes no programa (CAPES)
              * @default 0
              */
             total: number;
+            /**
+             * Linked
+             * @description Docentes com perfil indexado na plataforma SIMCC
+             * @default 0
+             */
+            linked: number;
             /**
              * Unlinked
              * @description Docentes sem perfil indexado na plataforma SIMCC
@@ -2851,11 +2888,6 @@ export interface components {
         };
         /** GraduateProgramRef */
         GraduateProgramRef: {
-            /**
-             * Acronym
-             * @description Sigla do programa
-             */
-            acronym?: string | null;
             /**
              * Id
              * Format: uuid
@@ -2867,12 +2899,22 @@ export interface components {
              * @description Nome do programa
              */
             name: string;
+            /**
+             * Acronym
+             * @description Sigla do programa
+             */
+            acronym?: string | null;
         };
         /**
          * GraduateProgramResearcherItem
          * @description Docente vinculado ao programa (indexado no SIMCC ou apenas CAPES).
          */
         GraduateProgramResearcherItem: {
+            /**
+             * Name
+             * @description Nome do docente
+             */
+            name: string;
             /**
              * Category
              * @description Categoria (ex.: PERMANENTE, COLABORADOR)
@@ -2884,21 +2926,16 @@ export interface components {
              */
             ies_acronym?: string | null;
             /**
-             * Is Linked
-             * @description True quando o docente possui perfil indexado no SIMCC
-             * @default false
-             */
-            is_linked: boolean;
-            /**
              * Lattes Id
              * @description Identificador Lattes, quando disponível
              */
             lattes_id?: string | null;
             /**
-             * Name
-             * @description Nome do docente
+             * Is Linked
+             * @description True quando o docente possui perfil indexado no SIMCC
+             * @default false
              */
-            name: string;
+            is_linked: boolean;
             /** @description Resumo do pesquisador na plataforma (quando indexado) */
             researcher?: components["schemas"]["ResearcherSummary"] | null;
         };
@@ -2908,87 +2945,86 @@ export interface components {
          */
         GraduateProgramResearchersFilter: {
             /**
+             * Q
+             * @description Termo para busca por nome do docente
+             */
+            q?: string | null;
+            /**
              * Only Linked
              * @description Quando verdadeiro, retorna apenas docentes com currículo indexado na plataforma SIMCC
              * @default false
              */
             only_linked: boolean;
-            /**
-             * Q
-             * @description Termo para busca por nome do docente
-             */
-            q?: string | null;
         };
         /**
          * GraduateProgramResearchersResponse
          * @description Resposta paginada dos docentes de um programa de pós-graduação.
          */
         GraduateProgramResearchersResponse: {
-            counts: components["schemas"]["GraduateProgramMembersCounts"];
             /**
              * Data
              * @description Lista de docentes do programa
              */
             data: components["schemas"]["GraduateProgramResearcherItem"][];
-            filters_applied: components["schemas"]["GraduateProgramResearchersFilter"];
-            meta: components["schemas"]["Meta"];
             /** @description Metadados de paginação */
             pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["GraduateProgramResearchersFilter"];
+            counts: components["schemas"]["GraduateProgramMembersCounts"];
+            meta: components["schemas"]["Meta"];
         };
         /** GraduateProgramSummary */
         GraduateProgramSummary: {
-            /**
-             * Acronym
-             * @description Sigla do recurso
-             */
-            acronym?: string | null;
-            /**
-             * Area
-             * @description Área de avaliação
-             */
-            area?: string | null;
-            /**
-             * City
-             * @description Cidade
-             */
-            city?: string | null;
-            counts?: components["schemas"]["GraduateProgramCounts"];
-            /** @description Instituição sede/proponente do programa */
-            headquarters?: components["schemas"]["ProgramInstitution"] | null;
             /**
              * Id
              * Format: uuid
              * @description Identificador do recurso
              */
             id: string;
-            /** @description Referência da instituição sede (quando parceira) */
-            institution?: components["schemas"]["InstitutionRef"] | null;
-            /**
-             * Institution Id
-             * @description ID da instituição sede (quando parceira no SIMCC)
-             */
-            institution_id?: string | null;
-            /**
-             * Is Associative
-             * @description Indica se o programa opera em forma associativa
-             * @default false
-             */
-            is_associative: boolean;
-            /**
-             * Modality
-             * @description Modalidade
-             */
-            modality?: string | null;
             /**
              * Name
              * @description Nome do recurso
              */
             name: string;
             /**
+             * Acronym
+             * @description Sigla do recurso
+             */
+            acronym?: string | null;
+            /**
+             * Institution Id
+             * @description ID da instituição sede (quando parceira no SIMCC)
+             */
+            institution_id?: string | null;
+            /** @description Referência da instituição sede (quando parceira) */
+            institution?: components["schemas"]["InstitutionRef"] | null;
+            /**
+             * Is Associative
+             * @description Indica se o programa opera em forma associativa
+             * @default false
+             */
+            is_associative: boolean;
+            /** @description Instituição sede/proponente do programa */
+            headquarters?: components["schemas"]["ProgramInstitution"] | null;
+            /**
              * Partner Institutions
              * @description Demais instituições associadas/parceiras do programa
              */
             partner_institutions?: components["schemas"]["ProgramInstitution"][];
+            /**
+             * Area
+             * @description Área de avaliação
+             */
+            area?: string | null;
+            /**
+             * Modality
+             * @description Modalidade
+             */
+            modality?: string | null;
+            /**
+             * Type
+             * @description Tipo (ex.: Mestrado)
+             */
+            type?: string | null;
             /**
              * Rating
              * @description Conceito CAPES
@@ -3000,10 +3036,11 @@ export interface components {
              */
             state?: string | null;
             /**
-             * Type
-             * @description Tipo (ex.: Mestrado)
+             * City
+             * @description Cidade
              */
-            type?: string | null;
+            city?: string | null;
+            counts?: components["schemas"]["GraduateProgramCounts"];
         };
         /**
          * GuidanceDetail
@@ -3017,15 +3054,30 @@ export interface components {
              */
             id: string;
             /**
-             * Matches
-             * @description Matches
+             * Title
+             * @description Título do trabalho orientado
              */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
+            title: string;
+            /**
+             * Year
+             * @description Ano
+             */
+            year?: number | null;
             /**
              * Nature
              * @description Natureza (ex.: Dissertação de mestrado)
              */
             nature?: string | null;
+            /**
+             * Type
+             * @description Tipo (ex.: Orientador principal)
+             */
+            type?: string | null;
+            /**
+             * Status
+             * @description Situação (ex.: Concluída, Em andamento)
+             */
+            status?: string | null;
             /**
              * Oriented
              * @description Nome do orientando
@@ -3037,25 +3089,10 @@ export interface components {
              */
             platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
-             * Status
-             * @description Situação (ex.: Concluída, Em andamento)
+             * Matches
+             * @description Matches
              */
-            status?: string | null;
-            /**
-             * Title
-             * @description Título do trabalho orientado
-             */
-            title: string;
-            /**
-             * Type
-             * @description Tipo (ex.: Orientador principal)
-             */
-            type?: string | null;
-            /**
-             * Year
-             * @description Ano
-             */
-            year?: number | null;
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /**
          * GuidanceFilter
@@ -3063,75 +3100,75 @@ export interface components {
          */
         GuidanceFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
-             * Nature
-             * @description Natureza da orientação
-             */
-            nature?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
-            /**
-             * Status
-             * @description Situação da orientação
-             */
-            status?: string[];
-            /**
-             * Type
-             * @description Tipo de orientação
-             */
-            type?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
+            /**
+             * Nature
+             * @description Natureza da orientação
+             */
+            nature?: string[];
+            /**
+             * Type
+             * @description Tipo de orientação
+             */
+            type?: string[];
+            /**
+             * Status
+             * @description Situação da orientação
+             */
+            status?: string[];
         };
         /**
          * GuidanceSearchResponse
@@ -3140,14 +3177,14 @@ export interface components {
         GuidanceSearchResponse: {
             /** Data */
             data: components["schemas"]["GuidanceSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["GuidanceFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["GuidanceFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * GuidanceSummary
@@ -3161,15 +3198,30 @@ export interface components {
              */
             id: string;
             /**
-             * Matches
-             * @description Matches
+             * Title
+             * @description Título do trabalho orientado
              */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
+            title: string;
+            /**
+             * Year
+             * @description Ano
+             */
+            year?: number | null;
             /**
              * Nature
              * @description Natureza (ex.: Dissertação de mestrado)
              */
             nature?: string | null;
+            /**
+             * Type
+             * @description Tipo (ex.: Orientador principal)
+             */
+            type?: string | null;
+            /**
+             * Status
+             * @description Situação (ex.: Concluída, Em andamento)
+             */
+            status?: string | null;
             /**
              * Oriented
              * @description Nome do orientando
@@ -3181,46 +3233,13 @@ export interface components {
              */
             platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
-             * Status
-             * @description Situação (ex.: Concluída, Em andamento)
+             * Matches
+             * @description Matches
              */
-            status?: string | null;
-            /**
-             * Title
-             * @description Título do trabalho orientado
-             */
-            title: string;
-            /**
-             * Type
-             * @description Tipo (ex.: Orientador principal)
-             */
-            type?: string | null;
-            /**
-             * Year
-             * @description Ano
-             */
-            year?: number | null;
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /** InstitutionCounts */
         InstitutionCounts: {
-            /**
-             * Graduate Programs
-             * @description Programas de pós-graduação da instituição
-             * @default 0
-             */
-            graduate_programs: number;
-            /**
-             * Labs
-             * @description Laboratórios vinculados à instituição
-             * @default 0
-             */
-            labs: number;
-            /**
-             * Research Groups
-             * @description Grupos de pesquisa vinculados à instituição
-             * @default 0
-             */
-            research_groups: number;
             /**
              * Researchers
              * @description Pesquisadores vinculados
@@ -3228,20 +3247,53 @@ export interface components {
              */
             researchers: number;
             /**
+             * Graduate Programs
+             * @description Programas de pós-graduação da instituição
+             * @default 0
+             */
+            graduate_programs: number;
+            /**
              * Scholarship Holders
              * @description Pesquisadores bolsistas vinculados à instituição
              * @default 0
              */
             scholarship_holders: number;
+            /**
+             * Research Groups
+             * @description Grupos de pesquisa vinculados à instituição
+             * @default 0
+             */
+            research_groups: number;
+            /**
+             * Labs
+             * @description Laboratórios vinculados à instituição
+             * @default 0
+             */
+            labs: number;
         };
         /** InstitutionDetail */
         InstitutionDetail: {
+            /**
+             * Id
+             * Format: uuid
+             * @description Identificador da instituição
+             */
+            id: string;
+            /**
+             * Name
+             * @description Nome da instituição
+             */
+            name: string;
             /**
              * Acronym
              * @description Sigla da instituição
              */
             acronym?: string | null;
-            counts?: components["schemas"]["InstitutionCounts"];
+            /**
+             * Image
+             * @description URL do logo
+             */
+            image?: string | null;
             /**
              * Cover
              * @description URL da imagem de capa
@@ -3253,36 +3305,21 @@ export interface components {
              */
             description?: string | null;
             /**
-             * Id
-             * Format: uuid
-             * @description Identificador da instituição
+             * Lattes Id
+             * @description Código no Lattes
              */
-            id: string;
-            /**
-             * Image
-             * @description URL do logo
-             */
-            image?: string | null;
+            lattes_id?: string | null;
             /**
              * Latitude
              * @description Latitude
              */
             latitude?: number | null;
             /**
-             * Lattes Id
-             * @description Código no Lattes
-             */
-            lattes_id?: string | null;
-            /**
              * Longitude
              * @description Longitude
              */
             longitude?: number | null;
-            /**
-             * Name
-             * @description Nome da instituição
-             */
-            name: string;
+            counts?: components["schemas"]["InstitutionCounts"];
             /**
              * Scholarships
              * @description Detalhamento de bolsistas por modalidade e nível
@@ -3304,28 +3341,18 @@ export interface components {
              * @description Lista de instituições
              */
             data: components["schemas"]["InstitutionRef"][];
+            /** @description Metadados de paginação */
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["InstitutionFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["InstitutionFilter"];
-            meta: components["schemas"]["Meta"];
-            /** @description Metadados de paginação */
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /** InstitutionRef */
         InstitutionRef: {
-            /**
-             * Acronym
-             * @description Sigla da instituição
-             */
-            acronym?: string | null;
-            /**
-             * Cover
-             * @description URL da imagem de capa
-             */
-            cover?: string | null;
             /**
              * Id
              * Format: uuid
@@ -3333,15 +3360,25 @@ export interface components {
              */
             id: string;
             /**
+             * Name
+             * @description Nome da instituição
+             */
+            name: string;
+            /**
+             * Acronym
+             * @description Sigla da instituição
+             */
+            acronym?: string | null;
+            /**
              * Image
              * @description URL do logo
              */
             image?: string | null;
             /**
-             * Name
-             * @description Nome da instituição
+             * Cover
+             * @description URL da imagem de capa
              */
-            name: string;
+            cover?: string | null;
         };
         /** Magazine */
         Magazine: {
@@ -3352,25 +3389,15 @@ export interface components {
              */
             id: string;
             /**
-             * Issn
-             * @description ISSN
-             */
-            issn?: string | null;
-            /**
-             * Jcr
-             * @description Fator de impacto JCR
-             */
-            jcr?: number | null;
-            /**
-             * Jcr Link
-             * @description Link do JCR
-             */
-            jcr_link?: string | null;
-            /**
              * Name
              * @description Nome da revista
              */
             name?: string | null;
+            /**
+             * Issn
+             * @description ISSN
+             */
+            issn?: string | null;
             /**
              * Qualis
              * @description Estrato Qualis
@@ -3382,6 +3409,16 @@ export interface components {
              */
             qualis_status?: ("not_rated" | "not_applicable") | null;
             /**
+             * Jcr
+             * @description Fator de impacto JCR
+             */
+            jcr?: number | null;
+            /**
+             * Jcr Link
+             * @description Link do JCR
+             */
+            jcr_link?: string | null;
+            /**
              * Reference Period
              * @description Período de referência do Qualis
              */
@@ -3390,15 +3427,15 @@ export interface components {
         /** MagazineFilter */
         MagazineFilter: {
             /**
-             * Issn
-             * @description ISSN
-             */
-            issn?: string[];
-            /**
              * Q
              * @description Busca pelo nome da revista
              */
             q?: string | null;
+            /**
+             * Issn
+             * @description ISSN
+             */
+            issn?: string[];
             /**
              * Qualis
              * @description Estrato Qualis ou ausência (not_rated, not_applicable)
@@ -3409,14 +3446,14 @@ export interface components {
         MagazineListResponse: {
             /** Data */
             data: components["schemas"]["Magazine"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["MagazineFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["MagazineFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * MagazineRef
@@ -3424,20 +3461,15 @@ export interface components {
          */
         MagazineRef: {
             /**
-             * Issn
-             * @description ISSN da publicação
-             */
-            issn?: string | null;
-            /**
-             * Jcr
-             * @description Fator de impacto JCR
-             */
-            jcr?: number | null;
-            /**
              * Name
              * @description Nome da revista/periódico
              */
             name?: string | null;
+            /**
+             * Issn
+             * @description ISSN da publicação
+             */
+            issn?: string | null;
             /**
              * Qualis
              * @description Estrato Qualis CAPES; null quando não houver
@@ -3448,6 +3480,11 @@ export interface components {
              * @description Motivo da ausência de estrato: not_rated (sem Qualis) ou not_applicable (não se aplica)
              */
             qualis_status?: ("not_rated" | "not_applicable") | null;
+            /**
+             * Jcr
+             * @description Fator de impacto JCR
+             */
+            jcr?: number | null;
         };
         /**
          * MagazineTextDetail
@@ -3455,46 +3492,56 @@ export interface components {
          */
         MagazineTextDetail: {
             /**
-             * All Authors Raw
-             * @description Lista bruta de autores
-             */
-            all_authors_raw?: string | null;
-            /**
-             * Homepage
-             * @description URL do texto
-             */
-            homepage?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico do texto
              */
             id: string;
             /**
-             * Language
-             * @description Idioma
+             * Title
+             * @description Título do texto
              */
-            language?: string | null;
+            title: string;
             /**
-             * Matches
-             * @description Matches
+             * Year
+             * @description Ano de publicação
              */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Means Divulgation
-             * @description Meio de divulgação
-             */
-            means_divulgation?: string | null;
+            year?: number | null;
             /**
              * Nature
              * @description Natureza do texto
              */
             nature?: string | null;
             /**
+             * Language
+             * @description Idioma
+             */
+            language?: string | null;
+            /**
+             * Means Divulgation
+             * @description Meio de divulgação
+             */
+            means_divulgation?: string | null;
+            /**
              * Platform Authors
              * @description Autores da plataforma
              */
             platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
+            /**
+             * Title En
+             * @description Título em inglês
+             */
+            title_en?: string | null;
+            /**
+             * Homepage
+             * @description URL do texto
+             */
+            homepage?: string | null;
             /**
              * Relevance
              * @description Produção relevante
@@ -3506,20 +3553,10 @@ export interface components {
              */
             scientific_divulgation?: boolean | null;
             /**
-             * Title
-             * @description Título do texto
+             * All Authors Raw
+             * @description Lista bruta de autores
              */
-            title: string;
-            /**
-             * Title En
-             * @description Título em inglês
-             */
-            title_en?: string | null;
-            /**
-             * Year
-             * @description Ano de publicação
-             */
-            year?: number | null;
+            all_authors_raw?: string | null;
         };
         /**
          * MagazineTextFilter
@@ -3527,65 +3564,65 @@ export interface components {
          */
         MagazineTextFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
-             * Nature
-             * @description Natureza do texto
-             */
-            nature?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
+            /**
+             * Nature
+             * @description Natureza do texto
+             */
+            nature?: string[];
         };
         /**
          * MagazineTextSearchResponse
@@ -3594,14 +3631,14 @@ export interface components {
         MagazineTextSearchResponse: {
             /** Data */
             data: components["schemas"]["MagazineTextSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["MagazineTextFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["MagazineTextFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * MagazineTextSummary
@@ -3615,31 +3652,6 @@ export interface components {
              */
             id: string;
             /**
-             * Language
-             * @description Idioma
-             */
-            language?: string | null;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Means Divulgation
-             * @description Meio de divulgação
-             */
-            means_divulgation?: string | null;
-            /**
-             * Nature
-             * @description Natureza do texto
-             */
-            nature?: string | null;
-            /**
-             * Platform Authors
-             * @description Autores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
-            /**
              * Title
              * @description Título do texto
              */
@@ -3649,6 +3661,31 @@ export interface components {
              * @description Ano de publicação
              */
             year?: number | null;
+            /**
+             * Nature
+             * @description Natureza do texto
+             */
+            nature?: string | null;
+            /**
+             * Language
+             * @description Idioma
+             */
+            language?: string | null;
+            /**
+             * Means Divulgation
+             * @description Meio de divulgação
+             */
+            means_divulgation?: string | null;
+            /**
+             * Platform Authors
+             * @description Autores da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /**
          * MatchItem
@@ -3668,6 +3705,22 @@ export interface components {
          */
         MatchItem: {
             /**
+             * Source Type
+             * @enum {string}
+             */
+            source_type: "article" | "book" | "book_chapter" | "patent" | "software" | "event" | "area_specialty" | "profile";
+            /** Source Id */
+            source_id?: string | null;
+            /** Title */
+            title?: string | null;
+            /** Year */
+            year?: number | null;
+            /**
+             * Snippet
+             * @description Trecho em texto puro, sem marcação
+             */
+            snippet?: string | null;
+            /**
              * Highlights
              * @description Intervalos [início, fim) destacados em `snippet`, em unidades UTF-16 (as de String.slice no JavaScript)
              */
@@ -3675,54 +3728,70 @@ export interface components {
                 number,
                 number
             ][];
-            /**
-             * Snippet
-             * @description Trecho em texto puro, sem marcação
-             */
-            snippet?: string | null;
-            /** Source Id */
-            source_id?: string | null;
-            /**
-             * Source Type
-             * @enum {string}
-             */
-            source_type: "article" | "book" | "book_chapter" | "patent" | "software" | "event" | "area_specialty" | "profile";
-            /** Title */
-            title?: string | null;
-            /** Year */
-            year?: number | null;
         };
         /** MatchesSummary */
         MatchesSummary: {
+            /** Total */
+            total: number;
             /** By Type */
             by_type: {
                 [key: string]: number;
             };
             /** Items */
             items: components["schemas"]["MatchItem"][];
-            /** Total */
-            total: number;
         };
         /**
          * Meta
          * @example {
          *       "cached": false,
          *       "data_as_of": "2026-11-20T03:00:00Z",
+         *       "sources": {
+         *         "capes": {
+         *           "cadence": "monthly",
+         *           "collected_at": "2026-11-01T02:00:00Z",
+         *           "label": "CAPES",
+         *           "updated_at": "2026-11-01T04:00:00Z"
+         *         },
+         *         "foment": {
+         *           "cadence": "manual",
+         *           "collected_at": "2026-10-15T12:00:00Z",
+         *           "label": "Fomento",
+         *           "updated_at": "2026-10-15T14:00:00Z"
+         *         },
+         *         "lattes": {
+         *           "cadence": "daily",
+         *           "collected_at": "2026-11-20T01:30:00Z",
+         *           "label": "Lattes (CNPq)",
+         *           "updated_at": "2026-11-20T03:00:00Z"
+         *         },
+         *         "openalex": {
+         *           "cadence": "daily",
+         *           "collected_at": "2026-11-20T02:15:00Z",
+         *           "label": "OpenAlex",
+         *           "updated_at": "2026-11-20T03:00:00Z"
+         *         },
+         *         "qualis": {
+         *           "cadence": "semiannual",
+         *           "collected_at": "2026-07-01T00:00:00Z",
+         *           "label": "Qualis",
+         *           "updated_at": "2026-07-02T03:00:00Z"
+         *         }
+         *       },
          *       "timestamp": "2026-11-20T14:00:00Z",
          *       "took_ms": 42
          *     }
          */
         Meta: {
             /**
+             * Took Ms
+             * @description Tempo de processamento em milissegundos
+             */
+            took_ms: number;
+            /**
              * Cached
              * @description Se a resposta veio do cache
              */
             cached: boolean;
-            /**
-             * Data As Of
-             * @description Última atualização dos dados de busca (refresh das visões materializadas)
-             */
-            data_as_of?: string | null;
             /**
              * Timestamp
              * Format: date-time
@@ -3730,10 +3799,17 @@ export interface components {
              */
             timestamp: string;
             /**
-             * Took Ms
-             * @description Tempo de processamento em milissegundos
+             * Data As Of
+             * @description Última atualização dos dados de busca (refresh das visões materializadas)
              */
-            took_ms: number;
+            data_as_of?: string | null;
+            /**
+             * Sources
+             * @description Frescor por plataforma externa (coleta vs. atualização no banco de leitura)
+             */
+            sources?: {
+                [key: string]: components["schemas"]["SourceFreshness"];
+            } | null;
         };
         /**
          * Pagination
@@ -3747,10 +3823,6 @@ export interface components {
          *     }
          */
         Pagination: {
-            /** Has Next */
-            has_next: boolean;
-            /** Has Prev */
-            has_prev: boolean;
             /** Page */
             page: number;
             /** Per Page */
@@ -3759,12 +3831,32 @@ export interface components {
             total_items: number;
             /** Total Pages */
             total_pages: number;
+            /** Has Next */
+            has_next: boolean;
+            /** Has Prev */
+            has_prev: boolean;
         };
         /**
          * PatentDetail
          * @description Dossiê detalhado de patente.
          */
         PatentDetail: {
+            /**
+             * Id
+             * Format: uuid
+             * @description ID canônico da patente
+             */
+            id: string;
+            /**
+             * Title
+             * @description Título da patente
+             */
+            title: string;
+            /**
+             * Year
+             * @description Ano
+             */
+            year?: number | null;
             /**
              * Category
              * @description Categoria
@@ -3775,6 +3867,21 @@ export interface components {
              * @description Número do registro/depósito
              */
             code?: string | null;
+            /**
+             * Platform Authors
+             * @description Inventores da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
+            /**
+             * Grant Date
+             * @description Data concessão
+             */
+            grant_date?: string | null;
             /**
              * Deposit Date
              * @description Data depósito
@@ -3785,27 +3892,105 @@ export interface components {
              * @description Detalhes
              */
             details?: string | null;
+        };
+        /**
+         * PatentFilter
+         * @description Filtros para busca de patentes.
+         */
+        PatentFilter: {
             /**
-             * Grant Date
-             * @description Data concessão
+             * Q
+             * @description Termo para busca textual
              */
-            grant_date?: string | null;
+            q?: string | null;
+            /**
+             * Year Start
+             * @description Ano inicial
+             */
+            year_start?: number | null;
+            /**
+             * Year End
+             * @description Ano final
+             */
+            year_end?: number | null;
+            /**
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
+             */
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
+            /**
+             * Category
+             * @description Categoria da patente (ex.: Produto, Processo)
+             */
+            category?: string[];
+            /**
+             * Granted
+             * @description Apenas patentes concedidas (true) ou ainda não concedidas (false)
+             */
+            granted?: boolean | null;
+        };
+        /**
+         * PatentSearchResponse
+         * @description Resposta paginada da busca de patentes.
+         */
+        PatentSearchResponse: {
+            /** Data */
+            data: components["schemas"]["PatentSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["PatentFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
+            /** Facets */
+            facets?: {
+                [key: string]: components["schemas"]["FacetResult"];
+            } | null;
+        };
+        /**
+         * PatentSummary
+         * @description Card resumido de patente.
+         */
+        PatentSummary: {
             /**
              * Id
              * Format: uuid
              * @description ID canônico da patente
              */
             id: string;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Platform Authors
-             * @description Inventores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
              * Title
              * @description Título da patente
@@ -3816,99 +4001,6 @@ export interface components {
              * @description Ano
              */
             year?: number | null;
-        };
-        /**
-         * PatentFilter
-         * @description Filtros para busca de patentes.
-         */
-        PatentFilter: {
-            /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * Category
-             * @description Categoria da patente (ex.: Produto, Processo)
-             */
-            category?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Granted
-             * @description Apenas patentes concedidas (true) ou ainda não concedidas (false)
-             */
-            granted?: boolean | null;
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
-             * Q
-             * @description Termo para busca textual
-             */
-            q?: string | null;
-            /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
-             */
-            researcher_id?: string[];
-            /**
-             * Year End
-             * @description Ano final
-             */
-            year_end?: number | null;
-            /**
-             * Year Start
-             * @description Ano inicial
-             */
-            year_start?: number | null;
-        };
-        /**
-         * PatentSearchResponse
-         * @description Resposta paginada da busca de patentes.
-         */
-        PatentSearchResponse: {
-            /** Data */
-            data: components["schemas"]["PatentSummary"][];
-            /** Facets */
-            facets?: {
-                [key: string]: components["schemas"]["FacetResult"];
-            } | null;
-            filters_applied: components["schemas"]["PatentFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
-        };
-        /**
-         * PatentSummary
-         * @description Card resumido de patente.
-         */
-        PatentSummary: {
             /**
              * Category
              * @description Categoria
@@ -3920,31 +4012,15 @@ export interface components {
              */
             code?: string | null;
             /**
-             * Id
-             * Format: uuid
-             * @description ID canônico da patente
-             */
-            id: string;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
              * Platform Authors
              * @description Inventores da plataforma
              */
             platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
-             * Title
-             * @description Título da patente
+             * Matches
+             * @description Matches
              */
-            title: string;
-            /**
-             * Year
-             * @description Ano
-             */
-            year?: number | null;
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /**
          * ProductionBaseFilter
@@ -3952,109 +4028,84 @@ export interface components {
          */
         ProductionBaseFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
         };
         /** ProductionMetricResponse */
         ProductionMetricResponse: {
-            /**
-             * Data
-             * @description Série anual, ano crescente
-             */
-            data: components["schemas"]["SeriesPoint"][];
-            filters_applied: components["schemas"]["ProductionBaseFilter"];
-            /**
-             * Group By
-             * @description Dimensão de agrupamento aplicada
-             */
-            group_by?: string | null;
             /**
              * Kind
              * @description Tipo de produção contado
              * @enum {string}
              */
             kind: "article" | "book" | "book_chapter" | "software" | "patent" | "event" | "research_project" | "brand" | "guidance" | "report" | "magazine_text" | "event_work";
+            /**
+             * Group By
+             * @description Dimensão de agrupamento aplicada
+             */
+            group_by?: string | null;
+            /**
+             * Data
+             * @description Série anual, ano crescente
+             */
+            data: components["schemas"]["SeriesPoint"][];
+            filters_applied: components["schemas"]["ProductionBaseFilter"];
             meta: components["schemas"]["Meta"];
         };
         /** ProfessionalExperience */
         ProfessionalExperience: {
-            /**
-             * Additional Info
-             * @description Outras informações
-             */
-            additional_info?: string | null;
-            /**
-             * Employment Type
-             * @description Vínculo
-             */
-            employment_type?: string | null;
-            /**
-             * End Year
-             * @description Ano de término (ausente se atual)
-             */
-            end_year?: number | null;
-            /**
-             * Exclusive Dedication
-             * @description Dedicação exclusiva
-             */
-            exclusive_dedication?: boolean | null;
-            /**
-             * Functional Classification
-             * @description Enquadramento funcional
-             */
-            functional_classification?: string | null;
             /**
              * Organization
              * @description Instituição ou empresa
@@ -4066,31 +4117,41 @@ export interface components {
              */
             start_year?: number | null;
             /**
+             * End Year
+             * @description Ano de término (ausente se atual)
+             */
+            end_year?: number | null;
+            /**
+             * Employment Type
+             * @description Vínculo
+             */
+            employment_type?: string | null;
+            /**
+             * Functional Classification
+             * @description Enquadramento funcional
+             */
+            functional_classification?: string | null;
+            /**
              * Workload Hours Weekly
              * @description Carga horária semanal
              */
             workload_hours_weekly?: number | null;
+            /**
+             * Exclusive Dedication
+             * @description Dedicação exclusiva
+             */
+            exclusive_dedication?: boolean | null;
+            /**
+             * Additional Info
+             * @description Outras informações
+             */
+            additional_info?: string | null;
         };
         /**
          * ProgramInstitution
          * @description Instituição vinculada ao programa (sede ou associada/parceira).
          */
         ProgramInstitution: {
-            /**
-             * Acronym
-             * @description Sigla da instituição
-             */
-            acronym?: string | null;
-            /**
-             * Cover
-             * @description URL da capa (se cadastrada no SIMCC)
-             */
-            cover?: string | null;
-            /**
-             * Email
-             * @description E-mail nessa instituição
-             */
-            email?: string | null;
             /**
              * Id
              * @description ID da instituição no SIMCC (null se externa à rede)
@@ -4102,10 +4163,25 @@ export interface components {
              */
             ies_code?: string | null;
             /**
+             * Name
+             * @description Nome da instituição
+             */
+            name: string;
+            /**
+             * Acronym
+             * @description Sigla da instituição
+             */
+            acronym?: string | null;
+            /**
              * Image
              * @description URL do logo (se cadastrada no SIMCC)
              */
             image?: string | null;
+            /**
+             * Cover
+             * @description URL da capa (se cadastrada no SIMCC)
+             */
+            cover?: string | null;
             /**
              * Is Partner
              * @description True quando a instituição faz parte da rede SIMCC
@@ -4113,10 +4189,10 @@ export interface components {
              */
             is_partner: boolean;
             /**
-             * Name
-             * @description Nome da instituição
+             * Email
+             * @description E-mail nessa instituição
              */
-            name: string;
+            email?: string | null;
             /**
              * Phone
              * @description Telefone nessa instituição
@@ -4138,17 +4214,17 @@ export interface components {
                 [key: string]: number;
             };
             /**
-             * Citations
-             * @description Soma de citações (OpenAlex) dos artigos no recorte
-             * @default 0
-             */
-            citations: number;
-            /**
              * Total
              * @description Total de artigos canônicos no recorte
              * @default 0
              */
             total: number;
+            /**
+             * Citations
+             * @description Soma de citações (OpenAlex) dos artigos no recorte
+             * @default 0
+             */
+            citations: number;
         };
         /**
          * ReportDetail
@@ -4156,31 +4232,11 @@ export interface components {
          */
         ReportDetail: {
             /**
-             * Financing
-             * @description Instituição financiadora
-             */
-            financing?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico do relatório
              */
             id: string;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Platform Authors
-             * @description Autores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
-            /**
-             * Project Name
-             * @description Projeto relacionado
-             */
-            project_name?: string | null;
             /**
              * Title
              * @description Título do relatório
@@ -4191,6 +4247,26 @@ export interface components {
              * @description Ano
              */
             year?: number | null;
+            /**
+             * Project Name
+             * @description Projeto relacionado
+             */
+            project_name?: string | null;
+            /**
+             * Platform Authors
+             * @description Autores da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
+            /**
+             * Financing
+             * @description Instituição financiadora
+             */
+            financing?: string | null;
         };
         /**
          * ReportFilter
@@ -4198,60 +4274,60 @@ export interface components {
          */
         ReportFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
         };
         /**
          * ReportSearchResponse
@@ -4260,14 +4336,14 @@ export interface components {
         ReportSearchResponse: {
             /** Data */
             data: components["schemas"]["ReportSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["ReportFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["ReportFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * ReportSummary
@@ -4281,21 +4357,6 @@ export interface components {
              */
             id: string;
             /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Platform Authors
-             * @description Autores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
-            /**
-             * Project Name
-             * @description Projeto relacionado
-             */
-            project_name?: string | null;
-            /**
              * Title
              * @description Título do relatório
              */
@@ -4305,6 +4366,21 @@ export interface components {
              * @description Ano
              */
             year?: number | null;
+            /**
+             * Project Name
+             * @description Projeto relacionado
+             */
+            project_name?: string | null;
+            /**
+             * Platform Authors
+             * @description Autores da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /** ResearchGroupRef */
         ResearchGroupRef: {
@@ -4323,31 +4399,41 @@ export interface components {
         /** ResearchLine */
         ResearchLine: {
             /**
-             * Area
-             * @description Área da linha
-             */
-            area?: string | null;
-            /**
-             * End Year
-             * @description Ano de término
-             */
-            end_year?: number | null;
-            /**
              * Name
              * @description Nome da linha de pesquisa
              */
             name: string;
             /**
+             * Area
+             * @description Área da linha
+             */
+            area?: string | null;
+            /**
              * Start Year
              * @description Ano de início
              */
             start_year?: number | null;
+            /**
+             * End Year
+             * @description Ano de término
+             */
+            end_year?: number | null;
         };
         /**
          * ResearchProjectComponent
          * @description Integrante de um projeto de pesquisa, conforme declarado no Lattes.
          */
         ResearchProjectComponent: {
+            /**
+             * Name
+             * @description Nome do integrante
+             */
+            name?: string | null;
+            /**
+             * Lattes Id
+             * @description ID Lattes
+             */
+            lattes_id?: string | null;
             /**
              * Citations
              * @description Nome em citações bibliográficas
@@ -4359,16 +4445,6 @@ export interface components {
              * @default false
              */
             coordinator: boolean;
-            /**
-             * Lattes Id
-             * @description ID Lattes
-             */
-            lattes_id?: string | null;
-            /**
-             * Name
-             * @description Nome do integrante
-             */
-            name?: string | null;
         };
         /**
          * ResearchProjectDetail
@@ -4376,51 +4452,71 @@ export interface components {
          */
         ResearchProjectDetail: {
             /**
-             * Agency Code
-             * @description Código da agência financiadora principal
-             */
-            agency_code?: string | null;
-            /**
-             * Agency Name
-             * @description Agência financiadora principal
-             */
-            agency_name?: string | null;
-            /**
-             * Components
-             * @description Integrantes declarados no Lattes
-             */
-            components?: components["schemas"]["ResearchProjectComponent"][];
-            /**
-             * Description
-             * @description Descrição do projeto
-             */
-            description?: string | null;
-            /**
-             * End Year
-             * @description Ano de término (ausente se em andamento)
-             */
-            end_year?: number | null;
-            /**
-             * Foment
-             * @description Financiamentos do projeto
-             */
-            foment?: components["schemas"]["ResearchProjectFoment"][];
-            /**
              * Id
              * Format: uuid
              * @description ID canônico do projeto
              */
             id: string;
             /**
-             * Matches
-             * @description Matches
+             * Title
+             * @description Nome do projeto
              */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
+            title: string;
+            /**
+             * Start Year
+             * @description Ano de início
+             */
+            start_year?: number | null;
+            /**
+             * End Year
+             * @description Ano de término (ausente se em andamento)
+             */
+            end_year?: number | null;
+            /**
+             * Status
+             * @description Situação (ex.: EM_ANDAMENTO, CONCLUIDO)
+             */
+            status?: string | null;
             /**
              * Nature
              * @description Natureza (ex.: PESQUISA, EXTENSAO)
              */
             nature?: string | null;
+            /**
+             * Agency Name
+             * @description Agência financiadora principal
+             */
+            agency_name?: string | null;
+            /**
+             * Platform Authors
+             * @description Integrantes da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
+            /**
+             * Agency Code
+             * @description Código da agência financiadora principal
+             */
+            agency_code?: string | null;
+            /**
+             * Description
+             * @description Descrição do projeto
+             */
+            description?: string | null;
+            /**
+             * Number Undergraduates
+             * @description Número de alunos de graduação
+             */
+            number_undergraduates?: number | null;
+            /**
+             * Number Specialists
+             * @description Número de alunos de especialização
+             */
+            number_specialists?: number | null;
             /**
              * Number Academic Masters
              * @description Número de alunos de mestrado acadêmico
@@ -4432,40 +4528,20 @@ export interface components {
              */
             number_phd?: number | null;
             /**
-             * Number Specialists
-             * @description Número de alunos de especialização
+             * Foment
+             * @description Financiamentos do projeto
              */
-            number_specialists?: number | null;
+            foment?: components["schemas"]["ResearchProjectFoment"][];
             /**
-             * Number Undergraduates
-             * @description Número de alunos de graduação
+             * Components
+             * @description Integrantes declarados no Lattes
              */
-            number_undergraduates?: number | null;
-            /**
-             * Platform Authors
-             * @description Integrantes da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
+            components?: components["schemas"]["ResearchProjectComponent"][];
             /**
              * Productions
              * @description Produções vinculadas ao projeto
              */
             productions?: components["schemas"]["ResearchProjectProduction"][];
-            /**
-             * Start Year
-             * @description Ano de início
-             */
-            start_year?: number | null;
-            /**
-             * Status
-             * @description Situação (ex.: EM_ANDAMENTO, CONCLUIDO)
-             */
-            status?: string | null;
-            /**
-             * Title
-             * @description Nome do projeto
-             */
-            title: string;
         };
         /**
          * ResearchProjectFilter
@@ -4475,70 +4551,70 @@ export interface components {
          */
         ResearchProjectFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
-             * Nature
-             * @description Natureza do projeto (ex.: PESQUISA, EXTENSAO)
-             */
-            nature?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
-            /**
-             * Status
-             * @description Situação do projeto (ex.: EM_ANDAMENTO, CONCLUIDO)
-             */
-            status?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
+            /**
+             * Status
+             * @description Situação do projeto (ex.: EM_ANDAMENTO, CONCLUIDO)
+             */
+            status?: string[];
+            /**
+             * Nature
+             * @description Natureza do projeto (ex.: PESQUISA, EXTENSAO)
+             */
+            nature?: string[];
         };
         /**
          * ResearchProjectFoment
@@ -4546,15 +4622,15 @@ export interface components {
          */
         ResearchProjectFoment: {
             /**
-             * Agency Code
-             * @description Código da agência
-             */
-            agency_code?: string | null;
-            /**
              * Agency Name
              * @description Nome da agência
              */
             agency_name?: string | null;
+            /**
+             * Agency Code
+             * @description Código da agência
+             */
+            agency_code?: string | null;
             /**
              * Nature
              * @description Natureza do financiamento (ex.: Bolsa, Auxílio)
@@ -4584,14 +4660,14 @@ export interface components {
         ResearchProjectSearchResponse: {
             /** Data */
             data: components["schemas"]["ResearchProjectSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["ResearchProjectFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["ResearchProjectFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * ResearchProjectSummary
@@ -4599,51 +4675,51 @@ export interface components {
          */
         ResearchProjectSummary: {
             /**
-             * Agency Name
-             * @description Agência financiadora principal
-             */
-            agency_name?: string | null;
-            /**
-             * End Year
-             * @description Ano de término (ausente se em andamento)
-             */
-            end_year?: number | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico do projeto
              */
             id: string;
             /**
-             * Matches
-             * @description Matches
+             * Title
+             * @description Nome do projeto
              */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Nature
-             * @description Natureza (ex.: PESQUISA, EXTENSAO)
-             */
-            nature?: string | null;
-            /**
-             * Platform Authors
-             * @description Integrantes da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
+            title: string;
             /**
              * Start Year
              * @description Ano de início
              */
             start_year?: number | null;
             /**
+             * End Year
+             * @description Ano de término (ausente se em andamento)
+             */
+            end_year?: number | null;
+            /**
              * Status
              * @description Situação (ex.: EM_ANDAMENTO, CONCLUIDO)
              */
             status?: string | null;
             /**
-             * Title
-             * @description Nome do projeto
+             * Nature
+             * @description Natureza (ex.: PESQUISA, EXTENSAO)
              */
-            title: string;
+            nature?: string | null;
+            /**
+             * Agency Name
+             * @description Agência financiadora principal
+             */
+            agency_name?: string | null;
+            /**
+             * Platform Authors
+             * @description Integrantes da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /** ResearcherCounts */
         ResearcherCounts: {
@@ -4663,6 +4739,16 @@ export interface components {
              */
             books: number;
             /**
+             * Patents
+             * @default 0
+             */
+            patents: number;
+            /**
+             * Software
+             * @default 0
+             */
+            software: number;
+            /**
              * Brands
              * @default 0
              */
@@ -4674,42 +4760,66 @@ export interface components {
              */
             guidance: number;
             /**
-             * Patents
-             * @default 0
-             */
-            patents: number;
-            /**
              * Reports
              * @description Relatórios técnicos
              * @default 0
              */
             reports: number;
-            /**
-             * Software
-             * @default 0
-             */
-            software: number;
         };
         /** ResearcherDetail */
         ResearcherDetail: {
-            /** Abstract */
-            abstract?: string | null;
-            /** Abstract Ai */
-            abstract_ai?: string | null;
             /**
-             * Affiliations
-             * @default []
+             * Id
+             * Format: uuid
+             * @description Identificador do pesquisador
              */
-            affiliations: components["schemas"]["Affiliation"][];
-            /** @description Métricas do OpenAlex, quando disponíveis */
-            bibliometrics?: components["schemas"]["Bibliometrics"] | null;
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Image Url
+             * @description URL absoluta da foto do pesquisador
+             */
+            image_url: string;
+            /**
+             * Graduation
+             * @description Maior titulação
+             */
+            graduation?: string | null;
             /**
              * Classification
              * @description Classificação do pesquisador
              */
             classification?: string | null;
+            /**
+             * Lattes Update
+             * @description Data da última atualização do Lattes
+             */
+            lattes_update?: string | null;
+            /**
+             * Affiliations
+             * @default []
+             */
+            affiliations: components["schemas"]["Affiliation"][];
             /** @description Contadores de produção */
             counts?: components["schemas"]["ResearcherCounts"];
+            /** Abstract */
+            abstract?: string | null;
+            /** Abstract Ai */
+            abstract_ai?: string | null;
+            identifiers: components["schemas"]["ResearcherIdentifiers"];
+            /** @description Métricas do OpenAlex, quando disponíveis */
+            bibliometrics?: components["schemas"]["Bibliometrics"] | null;
+            /**
+             * Graduate Programs
+             * @default []
+             */
+            graduate_programs: components["schemas"]["GraduateProgramLink"][];
+            /**
+             * Research Groups
+             * @default []
+             */
+            research_groups: components["schemas"]["ResearchGroupRef"][];
             /**
              * Education
              * @description Formação (com include=education)
@@ -4725,40 +4835,6 @@ export interface components {
              * @description Bolsas e auxílios (com include=foment)
              */
             foment?: components["schemas"]["Foment"][] | null;
-            /**
-             * Graduate Programs
-             * @default []
-             */
-            graduate_programs: components["schemas"]["GraduateProgramLink"][];
-            /**
-             * Graduation
-             * @description Maior titulação
-             */
-            graduation?: string | null;
-            /**
-             * Id
-             * Format: uuid
-             * @description Identificador do pesquisador
-             */
-            id: string;
-            identifiers: components["schemas"]["ResearcherIdentifiers"];
-            /**
-             * Image Url
-             * @description URL absoluta da foto do pesquisador
-             */
-            image_url: string;
-            /**
-             * Lattes Update
-             * @description Data da última atualização do Lattes
-             */
-            lattes_update?: string | null;
-            /** Name */
-            name: string;
-            /**
-             * Research Groups
-             * @default []
-             */
-            research_groups: components["schemas"]["ResearchGroupRef"][];
         };
         /**
          * ResearcherFilter
@@ -4770,65 +4846,20 @@ export interface components {
          */
         ResearcherFilter: {
             /**
-             * Area
-             * @description Grandes áreas do conhecimento (ex.: CIENCIAS_EXATAS_E_DA_TERRA)
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE (7 dígitos) dos municípios de vínculo
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo
-             */
-            city_id?: string[];
-            /**
-             * Classification
-             * @description Classificação do pesquisador
-             */
-            classification?: ("A+" | "A" | "B+" | "B" | "C+" | "C" | "D+" | "D" | "E+" | "E")[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description IDs dos programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Graduation
-             * @description Maior titulação (ex.: Doutorado)
-             */
-            graduation?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description IDs das instituições de vínculo
-             */
-            institution_id?: string[];
-            /**
-             * Modality
-             * @description Modalidades de bolsa de fomento (ex.: Produtividade em Pesquisa - 1A)
-             */
-            modality?: string[];
-            /**
              * Q
              * @description Busca textual no perfil (nome e resumo) e nas produções
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description IDs dos pesquisadores
+             * Year Start
+             * @description Ano inicial de produção
              */
-            researcher_id?: string[];
+            year_start?: number | null;
+            /**
+             * Year End
+             * @description Ano final de produção
+             */
+            year_end?: number | null;
             /**
              * Search In
              * @description Escopo da busca textual (`q`): `all` (perfil e produções), `name` (somente nome) ou `abstract` (somente resumo)
@@ -4837,33 +4868,78 @@ export interface components {
              */
             search_in: "all" | "name" | "abstract";
             /**
+             * Researcher Id
+             * @description IDs dos pesquisadores
+             */
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description IDs das instituições de vínculo
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description IDs dos programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE (7 dígitos) dos municípios de vínculo
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Graduation
+             * @description Maior titulação (ex.: Doutorado)
+             */
+            graduation?: string[];
+            /**
+             * Classification
+             * @description Classificação do pesquisador
+             */
+            classification?: ("A+" | "A" | "B+" | "B" | "C+" | "C" | "D+" | "D" | "E+" | "E")[];
+            /**
+             * Area
+             * @description Grandes áreas do conhecimento (ex.: CIENCIAS_EXATAS_E_DA_TERRA)
+             */
+            area?: string[];
+            /**
+             * Modality
+             * @description Modalidades de bolsa de fomento (ex.: Produtividade em Pesquisa - 1A)
+             */
+            modality?: string[];
+            /**
              * Source Type
              * @description Tipos de produção considerados. Com `q`, restringe as obras que podem casar com a busca; sem `q`, exige ao menos uma obra desses tipos
              */
             source_type?: ("article" | "book" | "book_chapter" | "patent" | "software" | "event" | "area_specialty")[];
             /**
-             * Year End
-             * @description Ano final de produção
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
              */
-            year_end?: number | null;
-            /**
-             * Year Start
-             * @description Ano inicial de produção
-             */
-            year_start?: number | null;
+            collection?: string[];
         };
         /** ResearcherIdentifiers */
         ResearcherIdentifiers: {
-            /** Lattes 10 Id */
-            lattes_10_id?: string | null;
             /** Lattes Id */
             lattes_id: string;
-            /** Openalex */
-            openalex?: string | null;
+            /** Lattes 10 Id */
+            lattes_10_id?: string | null;
             /** Orcid */
             orcid?: string | null;
             /** Scopus */
             scopus?: string | null;
+            /** Openalex */
+            openalex?: string | null;
         };
         /**
          * ResearcherRef
@@ -4877,96 +4953,96 @@ export interface components {
              */
             id: string;
             /**
-             * Lattes Id
-             * @description ID Lattes
-             */
-            lattes_id?: string | null;
-            /**
              * Name
              * @description Nome do pesquisador
              */
             name: string;
+            /**
+             * Lattes Id
+             * @description ID Lattes
+             */
+            lattes_id?: string | null;
         };
         /** ResearcherSummary */
         ResearcherSummary: {
-            /**
-             * Affiliations
-             * @default []
-             */
-            affiliations: components["schemas"]["Affiliation"][];
-            /**
-             * Classification
-             * @description Classificação do pesquisador
-             */
-            classification?: string | null;
-            /** @description Contadores de produção */
-            counts?: components["schemas"]["ResearcherCounts"];
-            /**
-             * Graduation
-             * @description Maior titulação
-             */
-            graduation?: string | null;
             /**
              * Id
              * Format: uuid
              * @description Identificador do pesquisador
              */
             id: string;
+            /** Name */
+            name: string;
             /**
              * Image Url
              * @description URL absoluta da foto do pesquisador
              */
             image_url: string;
             /**
+             * Graduation
+             * @description Maior titulação
+             */
+            graduation?: string | null;
+            /**
+             * Classification
+             * @description Classificação do pesquisador
+             */
+            classification?: string | null;
+            /**
              * Lattes Update
              * @description Data da última atualização do Lattes
              */
             lattes_update?: string | null;
+            /**
+             * Affiliations
+             * @default []
+             */
+            affiliations: components["schemas"]["Affiliation"][];
+            /** @description Contadores de produção */
+            counts?: components["schemas"]["ResearcherCounts"];
             matches?: components["schemas"]["MatchesSummary"] | null;
-            /** Name */
-            name: string;
             /** @description Contagem de artigos por Qualis e citações (com include=qualis_counts) */
             qualis_counts?: components["schemas"]["QualisCountsSummary"] | null;
         };
         /** Scholarship */
         Scholarship: {
             /**
-             * Aid Quantity
-             * @description Auxílios
+             * Id
+             * Format: uuid
+             * @description Identificador do registro de fomento
              */
-            aid_quantity?: number | null;
+            id: string;
+            researcher: components["schemas"]["ScholarshipResearcher"];
             /**
-             * Call Title
-             * @description Chamada
+             * Modality
+             * @description Modalidade
              */
-            call_title?: string | null;
+            modality?: string | null;
             /**
              * Category Level
              * @description Nível
              */
             category_level?: string | null;
             /**
+             * Call Title
+             * @description Chamada
+             */
+            call_title?: string | null;
+            /**
              * Funding Program
              * @description Programa de fomento
              */
             funding_program?: string | null;
-            /**
-             * Id
-             * Format: uuid
-             * @description Identificador do registro de fomento
-             */
-            id: string;
             /**
              * Institute
              * @description Instituição
              */
             institute?: string | null;
             /**
-             * Modality
-             * @description Modalidade
+             * Aid Quantity
+             * @description Auxílios
              */
-            modality?: string | null;
-            researcher: components["schemas"]["ScholarshipResearcher"];
+            aid_quantity?: number | null;
             /**
              * Scholarship Quantity
              * @description Bolsas
@@ -4976,15 +5052,15 @@ export interface components {
         /** ScholarshipBreakdownItem */
         ScholarshipBreakdownItem: {
             /**
-             * Category Level
-             * @description Categoria/nível (ex.: 1A, 1B, 2)
-             */
-            category_level?: string | null;
-            /**
              * Modality
              * @description Modalidade da bolsa
              */
             modality?: string | null;
+            /**
+             * Category Level
+             * @description Categoria/nível (ex.: 1A, 1B, 2)
+             */
+            category_level?: string | null;
             /**
              * Researchers
              * @description Quantidade distinta de pesquisadores bolsistas
@@ -4994,43 +5070,43 @@ export interface components {
         /** ScholarshipFilter */
         ScholarshipFilter: {
             /**
-             * Category Level
-             * @description Categoria/nível (ex.: 1A, 2)
+             * Researcher Id
+             * @description IDs dos pesquisadores
              */
-            category_level?: string[];
-            /**
-             * Graduate Program Id
-             * @description IDs dos programas de pós
-             */
-            graduate_program_id?: string[];
+            researcher_id?: string[];
             /**
              * Institution Id
              * @description IDs das instituições de vínculo
              */
             institution_id?: string[];
             /**
+             * Graduate Program Id
+             * @description IDs dos programas de pós
+             */
+            graduate_program_id?: string[];
+            /**
              * Modality
              * @description Modalidade (ex.: Produtividade em Pesquisa)
              */
             modality?: string[];
             /**
-             * Researcher Id
-             * @description IDs dos pesquisadores
+             * Category Level
+             * @description Categoria/nível (ex.: 1A, 2)
              */
-            researcher_id?: string[];
+            category_level?: string[];
         };
         /** ScholarshipListResponse */
         ScholarshipListResponse: {
             /** Data */
             data: components["schemas"]["Scholarship"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["ScholarshipFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["ScholarshipFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /** ScholarshipResearcher */
         ScholarshipResearcher: {
@@ -5046,24 +5122,17 @@ export interface components {
         SearchResponse: {
             /** Data */
             data: components["schemas"]["ResearcherSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["ResearcherFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["ResearcherFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /** SeriesPoint */
         SeriesPoint: {
-            /**
-             * Groups
-             * @description Quebra por valor da dimensão de agrupamento (presente quando group_by é informado)
-             */
-            groups?: {
-                [key: string]: number;
-            } | null;
             /**
              * Period
              * @description Ano
@@ -5074,6 +5143,13 @@ export interface components {
              * @description Quantidade de produções no ano
              */
             value: number;
+            /**
+             * Groups
+             * @description Quebra por valor da dimensão de agrupamento (presente quando group_by é informado)
+             */
+            groups?: {
+                [key: string]: number;
+            } | null;
         };
         /**
          * SoftwareDetail
@@ -5081,46 +5157,11 @@ export interface components {
          */
         SoftwareDetail: {
             /**
-             * Availability
-             * @description Disponibilidade
-             */
-            availability?: string | null;
-            /**
-             * Code
-             * @description Código do registro
-             */
-            code?: string | null;
-            /**
-             * Environment
-             * @description Ambiente
-             */
-            environment?: string | null;
-            /**
-             * Financing
-             * @description Financiamento
-             */
-            financing?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico do software
              */
             id: string;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Platform
-             * @description Plataforma
-             */
-            platform?: string | null;
-            /**
-             * Platform Authors
-             * @description Desenvolvedores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
              * Title
              * @description Título do software
@@ -5131,6 +5172,41 @@ export interface components {
              * @description Ano de desenvolvimento
              */
             year?: number | null;
+            /**
+             * Platform
+             * @description Plataforma
+             */
+            platform?: string | null;
+            /**
+             * Environment
+             * @description Ambiente
+             */
+            environment?: string | null;
+            /**
+             * Code
+             * @description Código do registro
+             */
+            code?: string | null;
+            /**
+             * Platform Authors
+             * @description Desenvolvedores da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
+            /**
+             * Availability
+             * @description Disponibilidade
+             */
+            availability?: string | null;
+            /**
+             * Financing
+             * @description Financiamento
+             */
+            financing?: string | null;
         };
         /**
          * SoftwareFilter
@@ -5138,60 +5214,60 @@ export interface components {
          */
         SoftwareFilter: {
             /**
-             * Area
-             * @description Grande Área do Conhecimento dos autores da plataforma
-             */
-            area?: string[];
-            /**
-             * City Code
-             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
-             */
-            city_code?: string[];
-            /**
-             * City Id
-             * @description IDs das cidades de vínculo dos autores da plataforma
-             */
-            city_id?: string[];
-            /**
-             * Collection
-             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
-             */
-            collection?: string[];
-            /**
-             * Graduate Program Id
-             * @description Filtrar por IDs de programas de pós-graduação
-             */
-            graduate_program_id?: string[];
-            /**
-             * Identity Territory
-             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
-             */
-            identity_territory?: string[];
-            /**
-             * Institution Id
-             * @description Filtrar por IDs de instituições
-             */
-            institution_id?: string[];
-            /**
              * Q
              * @description Termo para busca textual
              */
             q?: string | null;
             /**
-             * Researcher Id
-             * @description Filtrar por IDs de pesquisadores da plataforma
+             * Year Start
+             * @description Ano inicial
              */
-            researcher_id?: string[];
+            year_start?: number | null;
             /**
              * Year End
              * @description Ano final
              */
             year_end?: number | null;
             /**
-             * Year Start
-             * @description Ano inicial
+             * Researcher Id
+             * @description Filtrar por IDs de pesquisadores da plataforma
              */
-            year_start?: number | null;
+            researcher_id?: string[];
+            /**
+             * Institution Id
+             * @description Filtrar por IDs de instituições
+             */
+            institution_id?: string[];
+            /**
+             * Graduate Program Id
+             * @description Filtrar por IDs de programas de pós-graduação
+             */
+            graduate_program_id?: string[];
+            /**
+             * City Id
+             * @description IDs das cidades de vínculo dos autores da plataforma
+             */
+            city_id?: string[];
+            /**
+             * City Code
+             * @description Códigos IBGE dos municípios de vínculo dos autores da plataforma
+             */
+            city_code?: string[];
+            /**
+             * Identity Territory
+             * @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome
+             */
+            identity_territory?: string[];
+            /**
+             * Area
+             * @description Grande Área do Conhecimento dos autores da plataforma
+             */
+            area?: string[];
+            /**
+             * Collection
+             * @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções
+             */
+            collection?: string[];
         };
         /**
          * SoftwareSearchResponse
@@ -5200,14 +5276,14 @@ export interface components {
         SoftwareSearchResponse: {
             /** Data */
             data: components["schemas"]["SoftwareSummary"][];
+            pagination: components["schemas"]["Pagination"];
+            filters_applied: components["schemas"]["SoftwareFilter"];
+            sort: components["schemas"]["Sort"];
+            meta: components["schemas"]["Meta"];
             /** Facets */
             facets?: {
                 [key: string]: components["schemas"]["FacetResult"];
             } | null;
-            filters_applied: components["schemas"]["SoftwareFilter"];
-            meta: components["schemas"]["Meta"];
-            pagination: components["schemas"]["Pagination"];
-            sort: components["schemas"]["Sort"];
         };
         /**
          * SoftwareSummary
@@ -5215,36 +5291,11 @@ export interface components {
          */
         SoftwareSummary: {
             /**
-             * Code
-             * @description Código do registro
-             */
-            code?: string | null;
-            /**
-             * Environment
-             * @description Ambiente
-             */
-            environment?: string | null;
-            /**
              * Id
              * Format: uuid
              * @description ID canônico do software
              */
             id: string;
-            /**
-             * Matches
-             * @description Matches
-             */
-            matches?: components["schemas"]["ArticleMatch"][] | null;
-            /**
-             * Platform
-             * @description Plataforma
-             */
-            platform?: string | null;
-            /**
-             * Platform Authors
-             * @description Desenvolvedores da plataforma
-             */
-            platform_authors?: components["schemas"]["ResearcherRef"][];
             /**
              * Title
              * @description Título do software
@@ -5255,6 +5306,31 @@ export interface components {
              * @description Ano de desenvolvimento
              */
             year?: number | null;
+            /**
+             * Platform
+             * @description Plataforma
+             */
+            platform?: string | null;
+            /**
+             * Environment
+             * @description Ambiente
+             */
+            environment?: string | null;
+            /**
+             * Code
+             * @description Código do registro
+             */
+            code?: string | null;
+            /**
+             * Platform Authors
+             * @description Desenvolvedores da plataforma
+             */
+            platform_authors?: components["schemas"]["ResearcherRef"][];
+            /**
+             * Matches
+             * @description Matches
+             */
+            matches?: components["schemas"]["ArticleMatch"][] | null;
         };
         /** Sort */
         Sort: {
@@ -5269,8 +5345,30 @@ export interface components {
              */
             order: string;
         };
+        /**
+         * SourceFreshness
+         * @description Frescor de uma plataforma externa (coleta e atualização).
+         */
+        SourceFreshness: {
+            /** Label */
+            label: string;
+            /**
+             * Cadence
+             * @enum {string}
+             */
+            cadence: "daily" | "monthly" | "semiannual" | "manual";
+            /** Collected At */
+            collected_at?: string | null;
+            /** Updated At */
+            updated_at?: string | null;
+        };
         /** Suggestion */
         Suggestion: {
+            /**
+             * Term
+             * @description Termo sugerido
+             */
+            term: string;
             /**
              * Frequency
              * @description Quantidade de textos em que o termo aparece
@@ -5281,11 +5379,6 @@ export interface components {
              * @description Dicionários de origem onde o termo ocorre
              */
             source_types?: ("article" | "book" | "book_chapter" | "patent" | "speaker" | "abstract")[];
-            /**
-             * Term
-             * @description Termo sugerido
-             */
-            term: string;
         };
         /** SuggestionResponse */
         SuggestionResponse: {
@@ -5299,20 +5392,20 @@ export interface components {
         /** Term */
         Term: {
             /**
-             * Frequency
-             * @description Títulos em que a palavra aparece
+             * Term
+             * @description Palavra normalizada (sem acento, minúscula)
              */
-            frequency: number;
+            term: string;
             /**
              * Label
              * @description Grafia mais frequente com acento
              */
             label: string;
             /**
-             * Term
-             * @description Palavra normalizada (sem acento, minúscula)
+             * Frequency
+             * @description Títulos em que a palavra aparece
              */
-            term: string;
+            frequency: number;
         };
         /** TermsResponse */
         TermsResponse: {
@@ -5396,6 +5489,267 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnalyticsPagesResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_freshness_freshness_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_FreshnessData_"];
+                };
+            };
+        };
+    };
+    list_researchers_researcher_get: {
+        parameters: {
+            query?: {
+                /** @description Busca textual no perfil (nome e resumo) e nas produções */
+                q?: string | null;
+                /** @description Ano inicial de produção */
+                year_start?: number | null;
+                /** @description Ano final de produção */
+                year_end?: number | null;
+                /** @description Escopo da busca textual (`q`): `all` (perfil e produções), `name` (somente nome) ou `abstract` (somente resumo) */
+                search_in?: "all" | "name" | "abstract";
+                /** @description IDs dos pesquisadores */
+                researcher_id?: string[];
+                /** @description IDs das instituições de vínculo */
+                institution_id?: string[];
+                /** @description IDs dos programas de pós-graduação */
+                graduate_program_id?: string[];
+                /** @description IDs das cidades de vínculo */
+                city_id?: string[];
+                /** @description Códigos IBGE (7 dígitos) dos municípios de vínculo */
+                city_code?: string[];
+                /** @description Territórios de identidade dos vínculos: código SEI (1 a 27) ou nome */
+                identity_territory?: string[];
+                /** @description Maior titulação (ex.: Doutorado) */
+                graduation?: string[];
+                /** @description Classificação do pesquisador */
+                classification?: ("A+" | "A" | "B+" | "B" | "C+" | "C" | "D+" | "D" | "E+" | "E")[];
+                /** @description Grandes áreas do conhecimento (ex.: CIENCIAS_EXATAS_E_DA_TERRA) */
+                area?: string[];
+                /** @description Modalidades de bolsa de fomento (ex.: Produtividade em Pesquisa - 1A) */
+                modality?: string[];
+                /** @description Tipos de produção considerados. Com `q`, restringe as obras que podem casar com a busca; sem `q`, exige ao menos uma obra desses tipos */
+                source_type?: ("article" | "book" | "book_chapter" | "patent" | "software" | "event" | "area_specialty")[];
+                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
+                collection?: string[];
+                /** @description Número da página */
+                page?: number;
+                /** @description Itens por página */
+                per_page?: number;
+                /** @description Campo para ordenação */
+                sort_by?: "name" | "id" | "relevance" | "matches" | "articles" | "citations" | "qualis_a1" | "qualis_a2" | "qualis_a3" | "qualis_a4" | "qualis_b1" | "qualis_b2" | "qualis_b3" | "qualis_b4" | "qualis_b5" | "qualis_c" | "qualis_not_rated" | "qualis_not_applicable";
+                /** @description Direção da ordenação (asc/desc) */
+                sort_order?: ("asc" | "desc") | null;
+                /** @description Lista de facets opt-in (area, city, classification, collection, graduate_program, graduation, identity_territory, institution, modality, source_type, territory_city, year) */
+                facets?: string[];
+                /** @description Recursos adicionais opt-in (ex.: matches, qualis_counts) */
+                include?: string[];
+                /** @description Número máximo de evidências por pesquisador */
+                matches_limit?: number;
+                /** @description Número máximo de valores por facet */
+                facet_limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_researcher_researcher__researcher_id__get: {
+        parameters: {
+            query?: {
+                /** @description Seções opcionais do perfil (education, experience, foment) */
+                include?: string[];
+            };
+            header?: never;
+            path: {
+                /** @description ID (UUID) ou Lattes ID do pesquisador */
+                researcher_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_ResearcherDetail_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_researcher_image_researcher__researcher_id__image_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ID (UUID) ou Lattes ID do pesquisador */
+                researcher_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_institutions_institution_get: {
+        parameters: {
+            query?: {
+                /** @description Número da página */
+                page?: number;
+                /** @description Itens por página */
+                per_page?: number;
+                /** @description Termo para busca por nome ou sigla */
+                q?: string | null;
+                /** @description Campo para ordenação */
+                sort_by?: "name" | "acronym";
+                /** @description Direção da ordenação (asc/desc) */
+                sort_order?: "asc" | "desc";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstitutionListResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_institution_institution__institution_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                institution_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_InstitutionDetail_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Parâmetros inválidos */
@@ -5538,337 +5892,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GraduateProgramResearchersResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_institutions_institution_get: {
-        parameters: {
-            query?: {
-                /** @description Número da página */
-                page?: number;
-                /** @description Itens por página */
-                per_page?: number;
-                /** @description Termo para busca por nome ou sigla */
-                q?: string | null;
-                /** @description Campo para ordenação */
-                sort_by?: "name" | "acronym";
-                /** @description Direção da ordenação (asc/desc) */
-                sort_order?: "asc" | "desc";
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InstitutionListResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_institution_institution__institution_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                institution_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DetailResponse_InstitutionDetail_"];
-                };
-            };
-            /** @description Recurso não encontrado */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_magazines_magazine_get: {
-        parameters: {
-            query?: {
-                /** @description Número da página */
-                page?: number;
-                /** @description Itens por página */
-                per_page?: number;
-                /** @description Busca pelo nome da revista */
-                q?: string | null;
-                /** @description ISSN */
-                issn?: string[];
-                /** @description Estrato Qualis ou ausência (not_rated, not_applicable) */
-                qualis?: ("A1" | "A2" | "A3" | "A4" | "B1" | "B2" | "B3" | "B4" | "B5" | "C" | "not_rated" | "not_applicable")[];
-                /** @description Campo para ordenação */
-                sort_by?: "name" | "jcr";
-                /** @description Direção (padrão: asc para name, desc para jcr) */
-                sort_order?: ("asc" | "desc") | null;
-                /** @description Facets opt-in (qualis) */
-                facets?: string[];
-                facet_limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MagazineListResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_magazine_magazine__magazine_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                magazine_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DetailResponse_Magazine_"];
-                };
-            };
-            /** @description Recurso não encontrado */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_general_metrics_metrics_general_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DetailResponse_GeneralMetrics_"];
-                };
-            };
-            /** @description Recurso não encontrado */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_production_metric_metrics_production__kind__get: {
-        parameters: {
-            query?: {
-                /** @description Dimensão para quebra por categoria dentro de cada ano (ex.: qualis em article; nature/status em guidance; nature/type_participation em event; status/nature em research-project) */
-                group_by?: string | null;
-                /** @description Termo para busca textual */
-                q?: string | null;
-                /** @description Ano inicial */
-                year_start?: number | null;
-                /** @description Ano final */
-                year_end?: number | null;
-                /** @description Filtrar por IDs de pesquisadores da plataforma */
-                researcher_id?: string[];
-                /** @description Filtrar por IDs de instituições */
-                institution_id?: string[];
-                /** @description Filtrar por IDs de programas de pós-graduação */
-                graduate_program_id?: string[];
-                /** @description IDs das cidades de vínculo dos autores da plataforma */
-                city_id?: string[];
-                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
-                city_code?: string[];
-                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
-                identity_territory?: string[];
-                /** @description Grande Área do Conhecimento dos autores da plataforma */
-                area?: string[];
-                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
-                collection?: string[];
-                /** @description Estrato Qualis (A1...C) ou ausência (not_rated, not_applicable). Aceita também SQ e NP (apenas article) */
-                qualis?: ("A1" | "A2" | "A3" | "A4" | "B1" | "B2" | "B3" | "B4" | "B5" | "C" | "not_rated" | "not_applicable")[];
-                /** @description Filtrar apenas artigos com PDF em acesso aberto (article) */
-                has_open_access?: boolean | null;
-                /** @description Nome da revista/periódico (article) */
-                magazine_name?: string[];
-                /** @description ISSN do periódico (article) */
-                issn?: string[];
-                /** @description Categoria da patente (patent) */
-                category?: string[];
-                /** @description Apenas patentes concedidas (true) ou não (false) (patent) */
-                granted?: boolean | null;
-                /** @description Natureza da produção (event, research-project, brand, guidance, magazine-text, event-work) */
-                nature?: string[];
-                /** @description Tipo de participação em evento (event) */
-                type_participation?: string[];
-                /** @description Forma de participação em evento (event) */
-                form_participation?: string[];
-                /** @description Situação (research-project, guidance) */
-                status?: string[];
-                /** @description Tipo de orientação (guidance) */
-                type?: string[];
-                /** @description Classificação do evento (event-work) */
-                event_classification?: string[];
-            };
-            header?: never;
-            path: {
-                kind: "article" | "book" | "book-chapter" | "software" | "patent" | "event" | "research-project" | "brand" | "guidance" | "report" | "magazine-text" | "event-work";
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProductionMetricResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_metrics_terms_metrics_terms_get: {
-        parameters: {
-            query?: {
-                /** @description IDs das instituições */
-                institution_id?: string[];
-                /** @description IDs dos programas de pós-graduação */
-                graduate_program_id?: string[];
-                /** @description IDs dos pesquisadores */
-                researcher_id?: string[];
-                /** @description Tipos de produção considerados (ex.: article, book, guidance). Quando omitido, agrega todos os 12 tipos canônicos */
-                source_type?: ("article" | "book" | "book_chapter" | "software" | "patent" | "event" | "research_project" | "brand" | "guidance" | "report" | "magazine_text" | "event_work")[];
-                /** @description Ano inicial */
-                year_start?: number | null;
-                /** @description Ano final */
-                year_end?: number | null;
-                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para todas as coleções */
-                collection?: string[];
-                /** @description Quantidade de termos */
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TermsResponse"];
                 };
             };
             /** @description Parâmetros inválidos */
@@ -6058,6 +6081,46 @@ export interface operations {
             };
         };
     };
+    get_book_production_book__book_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                book_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_BookDetail_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     list_book_chapters_production_book_chapter_get: {
         parameters: {
             query?: {
@@ -6162,12 +6225,76 @@ export interface operations {
             };
         };
     };
-    get_book_production_book__book_id__get: {
+    list_software_production_software_get: {
+        parameters: {
+            query?: {
+                /** @description Termo para busca textual */
+                q?: string | null;
+                /** @description Ano inicial */
+                year_start?: number | null;
+                /** @description Ano final */
+                year_end?: number | null;
+                /** @description Filtrar por IDs de pesquisadores da plataforma */
+                researcher_id?: string[];
+                /** @description Filtrar por IDs de instituições */
+                institution_id?: string[];
+                /** @description Filtrar por IDs de programas de pós-graduação */
+                graduate_program_id?: string[];
+                /** @description IDs das cidades de vínculo dos autores da plataforma */
+                city_id?: string[];
+                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
+                city_code?: string[];
+                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
+                identity_territory?: string[];
+                /** @description Grande Área do Conhecimento dos autores da plataforma */
+                area?: string[];
+                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
+                collection?: string[];
+                /** @description Número da página */
+                page?: number;
+                /** @description Itens por página */
+                per_page?: number;
+                /** @description Campo para ordenação */
+                sort_by?: "relevance" | "year" | "title";
+                /** @description Direção da ordenação (asc/desc) */
+                sort_order?: "asc" | "desc";
+                /** @description Lista de facets opt-in. Comuns: institution, graduate_program, city, identity_territory, territory_city, year, area. Cada tipo de produção aceita também os facets dos seus filtros próprios */
+                facets?: string[];
+                /** @description Número máximo de valores por facet */
+                facet_limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SoftwareSearchResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_software_production_software__software_id__get: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                book_id: string;
+                software_id: string;
             };
             cookie?: never;
         };
@@ -6179,7 +6306,333 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DetailResponse_BookDetail_"];
+                    "application/json": components["schemas"]["DetailResponse_SoftwareDetail_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_patents_production_patent_get: {
+        parameters: {
+            query?: {
+                /** @description Termo para busca textual */
+                q?: string | null;
+                /** @description Ano inicial */
+                year_start?: number | null;
+                /** @description Ano final */
+                year_end?: number | null;
+                /** @description Filtrar por IDs de pesquisadores da plataforma */
+                researcher_id?: string[];
+                /** @description Filtrar por IDs de instituições */
+                institution_id?: string[];
+                /** @description Filtrar por IDs de programas de pós-graduação */
+                graduate_program_id?: string[];
+                /** @description IDs das cidades de vínculo dos autores da plataforma */
+                city_id?: string[];
+                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
+                city_code?: string[];
+                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
+                identity_territory?: string[];
+                /** @description Grande Área do Conhecimento dos autores da plataforma */
+                area?: string[];
+                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
+                collection?: string[];
+                /** @description Categoria da patente (ex.: Produto, Processo) */
+                category?: string[];
+                /** @description Apenas patentes concedidas (true) ou ainda não concedidas (false) */
+                granted?: boolean | null;
+                /** @description Número da página */
+                page?: number;
+                /** @description Itens por página */
+                per_page?: number;
+                /** @description Campo para ordenação */
+                sort_by?: "relevance" | "year" | "title";
+                /** @description Direção da ordenação (asc/desc) */
+                sort_order?: "asc" | "desc";
+                /** @description Lista de facets opt-in. Comuns: institution, graduate_program, city, identity_territory, territory_city, year, area. Cada tipo de produção aceita também os facets dos seus filtros próprios */
+                facets?: string[];
+                /** @description Número máximo de valores por facet */
+                facet_limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatentSearchResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_patent_production_patent__patent_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patent_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_PatentDetail_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_events_production_event_get: {
+        parameters: {
+            query?: {
+                /** @description Termo para busca textual */
+                q?: string | null;
+                /** @description Ano inicial */
+                year_start?: number | null;
+                /** @description Ano final */
+                year_end?: number | null;
+                /** @description Filtrar por IDs de pesquisadores da plataforma */
+                researcher_id?: string[];
+                /** @description Filtrar por IDs de instituições */
+                institution_id?: string[];
+                /** @description Filtrar por IDs de programas de pós-graduação */
+                graduate_program_id?: string[];
+                /** @description IDs das cidades de vínculo dos autores da plataforma */
+                city_id?: string[];
+                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
+                city_code?: string[];
+                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
+                identity_territory?: string[];
+                /** @description Grande Área do Conhecimento dos autores da plataforma */
+                area?: string[];
+                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
+                collection?: string[];
+                /** @description Natureza do evento (ex.: Congresso, Seminário) */
+                nature?: string[];
+                /** @description Tipo de participação (ex.: Apresentação Oral) */
+                type_participation?: string[];
+                /** @description Forma de participação (ex.: Convidado, Ouvinte) */
+                form_participation?: string[];
+                /** @description Número da página */
+                page?: number;
+                /** @description Itens por página */
+                per_page?: number;
+                /** @description Campo para ordenação */
+                sort_by?: "relevance" | "year" | "title";
+                /** @description Direção da ordenação (asc/desc) */
+                sort_order?: "asc" | "desc";
+                /** @description Lista de facets opt-in. Comuns: institution, graduate_program, city, identity_territory, territory_city, year, area. Cada tipo de produção aceita também os facets dos seus filtros próprios */
+                facets?: string[];
+                /** @description Número máximo de valores por facet */
+                facet_limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventSearchResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_event_production_event__event_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_EventDetail_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_research_projects_production_research_project_get: {
+        parameters: {
+            query?: {
+                /** @description Termo para busca textual */
+                q?: string | null;
+                /** @description Ano inicial */
+                year_start?: number | null;
+                /** @description Ano final */
+                year_end?: number | null;
+                /** @description Filtrar por IDs de pesquisadores da plataforma */
+                researcher_id?: string[];
+                /** @description Filtrar por IDs de instituições */
+                institution_id?: string[];
+                /** @description Filtrar por IDs de programas de pós-graduação */
+                graduate_program_id?: string[];
+                /** @description IDs das cidades de vínculo dos autores da plataforma */
+                city_id?: string[];
+                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
+                city_code?: string[];
+                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
+                identity_territory?: string[];
+                /** @description Grande Área do Conhecimento dos autores da plataforma */
+                area?: string[];
+                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
+                collection?: string[];
+                /** @description Situação do projeto (ex.: EM_ANDAMENTO, CONCLUIDO) */
+                status?: string[];
+                /** @description Natureza do projeto (ex.: PESQUISA, EXTENSAO) */
+                nature?: string[];
+                /** @description Número da página */
+                page?: number;
+                /** @description Itens por página */
+                per_page?: number;
+                /** @description Campo para ordenação */
+                sort_by?: "relevance" | "year" | "title";
+                /** @description Direção da ordenação (asc/desc) */
+                sort_order?: "asc" | "desc";
+                /** @description Lista de facets opt-in. Comuns: institution, graduate_program, city, identity_territory, territory_city, year, area. Cada tipo de produção aceita também os facets dos seus filtros próprios */
+                facets?: string[];
+                /** @description Número máximo de valores por facet */
+                facet_limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResearchProjectSearchResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_research_project_production_research_project__project_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_ResearchProjectDetail_"];
                 };
             };
             /** @description Recurso não encontrado */
@@ -6286,224 +6739,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DetailResponse_BrandDetail_"];
-                };
-            };
-            /** @description Recurso não encontrado */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_events_production_event_get: {
-        parameters: {
-            query?: {
-                /** @description Termo para busca textual */
-                q?: string | null;
-                /** @description Ano inicial */
-                year_start?: number | null;
-                /** @description Ano final */
-                year_end?: number | null;
-                /** @description Filtrar por IDs de pesquisadores da plataforma */
-                researcher_id?: string[];
-                /** @description Filtrar por IDs de instituições */
-                institution_id?: string[];
-                /** @description Filtrar por IDs de programas de pós-graduação */
-                graduate_program_id?: string[];
-                /** @description IDs das cidades de vínculo dos autores da plataforma */
-                city_id?: string[];
-                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
-                city_code?: string[];
-                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
-                identity_territory?: string[];
-                /** @description Grande Área do Conhecimento dos autores da plataforma */
-                area?: string[];
-                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
-                collection?: string[];
-                /** @description Natureza do evento (ex.: Congresso, Seminário) */
-                nature?: string[];
-                /** @description Tipo de participação (ex.: Apresentação Oral) */
-                type_participation?: string[];
-                /** @description Forma de participação (ex.: Convidado, Ouvinte) */
-                form_participation?: string[];
-                /** @description Número da página */
-                page?: number;
-                /** @description Itens por página */
-                per_page?: number;
-                /** @description Campo para ordenação */
-                sort_by?: "relevance" | "year" | "title";
-                /** @description Direção da ordenação (asc/desc) */
-                sort_order?: "asc" | "desc";
-                /** @description Lista de facets opt-in. Comuns: institution, graduate_program, city, identity_territory, territory_city, year, area. Cada tipo de produção aceita também os facets dos seus filtros próprios */
-                facets?: string[];
-                /** @description Número máximo de valores por facet */
-                facet_limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EventSearchResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_event_work_production_event_work_get: {
-        parameters: {
-            query?: {
-                /** @description Termo para busca textual */
-                q?: string | null;
-                /** @description Ano inicial */
-                year_start?: number | null;
-                /** @description Ano final */
-                year_end?: number | null;
-                /** @description Filtrar por IDs de pesquisadores da plataforma */
-                researcher_id?: string[];
-                /** @description Filtrar por IDs de instituições */
-                institution_id?: string[];
-                /** @description Filtrar por IDs de programas de pós-graduação */
-                graduate_program_id?: string[];
-                /** @description IDs das cidades de vínculo dos autores da plataforma */
-                city_id?: string[];
-                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
-                city_code?: string[];
-                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
-                identity_territory?: string[];
-                /** @description Grande Área do Conhecimento dos autores da plataforma */
-                area?: string[];
-                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
-                collection?: string[];
-                /** @description Natureza do trabalho */
-                nature?: string[];
-                /** @description Classificação do evento */
-                event_classification?: string[];
-                /** @description Número da página */
-                page?: number;
-                /** @description Itens por página */
-                per_page?: number;
-                /** @description Campo para ordenação */
-                sort_by?: "relevance" | "year" | "title";
-                /** @description Direção da ordenação (asc/desc) */
-                sort_order?: "asc" | "desc";
-                /** @description Lista de facets opt-in. Comuns: institution, graduate_program, city, identity_territory, territory_city, year, area. Cada tipo de produção aceita também os facets dos seus filtros próprios */
-                facets?: string[];
-                /** @description Número máximo de valores por facet */
-                facet_limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EventWorkSearchResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_event_work_production_event_work__item_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DetailResponse_EventWorkDetail_"];
-                };
-            };
-            /** @description Recurso não encontrado */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_event_production_event__event_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                event_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DetailResponse_EventDetail_"];
                 };
             };
             /** @description Recurso não encontrado */
@@ -6636,6 +6871,110 @@ export interface operations {
             };
         };
     };
+    list_report_production_report_get: {
+        parameters: {
+            query?: {
+                /** @description Termo para busca textual */
+                q?: string | null;
+                /** @description Ano inicial */
+                year_start?: number | null;
+                /** @description Ano final */
+                year_end?: number | null;
+                /** @description Filtrar por IDs de pesquisadores da plataforma */
+                researcher_id?: string[];
+                /** @description Filtrar por IDs de instituições */
+                institution_id?: string[];
+                /** @description Filtrar por IDs de programas de pós-graduação */
+                graduate_program_id?: string[];
+                /** @description IDs das cidades de vínculo dos autores da plataforma */
+                city_id?: string[];
+                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
+                city_code?: string[];
+                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
+                identity_territory?: string[];
+                /** @description Grande Área do Conhecimento dos autores da plataforma */
+                area?: string[];
+                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
+                collection?: string[];
+                /** @description Número da página */
+                page?: number;
+                /** @description Itens por página */
+                per_page?: number;
+                /** @description Campo para ordenação */
+                sort_by?: "relevance" | "year" | "title";
+                /** @description Direção da ordenação (asc/desc) */
+                sort_order?: "asc" | "desc";
+                /** @description Lista de facets opt-in. Comuns: institution, graduate_program, city, identity_territory, territory_city, year, area. Cada tipo de produção aceita também os facets dos seus filtros próprios */
+                facets?: string[];
+                /** @description Número máximo de valores por facet */
+                facet_limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportSearchResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_report_production_report__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_ReportDetail_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     list_magazine_text_production_magazine_text_get: {
         parameters: {
             query?: {
@@ -6742,7 +7081,7 @@ export interface operations {
             };
         };
     };
-    list_patents_production_patent_get: {
+    list_event_work_production_event_work_get: {
         parameters: {
             query?: {
                 /** @description Termo para busca textual */
@@ -6767,10 +7106,10 @@ export interface operations {
                 area?: string[];
                 /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
                 collection?: string[];
-                /** @description Categoria da patente (ex.: Produto, Processo) */
-                category?: string[];
-                /** @description Apenas patentes concedidas (true) ou ainda não concedidas (false) */
-                granted?: boolean | null;
+                /** @description Natureza do trabalho */
+                nature?: string[];
+                /** @description Classificação do evento */
+                event_classification?: string[];
                 /** @description Número da página */
                 page?: number;
                 /** @description Itens por página */
@@ -6796,7 +7135,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PatentSearchResponse"];
+                    "application/json": components["schemas"]["EventWorkSearchResponse"];
                 };
             };
             /** @description Parâmetros inválidos */
@@ -6810,111 +7149,7 @@ export interface operations {
             };
         };
     };
-    get_patent_production_patent__patent_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                patent_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DetailResponse_PatentDetail_"];
-                };
-            };
-            /** @description Recurso não encontrado */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_report_production_report_get: {
-        parameters: {
-            query?: {
-                /** @description Termo para busca textual */
-                q?: string | null;
-                /** @description Ano inicial */
-                year_start?: number | null;
-                /** @description Ano final */
-                year_end?: number | null;
-                /** @description Filtrar por IDs de pesquisadores da plataforma */
-                researcher_id?: string[];
-                /** @description Filtrar por IDs de instituições */
-                institution_id?: string[];
-                /** @description Filtrar por IDs de programas de pós-graduação */
-                graduate_program_id?: string[];
-                /** @description IDs das cidades de vínculo dos autores da plataforma */
-                city_id?: string[];
-                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
-                city_code?: string[];
-                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
-                identity_territory?: string[];
-                /** @description Grande Área do Conhecimento dos autores da plataforma */
-                area?: string[];
-                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
-                collection?: string[];
-                /** @description Número da página */
-                page?: number;
-                /** @description Itens por página */
-                per_page?: number;
-                /** @description Campo para ordenação */
-                sort_by?: "relevance" | "year" | "title";
-                /** @description Direção da ordenação (asc/desc) */
-                sort_order?: "asc" | "desc";
-                /** @description Lista de facets opt-in. Comuns: institution, graduate_program, city, identity_territory, territory_city, year, area. Cada tipo de produção aceita também os facets dos seus filtros próprios */
-                facets?: string[];
-                /** @description Número máximo de valores por facet */
-                facet_limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReportSearchResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_report_production_report__item_id__get: {
+    get_event_work_production_event_work__item_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -6931,7 +7166,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DetailResponse_ReportDetail_"];
+                    "application/json": components["schemas"]["DetailResponse_EventWorkDetail_"];
                 };
             };
             /** @description Recurso não encontrado */
@@ -6954,388 +7189,95 @@ export interface operations {
             };
         };
     };
-    list_research_projects_production_research_project_get: {
+    list_suggestions_suggestion_get: {
         parameters: {
-            query?: {
-                /** @description Termo para busca textual */
-                q?: string | null;
-                /** @description Ano inicial */
-                year_start?: number | null;
-                /** @description Ano final */
-                year_end?: number | null;
-                /** @description Filtrar por IDs de pesquisadores da plataforma */
-                researcher_id?: string[];
-                /** @description Filtrar por IDs de instituições */
-                institution_id?: string[];
-                /** @description Filtrar por IDs de programas de pós-graduação */
-                graduate_program_id?: string[];
-                /** @description IDs das cidades de vínculo dos autores da plataforma */
-                city_id?: string[];
-                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
-                city_code?: string[];
-                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
-                identity_territory?: string[];
-                /** @description Grande Área do Conhecimento dos autores da plataforma */
-                area?: string[];
-                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
-                collection?: string[];
-                /** @description Situação do projeto (ex.: EM_ANDAMENTO, CONCLUIDO) */
-                status?: string[];
-                /** @description Natureza do projeto (ex.: PESQUISA, EXTENSAO) */
-                nature?: string[];
-                /** @description Número da página */
-                page?: number;
-                /** @description Itens por página */
-                per_page?: number;
-                /** @description Campo para ordenação */
-                sort_by?: "relevance" | "year" | "title";
-                /** @description Direção da ordenação (asc/desc) */
-                sort_order?: "asc" | "desc";
-                /** @description Lista de facets opt-in. Comuns: institution, graduate_program, city, identity_territory, territory_city, year, area. Cada tipo de produção aceita também os facets dos seus filtros próprios */
-                facets?: string[];
-                /** @description Número máximo de valores por facet */
-                facet_limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ResearchProjectSearchResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_research_project_production_research_project__project_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                project_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DetailResponse_ResearchProjectDetail_"];
-                };
-            };
-            /** @description Recurso não encontrado */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_software_production_software_get: {
-        parameters: {
-            query?: {
-                /** @description Termo para busca textual */
-                q?: string | null;
-                /** @description Ano inicial */
-                year_start?: number | null;
-                /** @description Ano final */
-                year_end?: number | null;
-                /** @description Filtrar por IDs de pesquisadores da plataforma */
-                researcher_id?: string[];
-                /** @description Filtrar por IDs de instituições */
-                institution_id?: string[];
-                /** @description Filtrar por IDs de programas de pós-graduação */
-                graduate_program_id?: string[];
-                /** @description IDs das cidades de vínculo dos autores da plataforma */
-                city_id?: string[];
-                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
-                city_code?: string[];
-                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
-                identity_territory?: string[];
-                /** @description Grande Área do Conhecimento dos autores da plataforma */
-                area?: string[];
-                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
-                collection?: string[];
-                /** @description Número da página */
-                page?: number;
-                /** @description Itens por página */
-                per_page?: number;
-                /** @description Campo para ordenação */
-                sort_by?: "relevance" | "year" | "title";
-                /** @description Direção da ordenação (asc/desc) */
-                sort_order?: "asc" | "desc";
-                /** @description Lista de facets opt-in. Comuns: institution, graduate_program, city, identity_territory, territory_city, year, area. Cada tipo de produção aceita também os facets dos seus filtros próprios */
-                facets?: string[];
-                /** @description Número máximo de valores por facet */
-                facet_limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SoftwareSearchResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_software_production_software__software_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                software_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DetailResponse_SoftwareDetail_"];
-                };
-            };
-            /** @description Recurso não encontrado */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_researchers_researcher_get: {
-        parameters: {
-            query?: {
-                /** @description Busca textual no perfil (nome e resumo) e nas produções */
-                q?: string | null;
-                /** @description Ano inicial de produção */
-                year_start?: number | null;
-                /** @description Ano final de produção */
-                year_end?: number | null;
-                /** @description Escopo da busca textual (`q`): `all` (perfil e produções), `name` (somente nome) ou `abstract` (somente resumo) */
-                search_in?: "all" | "name" | "abstract";
-                /** @description IDs dos pesquisadores */
-                researcher_id?: string[];
-                /** @description IDs das instituições de vínculo */
-                institution_id?: string[];
-                /** @description IDs dos programas de pós-graduação */
-                graduate_program_id?: string[];
-                /** @description IDs das cidades de vínculo */
-                city_id?: string[];
-                /** @description Códigos IBGE (7 dígitos) dos municípios de vínculo */
-                city_code?: string[];
-                /** @description Territórios de identidade dos vínculos: código SEI (1 a 27) ou nome */
-                identity_territory?: string[];
-                /** @description Maior titulação (ex.: Doutorado) */
-                graduation?: string[];
-                /** @description Classificação do pesquisador */
-                classification?: ("A+" | "A" | "B+" | "B" | "C+" | "C" | "D+" | "D" | "E+" | "E")[];
-                /** @description Grandes áreas do conhecimento (ex.: CIENCIAS_EXATAS_E_DA_TERRA) */
-                area?: string[];
-                /** @description Modalidades de bolsa de fomento (ex.: Produtividade em Pesquisa - 1A) */
-                modality?: string[];
-                /** @description Tipos de produção considerados. Com `q`, restringe as obras que podem casar com a busca; sem `q`, exige ao menos uma obra desses tipos */
-                source_type?: ("article" | "book" | "book_chapter" | "patent" | "software" | "event" | "area_specialty")[];
-                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
-                collection?: string[];
-                /** @description Número da página */
-                page?: number;
-                /** @description Itens por página */
-                per_page?: number;
-                /** @description Campo para ordenação */
-                sort_by?: "name" | "id" | "relevance" | "matches" | "articles" | "citations" | "qualis_a1" | "qualis_a2" | "qualis_a3" | "qualis_a4" | "qualis_b1" | "qualis_b2" | "qualis_b3" | "qualis_b4" | "qualis_b5" | "qualis_c" | "qualis_not_rated" | "qualis_not_applicable";
-                /** @description Direção da ordenação (asc/desc) */
-                sort_order?: ("asc" | "desc") | null;
-                /** @description Lista de facets opt-in (area, city, classification, collection, graduate_program, graduation, identity_territory, institution, modality, source_type, territory_city, year) */
-                facets?: string[];
-                /** @description Recursos adicionais opt-in (ex.: matches, qualis_counts) */
-                include?: string[];
-                /** @description Número máximo de evidências por pesquisador */
-                matches_limit?: number;
-                /** @description Número máximo de valores por facet */
-                facet_limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SearchResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_researcher_researcher__researcher_id__get: {
-        parameters: {
-            query?: {
-                /** @description Seções opcionais do perfil (education, experience, foment) */
-                include?: string[];
-            };
-            header?: never;
-            path: {
-                /** @description ID (UUID) ou Lattes ID do pesquisador */
-                researcher_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DetailResponse_ResearcherDetail_"];
-                };
-            };
-            /** @description Recurso não encontrado */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_researcher_image_researcher__researcher_id__image_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description ID (UUID) ou Lattes ID do pesquisador */
-                researcher_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Recurso não encontrado */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Parâmetros inválidos */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_researcher_terms_researcher__researcher_id__terms_get: {
-        parameters: {
-            query?: {
-                /** @description Quantidade de termos */
+            query: {
+                /** @description Início do termo digitado. Ignora acentuação e maiúsculas/minúsculas */
+                q: string;
+                /** @description Dicionários considerados. Sem valor, considera todos e soma as frequências do termo */
+                source_type?: ("article" | "book" | "book_chapter" | "patent" | "speaker" | "abstract")[];
+                /** @description Quantidade máxima de sugestões */
                 limit?: number;
             };
             header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuggestionResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_magazines_magazine_get: {
+        parameters: {
+            query?: {
+                /** @description Número da página */
+                page?: number;
+                /** @description Itens por página */
+                per_page?: number;
+                /** @description Busca pelo nome da revista */
+                q?: string | null;
+                /** @description ISSN */
+                issn?: string[];
+                /** @description Estrato Qualis ou ausência (not_rated, not_applicable) */
+                qualis?: ("A1" | "A2" | "A3" | "A4" | "B1" | "B2" | "B3" | "B4" | "B5" | "C" | "not_rated" | "not_applicable")[];
+                /** @description Campo para ordenação */
+                sort_by?: "name" | "jcr";
+                /** @description Direção (padrão: asc para name, desc para jcr) */
+                sort_order?: ("asc" | "desc") | null;
+                /** @description Facets opt-in (qualis) */
+                facets?: string[];
+                facet_limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MagazineListResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_magazine_magazine__magazine_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
             path: {
-                researcher_id: string;
+                magazine_id: string;
             };
             cookie?: never;
         };
@@ -7347,7 +7289,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TermsResponse"];
+                    "application/json": components["schemas"]["DetailResponse_Magazine_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Parâmetros inválidos */
@@ -7412,14 +7363,176 @@ export interface operations {
             };
         };
     };
-    list_suggestions_suggestion_get: {
+    get_researcher_terms_researcher__researcher_id__terms_get: {
         parameters: {
-            query: {
-                /** @description Início do termo digitado. Ignora acentuação e maiúsculas/minúsculas */
-                q: string;
-                /** @description Dicionários considerados. Sem valor, considera todos e soma as frequências do termo */
-                source_type?: ("article" | "book" | "book_chapter" | "patent" | "speaker" | "abstract")[];
-                /** @description Quantidade máxima de sugestões */
+            query?: {
+                /** @description Quantidade de termos */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                researcher_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TermsResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_production_metric_metrics_production__kind__get: {
+        parameters: {
+            query?: {
+                /** @description Dimensão para quebra por categoria dentro de cada ano (ex.: qualis em article; nature/status em guidance; nature/type_participation em event; status/nature em research-project) */
+                group_by?: string | null;
+                /** @description Termo para busca textual */
+                q?: string | null;
+                /** @description Ano inicial */
+                year_start?: number | null;
+                /** @description Ano final */
+                year_end?: number | null;
+                /** @description Filtrar por IDs de pesquisadores da plataforma */
+                researcher_id?: string[];
+                /** @description Filtrar por IDs de instituições */
+                institution_id?: string[];
+                /** @description Filtrar por IDs de programas de pós-graduação */
+                graduate_program_id?: string[];
+                /** @description IDs das cidades de vínculo dos autores da plataforma */
+                city_id?: string[];
+                /** @description Códigos IBGE dos municípios de vínculo dos autores da plataforma */
+                city_code?: string[];
+                /** @description Territórios de identidade dos vínculos dos autores da plataforma: código SEI (1 a 27) ou nome */
+                identity_territory?: string[];
+                /** @description Grande Área do Conhecimento dos autores da plataforma */
+                area?: string[];
+                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para buscar em todas as coleções */
+                collection?: string[];
+                /** @description Estrato Qualis (A1...C) ou ausência (not_rated, not_applicable). Aceita também SQ e NP (apenas article) */
+                qualis?: ("A1" | "A2" | "A3" | "A4" | "B1" | "B2" | "B3" | "B4" | "B5" | "C" | "not_rated" | "not_applicable")[];
+                /** @description Filtrar apenas artigos com PDF em acesso aberto (article) */
+                has_open_access?: boolean | null;
+                /** @description Nome da revista/periódico (article) */
+                magazine_name?: string[];
+                /** @description ISSN do periódico (article) */
+                issn?: string[];
+                /** @description Categoria da patente (patent) */
+                category?: string[];
+                /** @description Apenas patentes concedidas (true) ou não (false) (patent) */
+                granted?: boolean | null;
+                /** @description Natureza da produção (event, research-project, brand, guidance, magazine-text, event-work) */
+                nature?: string[];
+                /** @description Tipo de participação em evento (event) */
+                type_participation?: string[];
+                /** @description Forma de participação em evento (event) */
+                form_participation?: string[];
+                /** @description Situação (research-project, guidance) */
+                status?: string[];
+                /** @description Tipo de orientação (guidance) */
+                type?: string[];
+                /** @description Classificação do evento (event-work) */
+                event_classification?: string[];
+            };
+            header?: never;
+            path: {
+                kind: "article" | "book" | "book-chapter" | "software" | "patent" | "event" | "research-project" | "brand" | "guidance" | "report" | "magazine-text" | "event-work";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductionMetricResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_general_metrics_metrics_general_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetailResponse_GeneralMetrics_"];
+                };
+            };
+            /** @description Recurso não encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parâmetros inválidos */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_metrics_terms_metrics_terms_get: {
+        parameters: {
+            query?: {
+                /** @description IDs das instituições */
+                institution_id?: string[];
+                /** @description IDs dos programas de pós-graduação */
+                graduate_program_id?: string[];
+                /** @description IDs dos pesquisadores */
+                researcher_id?: string[];
+                /** @description Tipos de produção considerados (ex.: article, book, guidance). Quando omitido, agrega todos os 12 tipos canônicos */
+                source_type?: ("article" | "book" | "book_chapter" | "software" | "patent" | "event" | "research_project" | "brand" | "guidance" | "report" | "magazine_text" | "event_work")[];
+                /** @description Ano inicial */
+                year_start?: number | null;
+                /** @description Ano final */
+                year_end?: number | null;
+                /** @description Slugs das coleções (sem filtro por padrão). Use 'all' ou '*' para todas as coleções */
+                collection?: string[];
+                /** @description Quantidade de termos */
                 limit?: number;
             };
             header?: never;
@@ -7434,7 +7547,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SuggestionResponse"];
+                    "application/json": components["schemas"]["TermsResponse"];
                 };
             };
             /** @description Parâmetros inválidos */

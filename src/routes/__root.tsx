@@ -1,6 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
+import type { RouteFreshnessConfig } from '@/entities/freshness';
 import type { SessionStore } from '@/entities/session';
 import { ErrorPage } from '@/features/errors/error-page';
 import { NotFoundPage } from '@/features/errors/not-found-page';
@@ -15,6 +16,7 @@ export interface RouterContext {
 declare module '@tanstack/react-router' {
   interface StaticDataRouteOption {
     crumb?: string;
+    freshness?: RouteFreshnessConfig;
   }
 }
 

@@ -6,7 +6,21 @@ import {
   clientErrorCodes,
   normalizeErrorBody,
 } from './errors';
-import type { paths } from './generated/simcc-v2';
+import type { components, paths } from './generated/simcc-v2';
+
+export type SimccMeta = components['schemas']['Meta'];
+export type SimccMetaListener = (meta: SimccMeta) => void;
+
+const simccResponses = new WeakSet<Response>();
+const metaListeners = new Set<SimccMetaListener>();
+
+/** Assina notificações de `meta` extraídas de respostas da API v2. */
+export function subscribeSimccMeta(listener: SimccMetaListener): () => void {
+  metaListeners.add(listener);
+  return () => {
+    metaListeners.delete(listener);
+  };
+}
 
 /**
  * Base da v2 a partir da URL da API (`<url>v2`). O OpenAPI da v2 declara
@@ -20,6 +34,12 @@ export function simccV2BaseUrl(apiUrl: string): string {
 export function createSimccClient(apiUrl: string) {
   const client = createClient<paths>({ baseUrl: simccV2BaseUrl(apiUrl) });
   client.use(apiErrorMiddleware);
+  client.use({
+    onResponse({ response }) {
+      simccResponses.add(response);
+      return undefined;
+    },
+  });
   return client;
 }
 
@@ -40,6 +60,18 @@ type ClientResult<T> = {
   response: Response;
 };
 
+function hasMetaObject(value: unknown): value is { meta: SimccMeta } {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    !Array.isArray(value) &&
+    'meta' in value &&
+    typeof value.meta === 'object' &&
+    value.meta !== null &&
+    !Array.isArray(value.meta)
+  );
+}
+
 /**
  * Devolve o corpo de uma chamada do `openapi-fetch` ou rejeita com `ApiError`.
  * Com o middleware o ramo `error` não acontece; ele é tratado aqui para o
@@ -56,6 +88,11 @@ export async function unwrap<T>(request: Promise<ClientResult<T>>): Promise<T> {
       code: clientErrorCodes.invalidResponse,
       message: 'A API respondeu sem conteúdo.',
     });
+  }
+  if (simccResponses.has(response) && hasMetaObject(data)) {
+    for (const listener of metaListeners) {
+      listener(data.meta);
+    }
   }
   return data;
 }

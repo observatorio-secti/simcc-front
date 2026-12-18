@@ -39,7 +39,14 @@ const profileRouteSearchSchema = researcherProfileSearchObject
   .transform(normalizeYearRange);
 
 export const Route = createFileRoute('/_public/pesquisadores/$id')({
-  staticData: { crumb: 'Pesquisador' },
+  staticData: {
+    crumb: 'Pesquisador',
+    freshness: {
+      mode: 'sources',
+      sources: ['lattes', 'capes', 'openalex', 'qualis', 'foment'],
+      contextLabel: 'Perfil do pesquisador',
+    },
+  },
   validateSearch: profileRouteSearchSchema,
   // Omite os padrões (aba, página, visão) da URL, inclusive na máscara do
   // overlay aberto a partir da busca (ADR 0010).

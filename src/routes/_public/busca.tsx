@@ -35,7 +35,14 @@ declare module '@tanstack/react-router' {
 }
 
 export const Route = createFileRoute('/_public/busca')({
-  staticData: { crumb: 'Busca' },
+  staticData: {
+    crumb: 'Busca',
+    freshness: {
+      mode: 'sources',
+      sources: ['lattes', 'capes', 'openalex', 'foment'],
+      contextLabel: 'Busca',
+    },
+  },
   validateSearch: resultsSearch.schema,
   search: { middlewares: resultsSearchMiddlewares },
   loaderDeps: ({ search }) => ({ search }),
