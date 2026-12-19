@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { datasetCatalogQueryOptions } from '@/entities/dataset/queries';
 import { searchToSpec, type DatasetSearch } from '@/entities/dataset/search';
 import { useDebouncedValue } from '@/shared/lib/use-debounced-value';
@@ -30,15 +30,25 @@ function Step({ title, children }: { title: string; children: ReactNode }) {
  * URL; a prévia usa a busca com atraso para não consultar a cada clique.
  */
 export function DatasetBuilderPage({
-  search,
+  search: rawSearch,
   onSearchChange,
 }: {
   search: DatasetSearch;
   onSearchChange: (patch: SearchPatch) => void;
 }) {
   const catalog = useQuery(datasetCatalogQueryOptions());
+  // Link sem `kind` no grão produção (ex.: bloco da MarIA): vale `article`,
+  // como em `reconcile`, para seletor, colunas e prévia concordarem.
+  const search = useMemo(
+    () =>
+      rawSearch.grain === 'production' && !rawSearch.kind
+        ? { ...rawSearch, kind: 'article' as const }
+        : rawSearch,
+    [rawSearch],
+  );
   const debouncedSearch = useDebouncedValue(search, 400);
   const specKey = JSON.stringify(searchToSpec(search));
+  const debouncedSpecKey = JSON.stringify(searchToSpec(debouncedSearch));
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
@@ -102,7 +112,7 @@ export function DatasetBuilderPage({
             <Step title="Prévia">
               <PreviewPanel
                 search={debouncedSearch}
-                stale={debouncedSearch !== search}
+                stale={debouncedSpecKey !== specKey}
               />
             </Step>
             <Step title="5. Formato e exportação">

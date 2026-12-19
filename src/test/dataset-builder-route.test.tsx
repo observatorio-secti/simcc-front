@@ -53,6 +53,22 @@ describe('/exportar-dados', () => {
     });
   });
 
+  it('link do grão produção sem tipo usa artigos na prévia', async () => {
+    const received: DatasetSpec[] = [];
+    server.use(...datasetHandlers((spec) => received.push(spec)));
+    await renderRoute('/exportar-dados?grain=production&columns=title~qualis');
+
+    await waitFor(
+      () =>
+        expect(received.at(-1)).toMatchObject({
+          grain: 'production',
+          kind: 'article',
+          columns: ['title', 'qualis'],
+        }),
+      { timeout: 3000 },
+    );
+  });
+
   it('monta a tabela a partir do zero: escolher o grão marca colunas e atualiza a URL', async () => {
     server.use(...datasetHandlers());
     const { router, user } = await renderRoute('/exportar-dados');
